@@ -5,7 +5,7 @@ import SmoothScroll from "@/components/smoothScroll";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { Calendar, MapPin, ExternalLink, ArrowRight } from "lucide-react";
-import { FIRST_EVENT, COPY, LINKS } from "@/lib/sinceai";
+import { FIRST_EVENT, COPY, LINKS, HACKATHON_2026_RECAP } from "@/lib/sinceai";
 import { ButtonPair } from "@/components/ui/ButtonPair";
 
 export default function EventsPage() {
@@ -35,14 +35,14 @@ export default function EventsPage() {
           </div>
         </section>
 
-        {/* Upcoming Event - Most Prominent */}
+        {/* Most recent event — Hackathon 2026 has concluded (8 Nov 2026) */}
         <section className="relative w-full px-6 py-24 border-t border-white/5">
           <div className="max-w-5xl mx-auto">
             <div className="fade-in-view">
               {/* Label */}
               <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 mb-8">
-                <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
-                <span className="text-sm font-semibold text-white">Upcoming</span>
+                <div className="w-2 h-2 rounded-full bg-neutral-400" aria-hidden="true" />
+                <span className="text-sm font-semibold text-white">Concluded</span>
               </div>
 
               {/* Card */}
@@ -67,27 +67,45 @@ export default function EventsPage() {
                     </div>
 
                     {/* Description */}
-                    <p className="text-lg text-neutral-300 mb-8 max-w-2xl">
-                      Our flagship build weekend for real partner challenges.
+                    <p className="text-lg text-neutral-300 mb-4 max-w-2xl">
+                      Our flagship build weekend for real partner challenges took place 6–8 November 2026.
+                      Thank you to everyone who built with us.
+                    </p>
+                    <p className="text-base text-neutral-400 mb-8 max-w-2xl">
+                      Participants: sign in to sinceai.app for your photos, feedback survey and next steps.
                     </p>
 
                     {/* CTAs */}
                     <div className="flex flex-col sm:flex-row gap-4">
                       <Link
-                        href="/hackathon"
+                        href="/hackathon#recap"
                         className="inline-flex items-center justify-center px-6 py-3 text-base font-semibold text-black bg-white rounded-none hover:bg-neutral-100 transition-all duration-300 group"
                       >
-                        Since AI Hackathon 2026
+                        Read the 2026 recap
                         <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-0.5 transition-transform" />
                       </Link>
 
-                      <Link
-                        href="/partners"
+                      <a
+                        href={HACKATHON_2026_RECAP.participantPortalHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
                         className="inline-flex items-center justify-center px-6 py-3 text-base font-semibold text-white border border-white/20 rounded-none hover:bg-white/5 transition-all duration-300 group"
                       >
-                        Partner for Hackathon 2026
-                        <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-0.5 transition-transform" />
-                      </Link>
+                        Participant sign-in
+                        <ExternalLink className="w-4 h-4 ml-2" aria-hidden="true" />
+                        <span className="sr-only"> to sinceai.app (opens in a new tab)</span>
+                      </a>
+
+                      <a
+                        href={HACKATHON_2026_RECAP.preregistration2027Href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center justify-center px-6 py-3 text-base font-semibold text-white border border-white/20 rounded-none hover:bg-white/5 transition-all duration-300 group"
+                      >
+                        Pre-register for Since AI 2027
+                        <ExternalLink className="w-4 h-4 ml-2" aria-hidden="true" />
+                        <span className="sr-only"> (opens in a new tab)</span>
+                      </a>
                     </div>
                   </div>
                 </div>

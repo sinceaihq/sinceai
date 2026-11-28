@@ -4,7 +4,9 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Logo from "@/components/brand/logo";
 import { TrackedLink } from "@/components/analytics/TrackedLink";
+import { ANALYTICS_EVENTS } from "@/lib/gtag";
 import { ORG } from "@/lib/org";
+import { HACKATHON_2026_RECAP } from "@/lib/sinceai";
 
 const NAV_LINKS = [
   { label: "Hackathon", href: "/hackathon" },
@@ -98,12 +100,13 @@ export const Navbar = () => {
             ))}
           </nav>
 
+          {/* Hackathon 2026 has concluded: the header sends people to the 2027 pre-registration. */}
           <TrackedLink
-            href="https://sinceai.app/sign-up"
-            analyticsEvent="register_click"
+            href={HACKATHON_2026_RECAP.preregistration2027Href}
+            analyticsEvent={ANALYTICS_EVENTS.PREREGISTER_2027_CLICK}
             className="hidden md:inline-block text-[13px] font-bold text-black bg-white rounded-none px-4 py-2 border border-white whitespace-nowrap transition-colors duration-300 hover:bg-neutral-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           >
-            Apply →<span className="sr-only"> (opens in a new tab)</span>
+            Pre-register 2027 →<span className="sr-only"> (Since AI 2027, opens in a new tab)</span>
           </TrackedLink>
 
           <button
@@ -184,11 +187,18 @@ export const Navbar = () => {
 
           <div className="mt-auto flex flex-col gap-3 pt-10">
             <TrackedLink
-              href="https://sinceai.app/sign-up"
-              analyticsEvent="register_click"
+              href={HACKATHON_2026_RECAP.preregistration2027Href}
+              analyticsEvent={ANALYTICS_EVENTS.PREREGISTER_2027_CLICK}
               className="inline-flex min-h-12 items-center justify-center text-sm font-bold text-black bg-white rounded-none px-5 py-3 transition-colors hover:bg-neutral-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
             >
-              Apply for Hackathon 2026 →<span className="sr-only"> (opens in a new tab)</span>
+              Pre-register for Since AI 2027 →<span className="sr-only"> (opens in a new tab)</span>
+            </TrackedLink>
+            <TrackedLink
+              href={HACKATHON_2026_RECAP.participantPortalHref}
+              analyticsEvent={ANALYTICS_EVENTS.PORTAL_SIGN_IN_CLICK}
+              className="inline-flex min-h-12 items-center justify-center text-sm font-semibold text-white border border-white/20 rounded-none px-5 py-3 transition-colors hover:border-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
+            >
+              Hackathon 2026 participants: sign in<span className="sr-only"> to sinceai.app (opens in a new tab)</span>
             </TrackedLink>
             <TrackedLink
               href={ORG.social.discord}
