@@ -18,6 +18,8 @@ const config: Config = {
     "<rootDir>/node_modules/",
     "<rootDir>/.next/",
     "<rootDir>/e2e/",
+    // The Astro site (#142) has its own checks (astro check, node --test, parity).
+    "<rootDir>/astro/",
   ],
 };
 

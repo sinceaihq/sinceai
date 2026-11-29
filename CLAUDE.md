@@ -40,6 +40,10 @@ Jest is configured (`npm run test`). Add tests when introducing testable logic.
 - `lib/hackathon-2026/` — Single source of truth for the Hackathon 2026 Field Guide (event facts, schedule, venues, challenge company rooms, BioCity stand plan, maps). Change times, rooms and stands here, never in components.
 - `components/guide/` — Field Guide UI. `twin/` is the campus twin: a to-scale three.js model of the event campus (EduCity, BioCity, Joki, streets, arrival routes), loaded only on demand. Read `docs/campus-twin/README.md` before changing it; its texts live in `lib/hackathon-2026/twin.ts`, its data pipeline in `scripts/twin/` with inputs in `data/campus-twin/sources/`. Re-render its posters with `scripts/render-guide-posters.mjs` after visible scene changes. QA browsers go through `scripts/twin/qa/gpu.mjs` (the dev machine has 16 GB shared with other projects — max 2 GPU browsers, Jest with `--maxWorkers=2`).
 
+### Astro migration (#142)
+
+`astro/` is the Astro version of this site, built side by side and not deployed (ADR: `docs/migration/ADR-0001-astro-side-by-side.md`). It has its own `package.json`; root `tsc`, ESLint and Jest ignore it. It imports shared facts from `lib/` and serves `public/`, so a change to a page already listed in `docs/migration/migrated-routes.txt` must be made in both `app/` and `astro/src/pages/`; `cd astro && npm run parity` checks metadata, headers and redirects against `docs/migration/baseline/`.
+
 ### API Routes
 
 - Contact submissions are handled client-side from the contact page; there is no server-side contact API route in this deployment.

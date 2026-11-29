@@ -1,0 +1,75 @@
+name: Astro
+
+# The Astro site (#142), built side by side with the Next.js site until the cutover. It never
+# deploys: this workflow builds both targets (Cloudflare and Node), serves them and checks the
+# migrated routes against the production baseline (docs/migration/).
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - "astro/**"
+      - "docs/migration/**"
+      - "scripts/migration/**"
+      - "lib/org.ts"
+      - "lib/og.ts"
+      - "lib/gtag.ts"
+      - "lib/redirects.ts"
+      - "lib/hackathon-2026/route.ts"
+      - "app/fonts/**"
+      - "app/favicon.ico"
+      - "public/**"
+      - ".github/workflows/astro.yml"
+  # Every pull request that touches the paths, whatever it targets (stacked PRs included).
+  pull_request:
+    paths:
+      - "astro/**"
+      - "docs/migration/**"
+      - "scripts/migration/**"
+      - "lib/org.ts"
+      - "lib/og.ts"
+      - "lib/gtag.ts"
+      - "lib/redirects.ts"
+      - "lib/hackathon-2026/route.ts"
+      - "app/fonts/**"
+      - "app/favicon.ico"
+      - "public/**"
+      - ".github/workflows/astro.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  astro:
+    name: Astro check, build and parity
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: astro
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          # Astro 7 needs Node >= 22.23.4.
+          node-version: "24"
+          cache: "npm"
+          cache-dependency-path: astro/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Type and template check
+        run: npx astro check
+
+      - name: Parity with production (Cloudflare and Node builds)
+        run: npm run parity
+
+      - name: Node server unit tests
+        run: npm test

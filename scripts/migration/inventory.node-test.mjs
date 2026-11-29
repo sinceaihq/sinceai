@@ -61,3 +61,16 @@ test("compare accepts documented exceptions, exact or by prefix", () => {
   );
   assert.deepEqual(problems, []);
 });
+
+test("compare --only limits the check to the migrated routes", () => {
+  const { problems } = compare({ pages: [page(), page({ path: "/later" })] }, { pages: [page()] }, [], ["/a"]);
+  assert.deepEqual(problems, []);
+});
+
+test("compare accepts a security header the old site did not send, but not a removed one", () => {
+  const { problems } = compare(
+    { pages: [page({ headers: { "x-frame-options": "DENY" } })] },
+    { pages: [page({ headers: { "strict-transport-security": "max-age=1" } })] },
+  );
+  assert.deepEqual(problems.map((p) => p.field), ["header:x-frame-options"]);
+});

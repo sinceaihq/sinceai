@@ -1,0 +1,147 @@
+---
+/** Site footer — port of components/layout/Footer.tsx (same links, text and classes). */
+import { ORG } from "../../../lib/org";
+
+const NAV_COLUMNS = [
+  {
+    label: "// build",
+    links: [
+      { name: "Hackathon 2026", href: "/hackathon" },
+      { name: "Events", href: "/events" },
+      { name: "Projects", href: "/projects" },
+      { name: "For Builders", href: "/for-builders" },
+      { name: "Blog", href: "/blog" },
+      { name: "Resources", href: "/resources" },
+    ],
+  },
+  {
+    label: "// organization",
+    links: [
+      { name: "About", href: "/about" },
+      { name: "Partners", href: "/partners" },
+      { name: "Press", href: "/press" },
+      { name: "Impact & Numbers", href: "/impact" },
+      { name: "FAQ", href: "/faq" },
+      { name: "Contact", href: "/contact" },
+    ],
+  },
+  {
+    label: "// explore",
+    links: [
+      { name: "European AI Ecosystem", href: "/europe-ai" },
+      { name: "AI Hackathons", href: "/ai-hackathons" },
+      { name: "Finland AI", href: "/finland-ai" },
+      { name: "Turku", href: "/turku" },
+      { name: "Production Support", href: "/production-support" },
+      { name: "Research to Market", href: "/research-to-market" },
+    ],
+  },
+];
+
+const SOCIAL_LINKS = [
+  { name: "Discord", href: ORG.social.discord },
+  { name: "LinkedIn", href: ORG.social.linkedin },
+  { name: "X", href: ORG.social.x },
+  { name: "GitHub", href: ORG.social.github },
+  { name: "Hugging Face", href: ORG.social.huggingface },
+  { name: "Instagram", href: ORG.social.instagram },
+  { name: "YouTube", href: ORG.social.youtube },
+  { name: "Telegram", href: ORG.social.telegram },
+  { name: "Substack", href: ORG.social.substack },
+  { name: "Reddit", href: ORG.social.reddit },
+  { name: "TikTok", href: ORG.social.tiktok },
+  { name: "Facebook", href: ORG.social.facebook },
+];
+
+const LEGAL_LINKS = [
+  { name: "Code of Conduct", href: "/code-of-conduct" },
+  { name: "Privacy Policy", href: "/privacy" },
+  { name: "Terms", href: "/terms" },
+];
+
+const SOCIAL_LINK =
+  "inline-flex min-h-11 items-center text-sm text-neutral-400 hover:text-white transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-white whitespace-nowrap md:min-h-9";
+// Rendered at build time; the year in the HTML is refreshed by the small script below so a page
+// prerendered in December still says the right year in January (#142: no manual annual edits).
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-white/10 bg-black">
+  <div class="mx-auto max-w-6xl py-24 px-6">
+    <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-10 mb-24">
+      <div class="max-w-[360px]">
+        <p class="text-[15px] font-medium text-white mb-2">Since AI</p>
+        <p class="text-sm text-neutral-400 leading-relaxed mb-4">
+          A global, execution-focused AI innovation ecosystem — where frontier AI becomes shipped products.
+        </p>
+        <a
+          href={`mailto:${ORG.contact.infoEmail}`}
+          class="inline-flex min-h-11 items-center text-sm text-neutral-400 hover:text-white transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
+        >
+          {ORG.contact.infoEmail}
+        </a>
+      </div>
+
+      <div class="max-w-[320px]">
+        <span class="text-xs font-mono uppercase tracking-widest text-white/55 block mb-4">// community</span>
+        <div class="flex flex-wrap gap-x-6 gap-y-1">
+          {
+            SOCIAL_LINKS.map((s) => (
+              <a
+                href={s.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-analytics-event={s.name === "Discord" ? "discord_join_click" : undefined}
+                class={SOCIAL_LINK}
+              >
+                {s.name} ↗
+              </a>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-2 md:grid-cols-3 gap-x-8 gap-y-12 md:gap-16 pt-16 border-t border-white/10 mb-16">
+      {
+        NAV_COLUMNS.map((col) => (
+          <nav aria-label={col.label}>
+            <span class="text-xs font-mono uppercase tracking-widest text-white/55 block mb-4 md:mb-6">{col.label}</span>
+            {col.links.map((link) => (
+              <a
+                href={link.href}
+                class="flex min-h-11 items-center py-1 text-sm leading-snug text-neutral-400 hover:text-white transition-colors md:block md:min-h-0 md:py-0 md:leading-loose focus-visible:outline focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2"
+              >
+                {link.name}
+              </a>
+            ))}
+          </nav>
+        ))
+      }
+    </div>
+
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between pt-10 border-t border-white/10 gap-4">
+      <p class="text-xs text-white/55 leading-relaxed">
+        {ORG.legalName} is a registered Finnish nonprofit association · Business ID {ORG.businessId} · Haukilahdenkatu 1 A 89, 02200 Espoo, Finland
+        <br />
+        © <span data-current-year>{year}</span> Since AI. All rights reserved.
+      </p>
+      <div class="flex flex-wrap items-center gap-x-6">
+        {
+          LEGAL_LINKS.map((l) => (
+            <a
+              href={l.href}
+              class="inline-flex min-h-11 items-center text-xs text-white/55 hover:text-white transition-colors whitespace-nowrap focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
+            >
+              {l.name}
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  for (const el of document.querySelectorAll("[data-current-year]")) el.textContent = String(new Date().getFullYear());
+</script>
