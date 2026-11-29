@@ -8,6 +8,8 @@
 
 # Content pages
 /faq
+/research-to-market
+/production-support
 
 # Not found
 /this-page-does-not-exist
