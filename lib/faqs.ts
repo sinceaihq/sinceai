@@ -1,3 +1,5 @@
+import { LIVE_DEMO_GUIDANCE_2027 } from "./sinceai";
+
 export type Faq = { question: string; answer: string };
 
 export const faqs: Faq[] = [
@@ -26,6 +28,7 @@ export const faqs: Faq[] = [
     answer:
       "Since AI Hackathon 2026 takes place November 6 to 8, 2026, in Turku, Finland: the opening (Friday 17:00) and the closing (Sunday) are at EduCity, Joukahaisenkatu 7, and teams build at BioCity and Joki next door. It targets 1,000+ builders, with 15 company challenges from Valmet, Bayer, Elisa, Meyer Turku, DNA, Traficom, Fonecta and more.",
   },
+  { question: LIVE_DEMO_GUIDANCE_2027.question, answer: LIVE_DEMO_GUIDANCE_2027.answer },
   {
     question: "Who can join Since AI?",
     answer:
