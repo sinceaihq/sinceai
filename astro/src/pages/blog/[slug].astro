@@ -21,7 +21,7 @@ const post = getPostBySlug(slug!)!;
 const body = renderPostBody(post.slug);
 
 const formatDate = (dateString: string) =>
-  new Date(dateString).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
+  new Date(dateString).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
 
 const url = getPostUrl(post.slug);
 const author = getAuthor(post.author);
@@ -36,6 +36,7 @@ const meta: PageMeta = {
   // app/blog/layout.tsx `other`, inherited by every post.
   other: { "article:section": "AI & Technology" },
   og: {
+    locale: "en_US",
     title: post.title,
     description: post.description,
     url,

@@ -44,6 +44,15 @@ export default defineConfig({
   redirects: Object.fromEntries(REDIRECTS.map((r) => [r.source, { destination: r.destination, status: r.status }])),
   vite: {
     plugins: [tailwindcss(), blogMdx],
+    // mdx-components.tsx (the Next.js site's MDX mapping) imports next/link; Next.js is not an Astro
+    // dependency, and on the server next/link only renders <a href>, which the shim does.
+    // dedupe: these always resolve from astro/node_modules, also when imported from repo-root files,
+    // so the build does not depend on the root install and there is one React.
+    resolve: {
+      alias: { "next/link": fileURLToPath(new URL("./src/lib/next-link-shim.ts", import.meta.url)) },
+      // clsx and tailwind-merge: imported by lib/utils.ts, which mdx-components.tsx uses (slugify).
+      dedupe: ["react", "react-dom", "clsx", "tailwind-merge"],
+    },
     // Shared typed facts (lib/org.ts, lib/redirects.ts …) and the brand contract live in the repo root.
     server: { fs: { allow: [repoRoot] } },
   },

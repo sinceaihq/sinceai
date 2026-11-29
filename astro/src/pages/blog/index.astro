@@ -37,6 +37,7 @@ const meta: PageMeta = {
   rss: "https://sinceai.ai/blog/feed.xml",
   other: { "article:section": "AI & Technology" },
   og: {
+    locale: "en_US",
     title: "AI Hackathon Guides & Community Resources | Since AI Blog",
     description:
       "Comprehensive guides from the leading global AI builders community. Hackathon strategies, tech stacks, project ideas, and developer events.",
@@ -61,7 +62,7 @@ const IDLE = "bg-transparent text-neutral-400 border-white/10 hover:border-white
 const BUTTON = "px-4 py-2 text-sm font-medium rounded-none border transition-all duration-300 cursor-pointer";
 
 const formatDate = (dateString: string) =>
-  new Date(dateString).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
+  new Date(dateString).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
 
 const breadcrumbSchema = getBreadcrumbSchema([
   { name: "Home", url: ORG.baseUrl },
@@ -195,40 +196,39 @@ const breadcrumbSchema = getBreadcrumbSchema([
       </div>
     </section>
   </main>
+  <script define:vars={{ ACTIVE, IDLE }}>
+    // The category filter: show one category's posts, with the same button styles as the React page.
+    const buttons = [...document.querySelectorAll("[data-blog-filters] [data-filter]")];
+    const cards = [...document.querySelectorAll("[data-category]")];
+    // The empty state exists only while a category has no posts, as in the React page.
+    const template = document.querySelector("template[data-blog-empty]");
+    let empty = null;
+    const swap = (el, from, to) => {
+      el.classList.remove(...from.split(" "));
+      el.classList.add(...to.split(" "));
+    };
+    for (const button of buttons) {
+      button.addEventListener("click", () => {
+        const value = button.dataset.filter;
+        for (const b of buttons) {
+          const on = b === button;
+          b.setAttribute("aria-pressed", String(on));
+          swap(b, on ? IDLE : ACTIVE, on ? ACTIVE : IDLE);
+        }
+        let shown = 0;
+        for (const card of cards) {
+          const show = value === "all" || card.dataset.category === value;
+          card.hidden = !show;
+          if (show) shown++;
+        }
+        if (shown === 0 && !empty && template) {
+          empty = template.content.firstElementChild.cloneNode(true);
+          template.after(empty);
+        } else if (shown > 0 && empty) {
+          empty.remove();
+          empty = null;
+        }
+      });
+    }
+  </script>
 </BaseLayout>
-
-<script define:vars={{ ACTIVE, IDLE }}>
-  // The category filter: show one category's posts, with the same button styles as the React page.
-  const buttons = [...document.querySelectorAll("[data-blog-filters] [data-filter]")];
-  const cards = [...document.querySelectorAll("[data-category]")];
-  // The empty state exists only while a category has no posts, as in the React page.
-  const template = document.querySelector("template[data-blog-empty]");
-  let empty = null;
-  const swap = (el, from, to) => {
-    el.classList.remove(...from.split(" "));
-    el.classList.add(...to.split(" "));
-  };
-  for (const button of buttons) {
-    button.addEventListener("click", () => {
-      const value = button.dataset.filter;
-      for (const b of buttons) {
-        const on = b === button;
-        b.setAttribute("aria-pressed", String(on));
-        swap(b, on ? IDLE : ACTIVE, on ? ACTIVE : IDLE);
-      }
-      let shown = 0;
-      for (const card of cards) {
-        const show = value === "all" || card.dataset.category === value;
-        card.hidden = !show;
-        if (show) shown++;
-      }
-      if (shown === 0 && !empty && template) {
-        empty = template.content.firstElementChild.cloneNode(true);
-        template.after(empty);
-      } else if (shown > 0 && empty) {
-        empty.remove();
-        empty = null;
-      }
-    });
-  }
-</script>

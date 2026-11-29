@@ -50,7 +50,7 @@ export function headersFor(pathname) {
   const { exact, prefixes, value } = contract.noindex;
   if (exact.includes(pathname) || prefixes.some((p) => pathname.startsWith(p))) h["X-Robots-Tag"] = value;
   h["Cache-Control"] = pathname.startsWith("/_astro/") ? contract.immutableCacheControl : contract.htmlCacheControl;
-  return { ...h, ...contract.pathHeaders?.[pathname] };
+  return h;
 }
 
 /** The file under dist/client for a URL path: exact, or the `.html` page (build.format "file"). */
@@ -72,10 +72,19 @@ export function resolveFile(pathname) {
   return undefined;
 }
 
+/**
+ * Headers from the HTTP contract (PATH_HEADERS) for the file actually served — matched on that file,
+ * not on how the URL was spelled (/blog/feed.xml/ or %2E), and never on an error page.
+ */
+export function fileHeaders(file, status) {
+  if (status !== 200) return {};
+  return contract.pathHeaders?.["/" + path.relative(CLIENT, file).split(path.sep).join("/")] ?? {};
+}
+
 function sendFile(req, res, file, status = 200) {
   res.statusCode = status;
-  // A type from the HTTP contract (PATH_HEADERS) wins over the one guessed from the extension.
-  if (!res.hasHeader("Content-Type")) res.setHeader("Content-Type", TYPES[path.extname(file).toLowerCase()] ?? "application/octet-stream");
+  res.setHeader("Content-Type", TYPES[path.extname(file).toLowerCase()] ?? "application/octet-stream");
+  for (const [k, v] of Object.entries(fileHeaders(file, status))) res.setHeader(k, v);
   res.setHeader("Content-Length", statSync(file).size);
   if (req.method === "HEAD") return res.end();
   createReadStream(file).pipe(res);

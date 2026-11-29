@@ -12,6 +12,9 @@ on:
       - "scripts/migration/**"
       # Shared facts and data the Astro pages import (org, schema, faqs, reach, partners, blog …).
       - "lib/**"
+      # The blog: post bodies and the MDX mapping they are rendered with.
+      - "content/blog/**"
+      - "mdx-components.tsx"
       - "e2e-astro/**"
       - "playwright.astro.config.ts"
       - "app/fonts/**"
@@ -26,6 +29,9 @@ on:
       - "scripts/migration/**"
       # Shared facts and data the Astro pages import (org, schema, faqs, reach, partners, blog …).
       - "lib/**"
+      # The blog: post bodies and the MDX mapping they are rendered with.
+      - "content/blog/**"
+      - "mdx-components.tsx"
       - "e2e-astro/**"
       - "playwright.astro.config.ts"
       - "app/fonts/**"
