@@ -11,6 +11,10 @@
  *
  * Dependency-free (Node built-ins only) so the same file can be vendored into sinceai-platform.
  * Options: --root <dir> (default: this repo).
+ *
+ * brand/consumers.json (optional, per repository): extra paths that get an exact copy of
+ * brand/dist/tokens.css — for an app whose build cannot see brand/ (sinceai-platform builds its
+ * frontend image from ./frontend). --check fails if a copy differs.
  */
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -85,7 +89,12 @@ export function build(root = ROOT) {
     durations.map((k) => `    ${k}: 0ms;`).join("\n") +
     `\n  }\n}\n`;
   const flat = JSON.stringify({ name: doc.name, version: doc.version, status: doc.status, source: `sha256:${sha256(src)}`, tokens }, null, 2) + "\n";
-  return { doc, tokens, files: { "brand/dist/tokens.css": css, "brand/dist/tokens.flat.json": flat } };
+  const files = { "brand/dist/tokens.css": css, "brand/dist/tokens.flat.json": flat };
+  const consumersPath = path.join(root, "brand/consumers.json");
+  if (existsSync(consumersPath)) {
+    for (const rel of JSON.parse(readFileSync(consumersPath, "utf8")).tokensCss ?? []) files[rel] = css;
+  }
+  return { doc, tokens, files };
 }
 
 /** Asset id → sha256 for every manifest entry, checking the bytes on disk. */
@@ -108,8 +117,10 @@ function main() {
   const { doc, files } = build(ROOT);
   const problems = [];
   if (!CHECK) {
-    mkdirSync(path.join(ROOT, "brand/dist"), { recursive: true });
-    for (const [rel, body] of Object.entries(files)) writeFileSync(path.join(ROOT, rel), body);
+    for (const [rel, body] of Object.entries(files)) {
+      mkdirSync(path.dirname(path.join(ROOT, rel)), { recursive: true });
+      writeFileSync(path.join(ROOT, rel), body);
+    }
     console.log(`brand: wrote ${Object.keys(files).join(", ")} (${doc.version})`);
   } else {
     for (const [rel, body] of Object.entries(files)) {

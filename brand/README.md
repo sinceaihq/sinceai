@@ -44,5 +44,8 @@ files in `manifest.json`.
    platform checkout run `node scripts/brand/build.mjs --check --against <path to this repo>`: it fails on
    any token, version, font or logo difference between the two.
 
-The script uses only Node built-ins, so both repositories run the same file. Everything here is public:
+The script uses only Node built-ins, so both repositories run the same file. A repository whose
+build cannot see `brand/` lists extra paths in `brand/consumers.json` (`{"tokensCss": [...]}`); the
+script keeps an exact copy of `dist/tokens.css` at each and `--check` fails if one differs. The
+platform uses this for `frontend/brand/tokens.css`. Everything here is public:
 no private strategy, data or credentials belong in this folder.
