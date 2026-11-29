@@ -1,4 +1,30 @@
 {
   "$description": "Intended differences between the old (Next.js) and new (Astro) site that the parity check accepts. Each entry: path (exact, or prefix ending in *), field (as printed by compare, or *), reason.",
-  "exceptions": []
+  "exceptions": [
+    {
+      "path": "/contact",
+      "field": "title",
+      "reason": "#145: /contact is replaced by a minimal institutional page (one H1 'Get in touch.', metadata from the issue, no FAQ wall, no team directory) on migration."
+    },
+    {
+      "path": "/contact",
+      "field": "description",
+      "reason": "#145: /contact is replaced by a minimal institutional page (one H1 'Get in touch.', metadata from the issue, no FAQ wall, no team directory) on migration. Removes the stale '1000+ AI developers' claim."
+    },
+    {
+      "path": "/contact",
+      "field": "h1",
+      "reason": "#145: /contact is replaced by a minimal institutional page (one H1 'Get in touch.', metadata from the issue, no FAQ wall, no team directory) on migration."
+    },
+    {
+      "path": "/contact",
+      "field": "jsonLd",
+      "reason": "#145: no FAQPage schema unless a matching visible FAQ exists; the page has none."
+    },
+    {
+      "path": "/contact",
+      "field": "ids",
+      "reason": "#145: the old form's field ids (name, email, subject, message) are replaced by contact-name, contact-email, contact-topic, contact-message; nothing links to them."
+    }
+  ]
 }

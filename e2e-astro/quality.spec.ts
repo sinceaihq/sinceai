@@ -149,3 +149,36 @@ test.describe("cookie consent", () => {
     await expect(banner).toBeVisible();
   });
 });
+
+test.describe("contact form (#145)", () => {
+  test("labelled fields; errors are announced, linked and focused; a failed send keeps the draft", async ({ page }) => {
+    await page.goto("/contact");
+    const form = page.locator("[data-contact-form]");
+    await expect(form).toBeVisible();
+    for (const name of ["Name", "Email", "Organisation (optional)", "Topic", "Message"]) {
+      await expect(page.getByLabel(name, { exact: true })).toBeVisible();
+    }
+    // Invalid: the server answers 400 and the enhanced form marks the fields.
+    await page.getByLabel("Email", { exact: true }).fill("nope");
+    await page.getByRole("button", { name: "Send message" }).click();
+    await expect(page.getByLabel("Name", { exact: true })).toBeFocused();
+    await expect(page.getByLabel("Name", { exact: true })).toHaveAttribute("aria-invalid", "true");
+    await expect(page.locator("#contact-email-error")).toBeVisible();
+    await expect(page.locator("[data-contact-status]")).toContainText("Check the highlighted fields");
+    // Valid, but the intake is unreachable in this test: no false "received", the draft stays.
+    await page.getByLabel("Name", { exact: true }).fill("Synthetic Tester");
+    await page.getByLabel("Email", { exact: true }).fill("tester@example.invalid");
+    await page.getByLabel("Topic", { exact: true }).selectOption("GENERAL");
+    await page.getByLabel("Message", { exact: true }).fill("Draft that must survive");
+    await page.getByRole("button", { name: "Send message" }).click();
+    await expect(page.locator("[data-contact-status]")).toContainText("could not be sent right now");
+    await expect(page.locator("[data-contact-status]")).not.toContainText("received");
+    await expect(page.getByLabel("Message", { exact: true })).toHaveValue("Draft that must survive");
+    await expect(page.getByRole("button", { name: "Send message" })).toBeEnabled();
+  });
+
+  test("a partnership CTA preselects the topic", async ({ page }) => {
+    await page.goto("/contact?topic=partnership");
+    await expect(page.getByLabel("Topic", { exact: true })).toHaveValue("PARTNERSHIP");
+  });
+});

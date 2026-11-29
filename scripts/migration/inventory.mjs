@@ -97,7 +97,8 @@ export function parseHtml(html) {
   const body = html.slice(Math.max(html.search(/<body/i), 0));
   const ids = [...new Set([...body.matchAll(/\sid\s*=\s*["']([^"']+)["']/gi)].map((m) => m[1]))]
     // React's generated ids (:r1:, «r1», _R_…) are not anchors anyone links to.
-    .filter((id) => !/^(:|«|_R_|radix-|headlessui-)/.test(id))
+    // React streaming boundaries (B:0, S:0) are not anchors either.
+    .filter((id) => !/^(:|«|_R_|radix-|headlessui-)/.test(id) && !/^[BSP]:\d+$/.test(id))
     .sort();
   const hrefs = [...body.matchAll(/<a\b[^>]*\shref\s*=\s*("([^"]*)"|'([^']*)')/gi)].map((m) => decode(m[2] ?? m[3] ?? ""));
   return {

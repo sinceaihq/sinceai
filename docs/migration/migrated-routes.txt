@@ -6,6 +6,9 @@
 /terms
 /code-of-conduct
 
+# Redesigned on migration (#145): intended differences in parity-exceptions.json
+/contact
+
 # Not found
 /this-page-does-not-exist
 
