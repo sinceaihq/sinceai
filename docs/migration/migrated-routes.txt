@@ -16,6 +16,7 @@
 /impact
 /ai-hackathons
 /press
+/events
 
 # Not found
 /this-page-does-not-exist
