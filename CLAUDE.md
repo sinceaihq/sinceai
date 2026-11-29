@@ -46,6 +46,8 @@ Jest is configured (`npm run test`). Add tests when introducing testable logic.
 
 ### Styling & Theming
 
+- `brand/` is the shared Since AI brand contract for sinceai.ai and sinceai.app (`tokens.json` → generated `brand/dist/tokens.css`, `--sai-*` variables; approved fonts and logos pinned by sha256 in `brand/manifest.json`). Read `brand/README.md` before changing colours, fonts or logos; `npm run brand:build` after editing `tokens.json`, `npm run brand:check` to verify. Status and open decisions: `brand/DECISIONS.md`.
+
 - Tailwind CSS v4 via PostCSS (`@tailwindcss/postcss`)
 - OKLCH color space with CSS custom properties in `app/globals.css`
 - Dark-first design (black background, `bg-black` on body)
