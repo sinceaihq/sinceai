@@ -1,6 +1,6 @@
 import { WithContext, FAQPage, Event, Blog, BlogPosting, BreadcrumbList, ItemList } from 'schema-dts'
 import { ORG } from './org'
-import { FIRST_EVENT, UPCOMING_EVENT_2026, getEventStatus, LINKS } from './sinceai'
+import { FIRST_EVENT, UPCOMING_EVENT_2026, NEXT_EVENT_2027, getEventStatus, LINKS } from './sinceai'
 import { blogPosts, type BlogPost } from './blog'
 import { getAuthor } from './authors'
 
@@ -91,6 +91,34 @@ export function getEventSchema(event: {
  * Get the First Event (flagship hackathon) schema
  * Uses the FIRST_EVENT constant for consistency
  */
+/**
+ * Since AI Hackathon 2027 (#134): date-only start and end (no clock times until they are confirmed),
+ * the city only (no venue yet), and the pre-registration page as its URL. No offers, prizes or performers.
+ */
+export function getNext2027EventSchema(): WithContext<Event> {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Event',
+    name: NEXT_EVENT_2027.name,
+    description: `Since AI's flagship AI hackathon in ${NEXT_EVENT_2027.place}, ${NEXT_EVENT_2027.dateRange}. Builders work on real company challenges and ship working AI products. Pre-registration is open.`,
+    url: NEXT_EVENT_2027.preregistrationHref,
+    startDate: NEXT_EVENT_2027.startDate,
+    endDate: NEXT_EVENT_2027.endDate,
+    eventStatus: 'https://schema.org/EventScheduled',
+    eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+    location: {
+      '@type': 'Place',
+      name: NEXT_EVENT_2027.place,
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: NEXT_EVENT_2027.city,
+        addressCountry: NEXT_EVENT_2027.country,
+      },
+    },
+    organizer: { '@type': 'Organization', name: ORG.name, url: ORG.baseUrl },
+  }
+}
+
 export function getFirstEventSchema(): WithContext<Event> {
   return {
     '@context': 'https://schema.org',

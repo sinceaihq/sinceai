@@ -12,7 +12,7 @@ Last-Updated: 2026-11-28
 - Headquarters: Turku, Finland
 - Scope: Global, open worldwide — 10,000+ AI builders in 120+ countries (123 countries on sinceai.app profiles)
 - Join: https://sinceai.app/sign-up · Discord https://discord.gg/vMWdrVUPws · Telegram https://t.me/sinceaihq
-- Flagship event: Since AI Hackathon 2026 — concluded. It took place November 6–8, 2026 in Turku, Finland (opening and closing at EduCity, building at BioCity and Joki; 15 company challenges from 15 named partners, MLH 2027 Season Member Event). Recap: https://sinceai.ai/hackathon#recap · Participants (photos, feedback survey, next steps): https://sinceai.app/dashboard · Since AI 2027 pre-registration: https://sinceai.app/events/since-ai-2027 · Project support: builders@sinceai.fi
+- Flagship event: Since AI Hackathon 2026 — concluded. It took place November 6–8, 2026 in Turku, Finland (opening and closing at EduCity, building at BioCity and Joki; 15 company challenges from 15 named partners, MLH 2027 Season Member Event). Recap: https://sinceai.ai/hackathon#recap · Participants (photos, feedback survey, next steps): https://sinceai.app/dashboard · Since AI Hackathon 2027 (15–17 October 2027, Turku, Finland) pre-registration: https://sinceai.app/events/since-ai-2027 · Project support: builders@sinceai.fi
 - Website: https://sinceai.ai
 - Open source: https://github.com/sinceaihq · Hugging Face https://huggingface.co/sinceaihq
 - Contact: info@sinceai.fi
