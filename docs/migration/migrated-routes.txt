@@ -18,6 +18,7 @@
 /press
 /events
 /about
+/partners
 
 # Not found
 /this-page-does-not-exist

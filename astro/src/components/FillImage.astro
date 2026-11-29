@@ -1,0 +1,22 @@
+---
+/**
+ * The markup next/image renders on the live site for an unoptimised `fill` image: lazy, async-decoded,
+ * absolutely filling its positioned parent. (`sizes` is dropped there, so it is not taken here.)
+ */
+interface Props {
+  src: string;
+  alt: string;
+  class?: string;
+}
+const { src, alt, class: className } = Astro.props;
+---
+
+<img
+  alt={alt}
+  loading="lazy"
+  decoding="async"
+  data-nimg="fill"
+  class={className}
+  style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent"
+  src={src}
+/>
