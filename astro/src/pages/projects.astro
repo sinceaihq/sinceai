@@ -1,0 +1,278 @@
+---
+/**
+ * Port of app/projects/page.tsx and its layout.tsx (text unchanged). The React page filtered the
+ * challenge themes in the browser; here every theme is rendered with its facets as data attributes,
+ * and a few lines of script apply lib/projects.ts filterChallengeThemes() rules (industry, modality,
+ * sponsor, search over title, summary, bullets, tags and sponsor) with the same chip styles. Without
+ * JavaScript every theme is listed, as on the Next.js site before hydration.
+ */
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Icon from "../components/Icon.astro";
+import type { PageMeta } from "../lib/meta";
+import { challengeThemes, getIndustries, getModalities, getSponsors } from "../../../lib/projects";
+import { ANALYTICS_EVENTS } from "../../../lib/gtag";
+
+const meta: PageMeta = {
+  title: "Projects - Since AI | Challenge Themes from Hackathon 2025",
+  description:
+    "AI prototypes built on real partner challenges at Since AI Hackathon 2025: maritime safety, industrial automation, B2B sales, environmental data and more.",
+  canonical: "https://sinceai.ai/projects",
+  keywords: ["AI hackathon projects", "AI prototypes", "hackathon challenge themes", "machine learning projects", "Turku AI projects", "Since AI projects"],
+  robots: "index, follow",
+  og: {
+    locale: "en_US",
+    title: "Projects — Since AI | Challenge Themes from Hackathon 2025",
+    description:
+      "High-signal prototypes from partner challenge themes. Maritime safety, industrial automation, B2B sales, and more. Built by 260+ AI builders in Turku.",
+    url: "https://sinceai.ai/projects",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Projects — Since AI | Challenge Themes from Hackathon 2025",
+    description:
+      "High-signal prototypes from partner challenge themes. Maritime safety, industrial automation, B2B sales, and more. Built by 260+ AI builders in Turku.",
+  },
+};
+
+// From app/projects/layout.tsx.
+const itemListSchema = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  name: "Since AI Hackathon Challenge Themes",
+  description: "Public summaries of challenge themes from Since AI Hackathon 2025",
+  numberOfItems: 10,
+};
+
+const DISCORD = "https://discord.gg/vMWdrVUPws";
+const FACETS = [
+  { key: "industry", label: "Industry", values: ["All", ...getIndustries()] },
+  { key: "modality", label: "Modality", values: ["All", ...getModalities()] },
+  { key: "sponsor", label: "Sponsor", values: ["All", ...getSponsors()] },
+];
+const CHIP = "px-4 py-2 text-sm font-medium rounded-none transition-all cursor-pointer";
+const CHIP_ON = "bg-white text-black";
+const CHIP_OFF = "bg-white/5 text-neutral-400 hover:bg-white/10 hover:text-white border border-white/10";
+const searchable = (t: (typeof challengeThemes)[number]) =>
+  [t.title, t.summary, ...t.bullets, ...t.tags, t.sponsor].join(" ").toLowerCase();
+---
+
+<BaseLayout meta={meta} schema={[itemListSchema]}>
+  <main class="flex flex-col w-full bg-black min-h-screen">
+    <section class="relative w-full px-6 py-24 md:py-32">
+          <div class="max-w-6xl mx-auto">
+            <div class="fade-in text-center">
+              <h1 class="text-5xl md:text-6xl lg:text-7xl font-bold text-white mb-6 tracking-tight">
+                Projects
+              </h1>
+
+              <p class="text-xl md:text-2xl text-neutral-400 max-w-3xl mx-auto mb-6">
+                High-signal prototypes built around real partner challenge themes.
+              </p>
+
+              <p class="text-sm text-white/55 max-w-2xl mx-auto">
+                Public summaries only. Full challenge materials and solutions are not published.
+              </p>
+            </div>
+          </div>
+        </section>
+
+    <section class="relative w-full px-6 py-8 border-t border-white/5">
+      <div class="max-w-6xl mx-auto">
+        <div class="fade-in-view">
+          <div class="mb-6">
+            <div class="relative">
+              <Icon name="Search" class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-white/55" />
+              <input
+                type="text"
+                id="project-search"
+                placeholder="Search themes, tags, or technologies..."
+                aria-label="Search themes, tags, or technologies"
+                data-project-search
+                class="w-full pl-12 pr-4 py-3 bg-white/5 border border-white/10 rounded-none text-white placeholder-neutral-500 focus:outline-none focus:border-white/20 transition-colors"
+              />
+            </div>
+          </div>
+
+          <div class="space-y-4">
+            {
+              FACETS.map((facet) => (
+                <div>
+                  <label class="text-xs text-white/55 uppercase tracking-wider mb-2 block">{facet.label}</label>
+                  <div class="flex flex-wrap gap-2" data-facet={facet.key}>
+                    {facet.values.map((value) => (
+                      <button
+                        type="button"
+                        data-value={value}
+                        aria-pressed={value === "All" ? "true" : "false"}
+                        class={`${CHIP} ${value === "All" ? CHIP_ON : CHIP_OFF}`}
+                      >
+                        {value}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="relative w-full px-6 py-24" aria-labelledby="themes-title">
+      <div class="max-w-6xl mx-auto">
+        <h2 id="themes-title" class="sr-only">Challenge themes</h2>
+        <template data-projects-empty>
+          <div class="text-center py-20">
+            <p class="text-white/55 text-lg">No themes match your filters. Try adjusting your selection.</p>
+          </div>
+        </template>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6" data-projects-grid>
+          {
+            challengeThemes.map((theme) => (
+              <div
+                class="fade-in-view border border-white/10 p-8 bg-white/[0.02] hover:border-white/20 transition-all duration-300 group"
+                data-industry={theme.industry}
+                data-modality={theme.modality.join("|")}
+                data-sponsor={theme.sponsor}
+                data-search={searchable(theme)}
+              >
+                <div class="flex items-center justify-between mb-4">
+                  <span class="text-xs font-semibold text-white/55 uppercase tracking-wider">{theme.sponsor}</span>
+                  <span class="text-xs text-white/55 px-2 py-1 rounded bg-white/5">{theme.industry}</span>
+                </div>
+                <h3 class="text-2xl font-bold text-white mb-3 group-hover:text-neutral-200 transition-colors">{theme.title}</h3>
+                <p class="text-neutral-400 mb-4 leading-relaxed">{theme.summary}</p>
+                <div class="mb-4">
+                  <p class="text-xs text-white/55 uppercase tracking-wider mb-2">What teams explored</p>
+                  <ul class="space-y-1.5">
+                    {theme.bullets.map((bullet) => (
+                      <li class="text-sm text-neutral-400 pl-4 relative before:content-['•'] before:absolute before:left-0 before:text-white/55">{bullet}</li>
+                    ))}
+                  </ul>
+                </div>
+                <div class="mb-6 p-4 bg-white/5 border border-white/5">
+                  <p class="text-xs text-white/55 uppercase tracking-wider mb-1">Why it matters</p>
+                  <p class="text-sm text-neutral-300">{theme.whyItMatters}</p>
+                </div>
+                <div class="flex flex-wrap gap-2 mb-6">
+                  {theme.tags.map((tag) => (
+                    <span class="px-2 py-1 text-xs font-medium text-neutral-400 bg-white/5 border border-white/10 rounded">{tag}</span>
+                  ))}
+                </div>
+                <div class="flex flex-wrap gap-x-6 pt-3 border-t border-white/5">
+                  <a
+                    href={DISCORD}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-analytics-event={ANALYTICS_EVENTS.DISCORD_JOIN_CLICK}
+                    class="inline-flex min-h-11 items-center whitespace-nowrap text-sm text-neutral-400 hover:text-white transition-colors"
+                  >
+                    Join builders →<span class="sr-only"> (opens in a new tab)</span>
+                  </a>
+                  <a href="/partners" class="inline-flex min-h-11 items-center whitespace-nowrap text-sm text-neutral-400 hover:text-white transition-colors">Sponsor a challenge →</a>
+                </div>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="relative w-full px-6 py-24 border-t border-white/5">
+          <div class="max-w-4xl mx-auto text-center">
+            <div class="fade-in-view">
+              <p class="text-neutral-400 mb-4">
+                <span class="text-white font-semibold">Since AI Hackathon 2025</span> — Nov 21–23, 2025 • EduCity, Turku • 260+ builders
+              </p>
+              <p class="text-white/55 text-sm">
+                <span class="text-neutral-300">Next:</span> Hackathon 2026 — November 6-8, 2026
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section class="relative w-full px-6 py-24 border-t border-white/5">
+          <div class="max-w-3xl mx-auto text-center">
+            <div class="fade-in-view">
+              <h2 class="text-3xl md:text-4xl font-bold text-white mb-4 tracking-tight">
+                Build with the Best
+              </h2>
+              <p class="text-lg text-neutral-400 mb-8 max-w-xl mx-auto">
+                Join 1000+ AI builders or partner with Since AI for your next challenge.
+              </p>
+
+              <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a
+                  href={DISCORD}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center justify-center px-6 py-3 text-base font-semibold text-black bg-white rounded-none hover:bg-neutral-100 transition-all duration-300"
+                >
+                  Join the Community
+                </a>
+
+                <a
+                  href="/partners"
+                  class="inline-flex items-center justify-center px-6 py-3 text-base font-semibold text-white border border-white/20 rounded-none hover:bg-white/5 transition-all duration-300"
+                >
+                  Partner with Since AI
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+  </main>
+
+  <script define:vars={{ CHIP_ON, CHIP_OFF }}>
+    // lib/projects.ts filterChallengeThemes(), applied to the rendered themes.
+    const state = { industry: "All", modality: "All", sponsor: "All", query: "" };
+    const cards = [...document.querySelectorAll("[data-projects-grid] > [data-industry]")];
+    const grid = document.querySelector("[data-projects-grid]");
+    const template = document.querySelector("template[data-projects-empty]");
+    let empty = null;
+    const swap = (el, from, to) => {
+      el.classList.remove(...from.split(" "));
+      el.classList.add(...to.split(" "));
+    };
+    const apply = () => {
+      const q = state.query.toLowerCase();
+      let shown = 0;
+      for (const card of cards) {
+        const ok =
+          (state.industry === "All" || card.dataset.industry === state.industry) &&
+          (state.modality === "All" || card.dataset.modality.split("|").includes(state.modality)) &&
+          (state.sponsor === "All" || card.dataset.sponsor === state.sponsor) &&
+          (!q || card.dataset.search.includes(q));
+        card.hidden = !ok;
+        if (ok) shown++;
+      }
+      // As in the React page: no grid, only the message, when nothing matches.
+      grid.hidden = shown === 0;
+      if (shown === 0 && !empty && template) {
+        empty = template.content.firstElementChild.cloneNode(true);
+        template.after(empty);
+      } else if (shown > 0 && empty) {
+        empty.remove();
+        empty = null;
+      }
+    };
+    for (const group of document.querySelectorAll("[data-facet]")) {
+      for (const button of group.querySelectorAll("[data-value]")) {
+        button.addEventListener("click", () => {
+          state[group.dataset.facet] = button.dataset.value;
+          for (const b of group.querySelectorAll("[data-value]")) {
+            const selected = b === button;
+            b.setAttribute("aria-pressed", String(selected));
+            swap(b, selected ? CHIP_OFF : CHIP_ON, selected ? CHIP_ON : CHIP_OFF);
+          }
+          apply();
+        });
+      }
+    }
+    document.querySelector("[data-project-search]")?.addEventListener("input", (e) => {
+      state.query = e.target.value;
+      apply();
+    });
+  </script>
+</BaseLayout>

@@ -20,6 +20,7 @@
 /about
 /partners
 /resources
+/projects
 
 # Blog (posts: MDX rendered at build time with the site's own components)
 /blog
