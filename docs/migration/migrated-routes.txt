@@ -41,3 +41,10 @@
 /hackathon-2026
 /hackathon-2026/guide/challenge-partners/tba-2
 /hackathon-2026/guide/calendar/challenge-partners/tba-2
+
+# Crawler files (#144): robots and sitemap from app/robots.ts and app/sitemap.ts; the .txt files from public/
+/robots.txt
+/sitemap.xml
+/llms.txt
+/llms-full.txt
+/ai.txt
