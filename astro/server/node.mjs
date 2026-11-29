@@ -50,7 +50,7 @@ export function headersFor(pathname) {
   const { exact, prefixes, value } = contract.noindex;
   if (exact.includes(pathname) || prefixes.some((p) => pathname.startsWith(p))) h["X-Robots-Tag"] = value;
   h["Cache-Control"] = pathname.startsWith("/_astro/") ? contract.immutableCacheControl : contract.htmlCacheControl;
-  return h;
+  return { ...h, ...contract.pathHeaders?.[pathname] };
 }
 
 /** The file under dist/client for a URL path: exact, or the `.html` page (build.format "file"). */
@@ -74,7 +74,8 @@ export function resolveFile(pathname) {
 
 function sendFile(req, res, file, status = 200) {
   res.statusCode = status;
-  res.setHeader("Content-Type", TYPES[path.extname(file).toLowerCase()] ?? "application/octet-stream");
+  // A type from the HTTP contract (PATH_HEADERS) wins over the one guessed from the extension.
+  if (!res.hasHeader("Content-Type")) res.setHeader("Content-Type", TYPES[path.extname(file).toLowerCase()] ?? "application/octet-stream");
   res.setHeader("Content-Length", statSync(file).size);
   if (req.method === "HEAD") return res.end();
   createReadStream(file).pipe(res);

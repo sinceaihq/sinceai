@@ -1,0 +1,234 @@
+---
+/**
+ * Port of app/blog/page.tsx and app/blog/layout.tsx (text unchanged). The category filter was React
+ * state; here every post is rendered and a few lines of script show one category at a time, with the
+ * same button styles. Without JavaScript every post is listed, as on the Next.js site.
+ */
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Icon from "../../components/Icon.astro";
+import NewsletterSignup from "../../components/NewsletterSignup.astro";
+import type { PageMeta } from "../../lib/meta";
+import { ORG } from "../../../../lib/org";
+import { BLOG_CATEGORIES, blogPosts } from "../../../../lib/blog";
+import { getBlogFAQSchema, getBlogItemListSchema, getBlogSchema, getBreadcrumbSchema } from "../../../../lib/schema";
+import { ANALYTICS_EVENTS } from "../../../../lib/gtag";
+
+const meta: PageMeta = {
+  title: "AI Hackathon Guides & Community Resources | Since AI Blog",
+  description:
+    "Guides from the global Since AI builder community: hackathon strategy, tech stack choices, project ideas and the best AI developer events worldwide.",
+  canonical: "https://sinceai.ai/blog",
+  keywords: [
+    "AI hackathon guide",
+    "hackathon team building",
+    "AI hackathon tips",
+    "win hackathon",
+    "hackathon tech stack",
+    "AI project ideas",
+    "hackathon demo",
+    "AI hackathons global",
+    "best hackathons",
+    "AI community blog",
+    "hackathon strategies",
+    "AI development tools",
+    "global developer events",
+    "Since AI blog",
+  ],
+  rss: "https://sinceai.ai/blog/feed.xml",
+  other: { "article:section": "AI & Technology" },
+  og: {
+    title: "AI Hackathon Guides & Community Resources | Since AI Blog",
+    description:
+      "Comprehensive guides from the leading global AI builders community. Hackathon strategies, tech stacks, project ideas, and developer events.",
+    url: "https://sinceai.ai/blog",
+    type: "website",
+    image: { url: "https://sinceai.ai/api/og/blog", width: 1200, height: 630, alt: "Since AI Blog - AI Hackathon Guides & Resources" },
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "AI Hackathon Guides & Community Resources | Since AI Blog",
+    description:
+      "Comprehensive guides from the leading global AI builders community. Hackathon strategies, tech stacks, project ideas, and developer events.",
+  },
+};
+
+const FILTER_OPTIONS = [
+  { value: "all", label: "All Posts" },
+  ...Object.entries(BLOG_CATEGORIES).map(([key, { label }]) => ({ value: key, label })),
+];
+const ACTIVE = "bg-white text-black border-white";
+const IDLE = "bg-transparent text-neutral-400 border-white/10 hover:border-white/30 hover:text-neutral-200";
+const BUTTON = "px-4 py-2 text-sm font-medium rounded-none border transition-all duration-300 cursor-pointer";
+
+const formatDate = (dateString: string) =>
+  new Date(dateString).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
+
+const breadcrumbSchema = getBreadcrumbSchema([
+  { name: "Home", url: ORG.baseUrl },
+  { name: "Blog", url: `${ORG.baseUrl}/blog` },
+]);
+---
+
+<BaseLayout meta={meta} schema={[getBlogSchema(), getBlogItemListSchema(), breadcrumbSchema, getBlogFAQSchema()]}>
+  <main class="flex flex-col w-full bg-black min-h-screen">
+    <section class="relative w-full px-6 py-24 md:py-32">
+      <div class="max-w-5xl mx-auto">
+        <div class="fade-in text-center">
+          <nav aria-label="Breadcrumb" class="mb-8">
+            <ol class="flex items-center justify-center gap-1 text-sm text-white/55">
+              <li><a href="/" class="hover:text-neutral-300 transition-colors">Home</a></li>
+              <li><Icon name="ChevronRight" class="w-3 h-3" /></li>
+              <li><span class="text-neutral-300">Blog</span></li>
+            </ol>
+          </nav>
+
+          <h1 class="text-5xl md:text-6xl lg:text-7xl font-bold text-white mb-6 tracking-tight">AI Hackathon Guides &amp; Community Resources</h1>
+          <p class="text-xl md:text-2xl text-neutral-400 max-w-3xl mx-auto leading-relaxed">
+            Comprehensive guides from the leading global AI builders community. Learn hackathon strategies, AI development
+            techniques, and discover the best developer events globally.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="relative w-full px-6 pb-4">
+      <div class="max-w-5xl mx-auto">
+        <div class="fade-in flex flex-wrap gap-2 justify-center" data-blog-filters>
+          {
+            FILTER_OPTIONS.map((option) => (
+              <button
+                type="button"
+                data-filter={option.value}
+                aria-pressed={option.value === "all" ? "true" : "false"}
+                class={`${BUTTON} ${option.value === "all" ? ACTIVE : IDLE}`}
+              >
+                {option.label}
+              </button>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="relative w-full px-6 py-24 border-t border-white/5">
+      <div class="max-w-5xl mx-auto">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {
+            blogPosts.map((post) => (
+              <div class="fade-in-view" data-category={post.category}>
+                <a
+                  href={`/blog/${post.slug}`}
+                  class="group flex flex-col justify-between h-full p-8 md:p-10 border border-white/10 bg-white/[0.02] hover:bg-white/[0.03] hover:border-white/20 transition-all duration-300"
+                >
+                  <article>
+                    <div class="flex flex-wrap gap-2 mb-6">
+                      {post.tags.map((tag) => (
+                        <span class="px-3 py-1 text-xs font-medium text-neutral-300 bg-white/5 border border-white/10 rounded-full">{tag}</span>
+                      ))}
+                    </div>
+                    <h2 class="text-2xl md:text-3xl font-bold text-white mb-4 tracking-tight group-hover:text-neutral-200 transition-colors">{post.title}</h2>
+                    <p class="text-base text-neutral-400 leading-relaxed mb-4">{post.excerpt}</p>
+                    <p class="text-sm text-white/55 italic leading-relaxed mb-6">{post.keyTakeaway}</p>
+                    <div class="flex items-center gap-4 text-sm text-white/55 mb-8">
+                      <span class="flex items-center gap-1.5">
+                        <Icon name="Clock" class="w-3.5 h-3.5" />
+                        {post.readingTime} min read
+                      </span>
+                      <time datetime={post.datePublished}>{formatDate(post.datePublished)}</time>
+                    </div>
+                  </article>
+                  <div class="flex items-center gap-2 text-white font-semibold group-hover:gap-3 transition-all duration-300">
+                    <span>Read article</span>
+                    <Icon name="ArrowRight" class="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+                  </div>
+                </a>
+              </div>
+            ))
+          }
+        </div>
+
+        <template data-blog-empty>
+          <div class="text-center py-16">
+            <p class="text-neutral-400 text-lg">No posts in this category yet. Check back soon!</p>
+          </div>
+        </template>
+      </div>
+    </section>
+
+    <section class="relative w-full px-6 py-24 border-t border-white/5">
+      <div class="max-w-3xl mx-auto">
+        <NewsletterSignup />
+      </div>
+    </section>
+
+    <section class="relative w-full px-6 py-24 border-t border-white/5">
+      <div class="max-w-3xl mx-auto text-center">
+        <div class="fade-in-view">
+          <h3 class="text-3xl md:text-4xl font-bold text-white mb-4 tracking-tight">Follow Since AI</h3>
+          <p class="text-lg text-neutral-400 mb-8 max-w-xl mx-auto">More guides and insights from the Since AI community, published regularly.</p>
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <a
+              href={ORG.social.substack}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center px-6 py-3 text-base font-semibold text-black bg-white rounded-none hover:bg-neutral-100 transition-all duration-300 group"
+            >
+              Subscribe on Substack
+              <Icon name="ArrowUpRight" class="w-4 h-4 ml-2 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+            </a>
+            <a
+              href={ORG.social.discord}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-analytics-event={ANALYTICS_EVENTS.DISCORD_JOIN_CLICK}
+              class="inline-flex items-center justify-center px-6 py-3 text-base font-semibold text-white rounded-none border border-white/20 hover:border-white transition-colors duration-300 group"
+            >
+              Join the Discord
+              <Icon name="ArrowUpRight" class="w-4 h-4 ml-2 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+            </a>
+          </div>
+          <p class="mt-6 text-sm text-white/55">
+            Prefer a reader? Subscribe via{" "}
+            <a href="/blog/feed.xml" class="text-neutral-300 hover:text-white underline underline-offset-4 transition-colors">RSS</a>.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+</BaseLayout>
+
+<script define:vars={{ ACTIVE, IDLE }}>
+  // The category filter: show one category's posts, with the same button styles as the React page.
+  const buttons = [...document.querySelectorAll("[data-blog-filters] [data-filter]")];
+  const cards = [...document.querySelectorAll("[data-category]")];
+  // The empty state exists only while a category has no posts, as in the React page.
+  const template = document.querySelector("template[data-blog-empty]");
+  let empty = null;
+  const swap = (el, from, to) => {
+    el.classList.remove(...from.split(" "));
+    el.classList.add(...to.split(" "));
+  };
+  for (const button of buttons) {
+    button.addEventListener("click", () => {
+      const value = button.dataset.filter;
+      for (const b of buttons) {
+        const on = b === button;
+        b.setAttribute("aria-pressed", String(on));
+        swap(b, on ? IDLE : ACTIVE, on ? ACTIVE : IDLE);
+      }
+      let shown = 0;
+      for (const card of cards) {
+        const show = value === "all" || card.dataset.category === value;
+        card.hidden = !show;
+        if (show) shown++;
+      }
+      if (shown === 0 && !empty && template) {
+        empty = template.content.firstElementChild.cloneNode(true);
+        template.after(empty);
+      } else if (shown > 0 && empty) {
+        empty.remove();
+        empty = null;
+      }
+    });
+  }
+</script>

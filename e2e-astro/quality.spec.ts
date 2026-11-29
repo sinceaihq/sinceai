@@ -5,16 +5,20 @@ import path from "node:path";
 
 /**
  * Release gate for the migrated Astro routes (#148). Every route in docs/migration/migrated-routes.txt
- * that answers 200 is a page under test; redirects and the 404 probe are covered by `npm run parity`.
+ * that answers 200 with HTML is a page under test; redirects and the 404 probe are covered by `npm run parity`.
  */
 const ROUTES = readFileSync(path.join(__dirname, "../docs/migration/migrated-routes.txt"), "utf8")
   .split("\n")
   .map((l) => l.replace(/#.*/, "").trim())
   .filter(Boolean);
 const BASELINE = JSON.parse(readFileSync(path.join(__dirname, "../docs/migration/baseline/production-a73a43d.json"), "utf8")) as {
-  pages: { path: string; status: number }[];
+  pages: { path: string; status: number; headers?: Record<string, string> }[];
 };
-const PAGES = ROUTES.filter((r) => BASELINE.pages.find((p) => p.path === r)?.status === 200);
+// HTML pages only: a migrated feed (/blog/feed.xml) is checked by parity, not as a page.
+const PAGES = ROUTES.filter((r) => {
+  const page = BASELINE.pages.find((p) => p.path === r);
+  return page?.status === 200 && (page.headers?.["content-type"] ?? "text/html").startsWith("text/html");
+});
 
 /** The widths #148 lists; one sweep per page instead of a project per width. */
 const WIDTHS = [320, 360, 375, 390, 414, 430, 480, 768, 820, 1024, 1280, 1366, 1440, 1920, 2560, 3840];

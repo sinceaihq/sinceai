@@ -25,6 +25,14 @@ export interface PageMeta {
   keywords?: readonly string[];
   og?: { title?: string; description?: string; url?: string; type?: string; image?: OgImage };
   twitter?: { card?: "summary" | "summary_large_image"; title?: string; description?: string; site?: string; creator?: string };
+  /** Replaces the root author (Next.js `authors`): <meta name="author"> and <link rel="author">. */
+  author?: { name: string; url?: string };
+  /** An RSS feed for this page (Next.js `alternates.types["application/rss+xml"]`). */
+  rss?: string;
+  /** Article Open Graph fields (Next.js `openGraph` with `type: "article"`). */
+  article?: { publishedTime: string; modifiedTime?: string; authors: readonly string[]; tags: readonly string[] };
+  /** Extra <meta name> tags (Next.js `other`), e.g. article:section. */
+  other?: Record<string, string>;
 }
 
 /** Root-level metadata every page carries (app/layout.tsx `metadata`). */
