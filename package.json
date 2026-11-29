@@ -30,7 +30,8 @@
     "test:coverage": "jest --coverage",
     "test:e2e": "playwright test",
     "migration:inventory": "node scripts/migration/inventory.mjs crawl",
-    "migration:compare": "node scripts/migration/inventory.mjs compare"
+    "migration:compare": "node scripts/migration/inventory.mjs compare",
+    "test:astro": "playwright test -c playwright.astro.config.ts"
   },
   "dependencies": {
     "@emailjs/browser": "^4.4.1",
