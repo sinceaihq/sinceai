@@ -49,14 +49,19 @@ controls and media use `0.5rem` (the product today). Nothing else may differ.
 **D6 — Assets are pinned by hash.** `brand/manifest.json` lists the approved fonts and logos with
 sha256. Both repositories ship the same bytes; the check fails on any drift.
 
-## 3. Open — needs the organiser
+## 3. Approved (29 Nov 2026)
 
-1. Visual approval of D1 and D3 on real screens (side-by-side screenshots at 390/768/1440 come with the
-   first adoption PRs on each domain, not with this contract PR).
-2. Whether the product's lime has a role worth keeping (for example achievement or "live" states). The
-   contract retires it unless the organiser asks to keep it as a status colour.
-3. Favicon and app icon: the website ships `app/favicon.ico`; the product uses a different 500 px icon
-   (`since-ai-icon.png`, not byte-identical to any manifest mark). Pick one source mark for both.
+The organisers approved D1–D4 on 29 Nov 2026:
+- Inter is the shared primary family.
+- JetBrains Mono is only for genuine technical content.
+- The violet accent is the single accent.
+- The neutral palette is the accessible one above.
+
+Each domain adopts them in small PRs, each with before/after screenshots. The first are website #167 and platform `sprint/issue-522-inter-primary`.
+
+Still open, and not blocking:
+1. Whether the product's lime keeps a role as a status colour. Until someone asks for it, it is retired.
+2. One source mark for the favicon and the app icon on both domains.
 
 ## 4. Rollout (each step a separate, reviewable PR)
 
