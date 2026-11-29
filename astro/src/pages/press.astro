@@ -10,8 +10,10 @@ const meta: PageMeta = {
   description:
     "Press kit for Since AI, a global, execution-focused AI innovation ecosystem: 10,000+ AI builders, 100+ partners and supporters. Media: info@sinceai.fi.",
   canonical: "https://sinceai.ai/press",
+  // The Next.js metadata sets robots { index, follow } (so no googlebot) and og locale en_US.
+  robots: "index, follow",
   keywords: ["Since AI press", "AI community media", "Finland AI news", "Turku tech press", "hackathon press release", "AI community Finland"],
-  og: {
+  og: { locale: "en_US",
     title: "Press & Media — Since AI",
     description:
       "Press kit for Since AI, a global, execution-focused AI innovation ecosystem: 10,000+ AI builders, 100+ partners and supporters. Media: info@sinceai.fi.",

@@ -12,6 +12,8 @@ const meta: PageMeta = {
   title: "Events — Since AI Hackathons & AI Builder Meetups",
   description: `Hackathons and meetups for builders who ship. ${COPY.firstEventLineShort}. Next: Since AI Hackathon 2026, 6–8 November.`,
   canonical: "https://sinceai.ai/events",
+  // The Next.js metadata sets robots { index, follow } (so no googlebot) and og locale en_US.
+  robots: "index, follow",
   keywords: [
     "Since AI hackathon",
     "AI hackathon Turku",
@@ -22,7 +24,7 @@ const meta: PageMeta = {
     "Turku tech events",
     "Global AI events",
   ],
-  og: {
+  og: { locale: "en_US",
     title: "Events — Since AI Hackathons & AI Builder Meetups",
     description: `Global execution-focused AI hackathons. ${FIRST_EVENT.attendance} builders at the inaugural event, 30+ projects shipped. Since AI Hackathon 2026: November 6–8, Turku.`,
     url: "https://sinceai.ai/events",
