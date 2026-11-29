@@ -10,6 +10,9 @@
 /faq
 /research-to-market
 /production-support
+/finland-ai
+/for-builders
+/europe-ai
 
 # Not found
 /this-page-does-not-exist
