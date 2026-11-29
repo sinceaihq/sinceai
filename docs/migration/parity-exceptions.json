@@ -1,0 +1,4 @@
+{
+  "$description": "Intended differences between the old (Next.js) and new (Astro) site that the parity check accepts. Each entry: path (exact, or prefix ending in *), field (as printed by compare, or *), reason.",
+  "exceptions": []
+}
