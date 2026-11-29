@@ -19,6 +19,7 @@
 /events
 /about
 /partners
+/resources
 
 # Not found
 /this-page-does-not-exist
