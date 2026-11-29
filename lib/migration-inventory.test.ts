@@ -8,9 +8,9 @@ import path from "node:path";
 const ROOT = path.resolve(__dirname, "..");
 
 describe("Astro migration parity tooling (#142)", () => {
-  it("passes its own unit tests (node --test scripts/migration/inventory.test.mjs)", () => {
+  it("passes its own unit tests (node --test scripts/migration/inventory.node-test.mjs)", () => {
     expect(() =>
-      execFileSync(process.execPath, ["--test", path.join(ROOT, "scripts/migration/inventory.test.mjs")], { stdio: "pipe" }),
+      execFileSync(process.execPath, ["--test", path.join(ROOT, "scripts/migration/inventory.node-test.mjs")], { stdio: "pipe" }),
     ).not.toThrow();
   });
 

@@ -1,4 +1,4 @@
-// node --test scripts/migration/inventory.test.mjs  (also run by Jest: lib/migration-inventory.test.ts)
+// node --test scripts/migration/inventory.node-test.mjs  (also run by Jest: lib/migration-inventory.test.ts; the name keeps Jest from collecting it directly)
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { compare, internalPaths, parseHtml } from "./inventory.mjs";
