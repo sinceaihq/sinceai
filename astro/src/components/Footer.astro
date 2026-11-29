@@ -4,7 +4,7 @@ import { ORG } from "../../../lib/org";
 
 const NAV_COLUMNS = [
   {
-    label: "// build",
+    label: "Build",
     links: [
       { name: "Hackathon 2026", href: "/hackathon" },
       { name: "Events", href: "/events" },
@@ -15,7 +15,7 @@ const NAV_COLUMNS = [
     ],
   },
   {
-    label: "// organization",
+    label: "Organization",
     links: [
       { name: "About", href: "/about" },
       { name: "Partners", href: "/partners" },
@@ -26,7 +26,7 @@ const NAV_COLUMNS = [
     ],
   },
   {
-    label: "// explore",
+    label: "Explore",
     links: [
       { name: "European AI Ecosystem", href: "/europe-ai" },
       { name: "AI Hackathons", href: "/ai-hackathons" },
@@ -83,7 +83,7 @@ const year = new Date().getFullYear();
       </div>
 
       <div class="max-w-[320px]">
-        <span class="text-xs font-mono uppercase tracking-widest text-white/55 block mb-4">// community</span>
+        <span class="text-xs font-semibold uppercase tracking-widest text-white/55 block mb-4">Community</span>
         <div class="flex flex-wrap gap-x-6 gap-y-1">
           {
             SOCIAL_LINKS.map((s) => (
@@ -106,7 +106,7 @@ const year = new Date().getFullYear();
       {
         NAV_COLUMNS.map((col) => (
           <nav aria-label={col.label}>
-            <span class="text-xs font-mono uppercase tracking-widest text-white/55 block mb-4 md:mb-6">{col.label}</span>
+            <span class="text-xs font-semibold uppercase tracking-widest text-white/55 block mb-4 md:mb-6">{col.label}</span>
             {col.links.map((link) => (
               <a
                 href={link.href}
