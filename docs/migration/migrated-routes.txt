@@ -17,6 +17,7 @@
 /ai-hackathons
 /press
 /events
+/about
 
 # Not found
 /this-page-does-not-exist
