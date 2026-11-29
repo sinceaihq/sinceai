@@ -6,6 +6,9 @@
 /terms
 /code-of-conduct
 
+# Content pages
+/faq
+
 # Not found
 /this-page-does-not-exist
 
