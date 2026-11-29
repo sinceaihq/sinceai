@@ -15,6 +15,7 @@
 /europe-ai
 /impact
 /ai-hackathons
+/press
 
 # Not found
 /this-page-does-not-exist
