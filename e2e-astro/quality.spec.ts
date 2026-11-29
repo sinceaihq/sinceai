@@ -14,7 +14,9 @@ const ROUTES = readFileSync(path.join(__dirname, "../docs/migration/migrated-rou
 const BASELINE = JSON.parse(readFileSync(path.join(__dirname, "../docs/migration/baseline/production-a73a43d.json"), "utf8")) as {
   pages: { path: string; status: number }[];
 };
-const PAGES = ROUTES.filter((r) => BASELINE.pages.find((p) => p.path === r)?.status === 200);
+/** Pages new on the Astro site (no Next.js original, so not in the baseline): gated the same way. */
+const NEW_PAGES = ["/careers"];
+const PAGES = [...ROUTES.filter((r) => BASELINE.pages.find((p) => p.path === r)?.status === 200), ...NEW_PAGES];
 
 /** The widths #148 lists; one sweep per page instead of a project per width. */
 const WIDTHS = [320, 360, 375, 390, 414, 430, 480, 768, 820, 1024, 1280, 1366, 1440, 1920, 2560, 3840];

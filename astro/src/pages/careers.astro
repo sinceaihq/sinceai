@@ -1,0 +1,379 @@
+---
+/**
+ * /careers (#146): year-round expressions of interest. Rendered on demand: whether the form shows,
+ * and for which roles, comes from the platform (GET /api/careers/availability, #526) on every visit
+ * — failing closed. The same URL takes the form's POST, works without JavaScript, and forwards only
+ * allowlisted fields with the server-held credential. "Received" only after the platform's receipt.
+ */
+import { getSecret } from "astro:env/server";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { ORG } from "../../../lib/org";
+import { getBreadcrumbSchema } from "../../../lib/schema";
+import type { PageMeta } from "../lib/meta";
+import { newIdempotencyKey } from "../lib/contact";
+import {
+  careersUrls,
+  fetchAvailability,
+  forwardApplication,
+  LIMITS,
+  roleFromSlug,
+  ROLES,
+  validate,
+  type ApplicationFields,
+  type ApplyResult,
+  type FieldErrors,
+} from "../lib/careers";
+
+export const prerender = false;
+
+const intakeUrl = getSecret("CONTACT_INTAKE_URL");
+const urls = careersUrls(intakeUrl);
+const token = getSecret("CONTACT_INTAKE_TOKEN");
+const availability = urls && token ? await fetchAvailability(urls.availability) : { accepting: false, roles: [], noticeVersion: null };
+const open = availability.accepting ? availability.roles : [];
+
+let fields: ApplicationFields = { role: roleFromSlug(Astro.url.searchParams.get("role")), name: "", email: "", profileUrl: "", about: "", availability: "" };
+if (fields.role && !open.includes(fields.role as (typeof open)[number])) fields.role = "";
+let errors: FieldErrors = {};
+let result: ApplyResult | undefined;
+let idempotencyKey = newIdempotencyKey();
+const wantsJson = (Astro.request.headers.get("accept") ?? "").includes("application/json");
+
+if (Astro.request.method === "POST") {
+  if (Number(Astro.request.headers.get("content-length") ?? 0) > LIMITS.body) {
+    return new Response(wantsJson ? JSON.stringify({ kind: "too_large" }) : "Application too large.", { status: 413 });
+  }
+  const form = await Astro.request.formData();
+  const str = (k: string) => {
+    const v = form.get(k);
+    return typeof v === "string" ? v : "";
+  };
+  fields = { role: str("role"), name: str("name"), email: str("email"), profileUrl: str("profileUrl"), about: str("about"), availability: str("availability") };
+  const presentedKey = str("idempotency_key");
+  if (/^[A-Za-z0-9_-]{22,128}$/.test(presentedKey)) idempotencyKey = presentedKey;
+
+  if (!availability.accepting) {
+    result = { kind: "closed" };
+  } else if (str("website")) {
+    result = { kind: "unavailable" }; // honeypot: nothing forwarded
+  } else {
+    const checked = validate(fields, open);
+    if (!checked.ok) {
+      errors = checked.errors;
+      result = { kind: "invalid", errors };
+    } else {
+      fields = checked.value;
+      result = await forwardApplication(checked.value, idempotencyKey, Astro.clientAddress, {
+        url: urls?.apply,
+        token,
+        clientSecret: getSecret("CONTACT_CLIENT_SECRET"),
+      });
+      if (result.kind === "invalid") errors = result.errors;
+    }
+  }
+  const status = { received: 202, invalid: 400, rate_limited: 429, closed: 409, unavailable: 503 }[result.kind];
+  if (wantsJson) {
+    return new Response(JSON.stringify(result), { status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" } });
+  }
+  Astro.response.status = status === 202 ? 200 : status;
+}
+Astro.response.headers.set("Cache-Control", "no-store");
+
+const received = result?.kind === "received";
+const showForm = open.length > 0 && !received;
+const firstInvalid = (["role", "name", "email", "profileUrl", "about", "availability"] as const).find((f) => errors[f]);
+
+const description = "Explore opportunities to contribute to Since AI in partnerships, marketing and technology. Join a global AI innovation ecosystem.";
+const meta: PageMeta = {
+  title: "Careers & Opportunities | Since AI",
+  description,
+  canonical: "https://sinceai.ai/careers",
+  og: { title: "Careers & Opportunities | Since AI", description },
+  twitter: { card: "summary", title: "Careers & Opportunities | Since AI", description },
+};
+const breadcrumb = getBreadcrumbSchema([
+  { name: "Home", url: ORG.baseUrl },
+  { name: "Careers", url: `${ORG.baseUrl}/careers` },
+]);
+
+const input =
+  "mt-2 block w-full min-h-11 rounded-none border border-white/25 bg-black px-3 py-2 text-[15px] text-white placeholder:text-neutral-500 focus:border-white focus:outline focus:outline-2 focus:outline-offset-2 focus:outline-white aria-[invalid=true]:border-red-400";
+const label = "block text-sm font-semibold text-white";
+const errorText = "mt-2 text-sm text-red-400";
+const h2 = "text-3xl md:text-4xl font-bold tracking-tight text-white";
+---
+
+<BaseLayout meta={meta} schema={[breadcrumb]}>
+  <main class="w-full bg-black">
+    <section class="mx-auto w-full max-w-[1100px] px-6 pt-32 pb-16 md:pt-40">
+      <h1 class="text-5xl md:text-6xl font-bold text-white tracking-tight">Join the team.</h1>
+      <p class="mt-6 max-w-2xl text-lg text-neutral-300 leading-relaxed">
+        Help build a global ecosystem where ambitious people turn AI into working products, new ventures and real-world impact.
+      </p>
+      <a href="#opportunities" class="mt-8 inline-flex min-h-12 items-center justify-center border border-white bg-white px-6 py-3 text-sm font-bold text-black hover:bg-neutral-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+        Explore opportunities
+      </a>
+    </section>
+
+    <section class="mx-auto w-full max-w-[1100px] px-6 py-16 border-t border-white/10" aria-labelledby="culture-title">
+      <h2 id="culture-title" class={h2}>Build something that matters.</h2>
+      <div class="mt-6 max-w-[68ch] space-y-4 text-base text-neutral-300 leading-relaxed">
+        <p>
+          Since AI brings builders, companies, researchers and entrepreneurs together to solve real problems. Our team creates the technology,
+          partnerships and experiences that make that possible.
+        </p>
+        <p>
+          We value initiative, sound judgment, collaboration and the ability to follow through. We welcome people from different backgrounds and
+          experience levels who want to contribute meaningful work.
+        </p>
+      </div>
+    </section>
+
+    <section id="opportunities" class="mx-auto w-full max-w-[1100px] px-6 py-16 border-t border-white/10 scroll-mt-28" aria-labelledby="opportunities-title">
+      <h2 id="opportunities-title" class={h2}>Where you can contribute.</h2>
+      <p class="mt-6 max-w-[68ch] text-sm text-neutral-400 leading-relaxed" data-careers-qualifier>
+        We welcome expressions of interest throughout the year. Opportunities depend on our current needs and may include volunteer contributions or
+        paid roles when available. This page is not a promise of employment. We will explain the nature, scope, location, time commitment and terms
+        of any specific opportunity before you decide whether to proceed.
+      </p>
+
+      <div class="mt-10 divide-y divide-white/10 border-y border-white/10">
+        {
+          ROLES.map((r) => (
+            <article id={r.slug} class="grid grid-cols-1 gap-6 py-10 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] scroll-mt-28" aria-labelledby={`${r.slug}-title`}>
+              <div>
+                <h3 id={`${r.slug}-title`} class="text-2xl font-bold text-white">{r.title}</h3>
+                <p class="mt-3 text-base text-neutral-300 leading-relaxed">{r.summary}</p>
+                {open.includes(r.value) ? (
+                  <a
+                    href={`/careers?role=${r.slug}#apply`}
+                    class="mt-5 inline-flex min-h-11 items-center border border-white/25 px-4 text-sm font-semibold text-white hover:border-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
+                  >
+                    Express interest<span class="sr-only"> in {r.title}</span>
+                  </a>
+                ) : null}
+              </div>
+              {r.doing.length > 0 && (
+                <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
+                  <div>
+                    <h4 class="text-sm font-semibold text-white">What you could do</h4>
+                    <ul class="mt-3 space-y-2 text-sm text-neutral-300 leading-relaxed list-disc pl-5">
+                      {r.doing.map((d) => <li>{d}</li>)}
+                    </ul>
+                  </div>
+                  <div>
+                    <h4 class="text-sm font-semibold text-white">What we value</h4>
+                    <ul class="mt-3 space-y-2 text-sm text-neutral-300 leading-relaxed list-disc pl-5">
+                      {r.valuing.map((d) => <li>{d}</li>)}
+                    </ul>
+                    {"stackNote" in r && <p class="mt-4 text-xs text-neutral-400">{r.stackNote}</p>}
+                  </div>
+                </div>
+              )}
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <section id="apply" class="mx-auto w-full max-w-[1100px] px-6 py-16 border-t border-white/10 scroll-mt-28" aria-labelledby="apply-title">
+      <h2 id="apply-title" class={h2}>Tell us about yourself.</h2>
+      <p class="mt-6 max-w-[68ch] text-base text-neutral-300 leading-relaxed">
+        Tell us briefly what you would like to contribute and share a link to your work if you have one. We review applications based on our needs
+        and available capacity.
+      </p>
+
+      <div data-careers-status role="status" aria-live="polite" tabindex="-1" class="mt-8 max-w-2xl focus:outline-none">
+        {
+          result?.kind === "received" && (
+            <div class="border border-white/25 p-5">
+              <p class="text-base font-semibold text-white">Thank you. Your application has been received.</p>
+              <p class="mt-2 text-sm text-neutral-400">
+                Reference <span class="font-mono text-white">{result.reference}</span>
+              </p>
+            </div>
+          )
+        }
+        {
+          result?.kind === "invalid" && <p class="border border-red-400/60 p-4 text-sm text-white">Check the highlighted fields.</p>
+        }
+        {
+          result?.kind === "rate_limited" && (
+            <p class="border border-red-400/60 p-4 text-sm text-white">Too many submissions from here just now. Please try again in a few minutes.</p>
+          )
+        }
+        {
+          result?.kind === "unavailable" && (
+            <p class="border border-red-400/60 p-4 text-sm text-white">
+              Your application could not be sent right now. Your text is still here — please try again in a moment. If it keeps failing, tell us
+              through the <a class="underline" href="/contact">contact form</a> (no CV or personal details needed there).
+            </p>
+          )
+        }
+        {
+          result?.kind === "closed" && (
+            <p class="border border-white/25 p-4 text-sm text-white">We are not accepting new expressions of interest for this area at the moment.</p>
+          )
+        }
+      </div>
+
+      {
+        open.length === 0 && !received && (
+          <p class="mt-6 max-w-2xl border border-white/25 p-5 text-base text-neutral-200" data-careers-closed>
+            We are not accepting new expressions of interest at the moment.
+          </p>
+        )
+      }
+
+      {
+        showForm && (
+          <form method="post" action="/careers#apply" data-careers-form novalidate class="mt-8 max-w-2xl space-y-6">
+            <input type="hidden" name="idempotency_key" value={idempotencyKey} />
+            <div class="hidden" aria-hidden="true">
+              <label>
+                Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off" />
+              </label>
+            </div>
+
+            <div>
+              <label for="careers-role" class={label}>Area</label>
+              <select id="careers-role" name="role" required class={input} aria-invalid={errors.role ? "true" : undefined}
+                aria-describedby={errors.role ? "careers-role-error" : undefined} autofocus={firstInvalid === "role"}>
+                <option value="" selected={!fields.role}>Choose an area</option>
+                {ROLES.filter((r) => open.includes(r.value)).map((r) => <option value={r.value} selected={fields.role === r.value}>{r.title}</option>)}
+              </select>
+              {errors.role && <p id="careers-role-error" class={errorText}>{errors.role}</p>}
+            </div>
+
+            <div>
+              <label for="careers-name" class={label}>Full name</label>
+              <input id="careers-name" name="name" type="text" required maxlength={LIMITS.name} autocomplete="name" value={fields.name} class={input}
+                aria-invalid={errors.name ? "true" : undefined} aria-describedby={errors.name ? "careers-name-error" : undefined} autofocus={firstInvalid === "name"} />
+              {errors.name && <p id="careers-name-error" class={errorText}>{errors.name}</p>}
+            </div>
+
+            <div>
+              <label for="careers-email" class={label}>Email</label>
+              <input id="careers-email" name="email" type="email" required maxlength={LIMITS.email} autocomplete="email" inputmode="email" value={fields.email} class={input}
+                aria-invalid={errors.email ? "true" : undefined} aria-describedby={errors.email ? "careers-email-error" : undefined} autofocus={firstInvalid === "email"} />
+              {errors.email && <p id="careers-email-error" class={errorText}>{errors.email}</p>}
+            </div>
+
+            <div>
+              <label for="careers-profile" class={label}>Profile or portfolio link <span class="font-normal text-neutral-400">(optional)</span></label>
+              <input id="careers-profile" name="profileUrl" type="url" maxlength={LIMITS.profileUrl} autocomplete="url" inputmode="url" value={fields.profileUrl} class={input}
+                aria-invalid={errors.profileUrl ? "true" : undefined} aria-describedby={errors.profileUrl ? "careers-profile-error" : undefined} autofocus={firstInvalid === "profileUrl"} />
+              {errors.profileUrl && <p id="careers-profile-error" class={errorText}>{errors.profileUrl}</p>}
+            </div>
+
+            <div>
+              <label for="careers-about" class={label}>About you</label>
+              <p id="careers-about-hint" class="mt-1 text-xs text-neutral-400">
+                What would you like to contribute, and what relevant experience or projects would you like us to know about?
+              </p>
+              <textarea id="careers-about" name="about" required maxlength={LIMITS.about} rows="8" class={`${input} min-h-48 resize-y`}
+                aria-invalid={errors.about ? "true" : undefined} aria-describedby={`careers-about-hint${errors.about ? " careers-about-error" : ""}`} autofocus={firstInvalid === "about"}>{fields.about}</textarea>
+              {errors.about && <p id="careers-about-error" class={errorText}>{errors.about}</p>}
+            </div>
+
+            <div>
+              <label for="careers-availability" class={label}>Availability <span class="font-normal text-neutral-400">(optional)</span></label>
+              <input id="careers-availability" name="availability" type="text" maxlength={LIMITS.availability} value={fields.availability} class={input}
+                aria-invalid={errors.availability ? "true" : undefined} aria-describedby={errors.availability ? "careers-availability-error" : undefined} autofocus={firstInvalid === "availability"} />
+              {errors.availability && <p id="careers-availability-error" class={errorText}>{errors.availability}</p>}
+            </div>
+
+            <p class="text-xs text-neutral-400 leading-relaxed">
+              We use your details to review your expression of interest and contact you about it. Please do not include sensitive personal
+              information or confidential material. See our <a class="underline text-white" href="/privacy">privacy notice</a>.
+            </p>
+
+            <button type="submit" data-careers-submit
+              class="inline-flex min-h-12 items-center justify-center rounded-none border border-white bg-white px-6 py-3 text-sm font-bold text-black transition-colors hover:bg-neutral-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:cursor-wait disabled:opacity-70">
+              Send application
+            </button>
+          </form>
+        )
+      }
+    </section>
+  </main>
+</BaseLayout>
+
+<script>
+  // Progressive enhancement: the same POST, answered as JSON. Without this the page works the same.
+  const form = document.querySelector<HTMLFormElement>("[data-careers-form]");
+  const status = document.querySelector<HTMLElement>("[data-careers-status]");
+  const button = form?.querySelector<HTMLButtonElement>("[data-careers-submit]");
+  const say = (text: string) => {
+    if (!status) return;
+    const p = document.createElement("p");
+    p.className = "border border-red-400/60 p-4 text-sm text-white";
+    p.textContent = text;
+    status.replaceChildren(p);
+    status.focus();
+  };
+  form?.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (!button || button.disabled) return;
+    for (const el of form.querySelectorAll("[aria-invalid]")) el.removeAttribute("aria-invalid");
+    for (const el of form.querySelectorAll("[data-field-error]")) el.remove();
+    button.disabled = true;
+    button.textContent = "Sending…";
+    try {
+      const res = await fetch("/careers", { method: "POST", body: new FormData(form), headers: { accept: "application/json" } });
+      const body = (await res.json().catch(() => ({ kind: "unavailable" }))) as { kind: string; reference?: string; errors?: Record<string, string> };
+      if (body.kind === "received" && body.reference) {
+        form.remove();
+        const box = document.createElement("div");
+        box.className = "border border-white/25 p-5";
+        const p1 = document.createElement("p");
+        p1.className = "text-base font-semibold text-white";
+        p1.textContent = "Thank you. Your application has been received.";
+        const p2 = document.createElement("p");
+        p2.className = "mt-2 text-sm text-neutral-400";
+        p2.append("Reference ");
+        const ref = document.createElement("span");
+        ref.className = "font-mono text-white";
+        ref.textContent = body.reference;
+        p2.append(ref);
+        box.append(p1, p2);
+        status?.replaceChildren(box);
+        status?.focus();
+        return;
+      }
+      if (body.kind === "invalid" && body.errors) {
+        let first: HTMLElement | null = null;
+        for (const [field, message] of Object.entries(body.errors)) {
+          const el = form.querySelector<HTMLElement>(`[name="${field}"]`);
+          if (!el) continue;
+          el.setAttribute("aria-invalid", "true");
+          const p = document.createElement("p");
+          p.className = "mt-2 text-sm text-red-400";
+          p.dataset.fieldError = "";
+          p.id = `careers-${field}-error-live`;
+          p.textContent = message;
+          el.setAttribute("aria-describedby", [el.getAttribute("aria-describedby"), p.id].filter(Boolean).join(" "));
+          el.parentElement?.append(p);
+          first ??= el;
+        }
+        say("Check the highlighted fields.");
+        first?.focus();
+        return;
+      }
+      say(
+        body.kind === "rate_limited"
+          ? "Too many submissions from here just now. Please try again in a few minutes."
+          : body.kind === "closed"
+            ? "We are not accepting new expressions of interest for this area at the moment."
+            : "Your application could not be sent right now. Your text is still here — please try again in a moment.",
+      );
+    } catch {
+      say("Your application could not be sent right now. Your text is still here — please try again in a moment.");
+    } finally {
+      if (button.isConnected) {
+        button.disabled = false;
+        button.textContent = "Send application";
+      }
+    }
+  });
+</script>
