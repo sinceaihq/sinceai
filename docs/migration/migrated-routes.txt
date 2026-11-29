@@ -13,6 +13,8 @@
 /finland-ai
 /for-builders
 /europe-ai
+/impact
+/ai-hackathons
 
 # Not found
 /this-page-does-not-exist

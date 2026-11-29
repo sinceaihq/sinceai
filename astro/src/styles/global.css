@@ -29,7 +29,11 @@
 :root {
   --color-bg: #000000;
   --color-fg: #ffffff;
+  /* The live site's type scale (app/globals.css :root). Without --text-xs and --text-base Tailwind
+     falls back to its own 12px/16px, and every text-xs/text-base element renders larger than live. */
+  --text-xs: 11px;
   --text-sm: 13px;
+  --text-base: 15px;
   --text-lg: 18px;
   --text-headline-sm: clamp(36px, 6vw, 64px);
   --text-headline-lg: clamp(48px, 8vw, 96px);

@@ -1,0 +1,439 @@
+---
+/** Port of app/ai-hackathons/page.tsx (text unchanged). */
+import BaseLayout from "../layouts/BaseLayout.astro";
+import type { PageMeta } from "../lib/meta";
+import ButtonPair from "../components/ButtonPair.astro";
+import { ORG } from "../../../lib/org";
+import { getBreadcrumbSchema } from "../../../lib/schema";
+
+const meta: PageMeta = {
+  title: "AI Hackathons 2026 — The Best AI Hackathons | Since AI",
+  description:
+    "A guide to the best AI hackathons worldwide. Since AI Hackathon 2026: 6–8 November in Turku, Finland — 1,000+ builders, 15 company challenges. Free.",
+  canonical: "https://sinceai.ai/ai-hackathons",
+  keywords: [
+    "AI hackathons global",
+    "AI hackathon 2026",
+    "best AI hackathons global",
+    "AI hackathon Finland",
+    "global AI hackathon",
+    "hackathon AI builders",
+    "apply AI hackathon",
+    "Since AI Hackathon",
+  ],
+  og: {
+    title: "AI Hackathons 2026 | Since AI",
+    description:
+      "Since AI Hackathon 2026: November 6–8, Turku, Finland. 1,000+ builders, real partner challenges. Free to attend.",
+    url: "https://sinceai.ai/ai-hackathons",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "AI Hackathons 2026 | Since AI",
+    description:
+      "Since AI Hackathon 2026: Nov 6–8, Turku. 1,000+ builders, 15 company challenges from Valmet, Bayer, Elisa, Meyer Turku and more.",
+  },
+};
+
+
+const whatMakesGreat = [
+  {
+    title: "Real partner challenges",
+    body: "The best AI hackathons give you actual engineering problems from real companies, not synthetic prompts. The Since AI model: partners co-design challenges with us before the event so every track is feasible, production-relevant, and commercially meaningful.",
+  },
+  {
+    title: "Production-focused mentorship",
+    body: "Great hackathons have mentors who push you toward deployable code, not demo polish. Look for events where mentors include domain engineers from the sponsoring companies.",
+  },
+  {
+    title: "Post-event support",
+    body: "Most hackathons end on Sunday. The best ones continue: architecture review, deployment guidance, integration support. This is the difference between a portfolio project and a production system.",
+  },
+  {
+    title: "Serious talent density",
+    body: "The quality of your team and the teams around you determines the output quality. Seek events that filter for builders who ship — not just networking events branded as hackathons.",
+  },
+];
+
+const sinceAiEdge = [
+  {
+    label: "Duration",
+    since: "On site, Friday 6 to Sunday 8 November",
+    typical: "24–48 hours",
+  },
+  {
+    label: "Challenges",
+    since: "Co-designed with partners",
+    typical: "Submitted day-of",
+  },
+  {
+    label: "Post-event",
+    since: "Production support program",
+    typical: "None",
+  },
+  {
+    label: "Partners",
+    since: "Valmet, Bayer, Elisa, Meyer Turku, DNA, Traficom, Fonecta and more",
+    typical: "Variable",
+  },
+  {
+    label: "Venture path",
+    since: "Antler partnership",
+    typical: "Rare",
+  },
+  {
+    label: "Cost",
+    since: "Free",
+    typical: "Free to £100+",
+  },
+];
+
+const upcomingEvents = [
+  {
+    name: "Since AI Hackathon 2026",
+    date: "November 6–8, 2026",
+    location: "Turku, Finland",
+    format: "In-person, 6–8 November",
+    size: "1,000+ builders targeted",
+    url: "/hackathon",
+    highlight: true,
+  },
+];
+
+const tips = [
+  {
+    title: "Come with a team, or form one on day one",
+    body: "Most hackathons have team formation sessions at the start. Arriving solo is fine — come with skills you can articulate clearly (e.g., 'I can fine-tune and deploy LLMs' or 'I can build a production FastAPI backend in 2 hours').",
+  },
+  {
+    title: "Scope ruthlessly",
+    body: "The #1 hackathon failure mode is over-scoping. Pick the smallest version of your idea that would impress the challenge sponsor. Ship that first. Add features after.",
+  },
+  {
+    title: "Talk to the mentors early",
+    body: "Mentors from partner companies know exactly what 'good' looks like for their challenge. 10 minutes with the right mentor in hour 2 is worth more than 10 hours of guessing.",
+  },
+  {
+    title: "Think about deployment from hour one",
+    body: "If your solution can't be deployed by the demo, it's a prototype. Choose infrastructure you know, keep dependencies minimal, and have your hosting sorted before the hackathon starts.",
+  },
+  {
+    title: "Document as you build",
+    body: "Your README and architecture diagram matter. Judges and sponsors who could hire you or take the project forward need to understand what you built and why.",
+  },
+];
+
+const breadcrumbSchema = getBreadcrumbSchema([
+    { name: "Home", url: ORG.baseUrl },
+    { name: "AI Hackathons", url: `${ORG.baseUrl}/ai-hackathons` },
+  ]);
+
+  const eventListSchema = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "AI Hackathons 2026",
+    description: "List of major AI hackathons globally, including Since AI Hackathon 2026",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        item: {
+          "@id": "https://sinceai.ai/hackathon#event",
+          "@type": "Event",
+          name: "Since AI Hackathon 2026",
+          startDate: "2026-11-06",
+          endDate: "2026-11-08",
+          location: {
+            "@type": "Place",
+            name: "Educity, Turku, Finland",
+            address: {
+              "@type": "PostalAddress",
+              addressLocality: "Turku",
+              addressCountry: "FI",
+            },
+          },
+          url: "https://sinceai.ai/hackathon",
+          organizer: { "@id": "https://sinceai.ai/#organization" },
+          offers: {
+            "@type": "Offer",
+            price: "0",
+            priceCurrency: "EUR",
+            availability: "https://schema.org/InStock",
+          },
+        },
+      },
+    ],
+  };
+---
+
+<BaseLayout meta={meta} schema={[breadcrumbSchema, eventListSchema]}>
+  <main class="flex flex-col w-full bg-black min-h-screen">
+        <div class="w-full max-w-4xl mx-auto px-6 py-24 md:py-32">
+          <div class="fade-in">
+            <p class="text-xs uppercase tracking-[0.2em] font-semibold text-white/55 mb-5">
+              AI Hackathons
+            </p>
+            <h1 class="text-5xl md:text-6xl lg:text-7xl font-bold text-white mb-8 tracking-tight leading-tight">
+              AI Hackathons
+            </h1>
+
+            <div class="prose prose-invert prose-neutral max-w-none">
+              <p class="text-xl md:text-2xl text-neutral-300 leading-relaxed mb-6">
+                The global AI hackathon ecosystem is growing fast. Since AI runs an
+                execution-focused AI hackathon — a weekend of building, real
+                partner challenges, production mentorship, and post-event support.
+              </p>
+              <p class="text-lg text-neutral-400 leading-relaxed mb-12">
+                This page covers what makes a great AI hackathon, the Since AI Hackathon
+                2026, and how to get the most out of these events.
+              </p>
+
+              <section class="mb-16">
+                <h2 class="text-3xl font-bold text-white mb-8 tracking-tight">
+                  Upcoming AI hackathons
+                </h2>
+                <div class="space-y-4">
+                  {upcomingEvents.map((event) => (
+                    <div
+                      class="p-6 border border-white/10 bg-white/[0.02]"
+                    >
+                      <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
+                        <div>
+                          <h3 class="text-lg font-bold text-white mb-2">{event.name}</h3>
+                          <div class="flex flex-wrap gap-x-3 gap-y-1 text-sm text-neutral-400 mb-3">
+                            <span>{event.date}</span>
+                            <span class="text-neutral-700" aria-hidden="true">·</span>
+                            <span>{event.location}</span>
+                            <span class="text-neutral-700" aria-hidden="true">·</span>
+                            <span>{event.format}</span>
+                            <span class="text-neutral-700" aria-hidden="true">·</span>
+                            <span>{event.size}</span>
+                          </div>
+                          <p class="text-neutral-400 text-sm">
+                            15 company challenges from Valmet, Bayer, Elisa, Meyer Turku, DNA
+                            and more. Free to attend. Open globally.
+                          </p>
+                        </div>
+                        <a
+                          href={event.url}
+                          class="inline-flex items-center justify-center px-6 py-3 text-sm font-semibold text-black bg-white rounded-none hover:bg-neutral-100 transition-all whitespace-nowrap"
+                        >
+                          Apply now →
+                        </a>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+                <p class="text-white/55 text-sm mt-4">
+                  More events announced on our{" "}
+                  <a target="_blank" rel="noopener noreferrer"
+                    href={ORG.social.discord}
+                    data-analytics-event="discord_join_click"
+                    class="text-neutral-400 hover:text-white underline"
+                  >
+                    Discord
+                  </a>{" "}
+                  and{" "}
+                  <a href={ORG.social.telegram} class="text-neutral-400 hover:text-white underline">
+                    Telegram
+                  </a>
+                  .
+                </p>
+              </section>
+
+              <section class="mb-16">
+                <h2 class="text-3xl font-bold text-white mb-8 tracking-tight">
+                  What makes a great AI hackathon
+                </h2>
+                <div class="space-y-5">
+                  {whatMakesGreat.map((item) => (
+                    <div
+                      class="p-6 border border-white/5 bg-white/[0.02]"
+                    >
+                      <h3 class="text-base font-bold text-white mb-2">{item.title}</h3>
+                      <p class="text-neutral-400 text-sm leading-relaxed">{item.body}</p>
+                    </div>
+                  ))}
+                </div>
+              </section>
+
+              <section class="mb-16">
+                <h2 class="text-3xl font-bold text-white mb-6 tracking-tight">
+                  Since AI Hackathon vs the typical event
+                </h2>
+                <div class="overflow-x-auto">
+                  <table class="w-full text-sm text-left">
+                    <thead>
+                      <tr class="border-b border-white/10">
+                        <th class="py-3 pr-6 text-white/55 font-semibold">Feature</th>
+                        <th class="py-3 pr-6 text-white font-semibold">Since AI Hackathon</th>
+                        <th class="py-3 text-white/55 font-semibold">Typical AI hackathon</th>
+                      </tr>
+                    </thead>
+                    <tbody class="text-neutral-400">
+                      {sinceAiEdge.map((row) => (
+                        <tr class="border-b border-white/5">
+                          <td class="py-3 pr-6 text-neutral-300">{row.label}</td>
+                          <td class="py-3 pr-6 text-neutral-200">{row.since}</td>
+                          <td class="py-3">{row.typical}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+
+              <section class="mb-16">
+                <h2 class="text-3xl font-bold text-white mb-6 tracking-tight">
+                  What is an AI hackathon?
+                </h2>
+                <p class="text-neutral-300 leading-relaxed mb-4">
+                  An AI hackathon is a time-limited event — typically 24 to 72 hours —
+                  where teams of developers, engineers, and researchers build AI-powered
+                  solutions to specific challenges. At the best events, those challenges come
+                  directly from industry partners with real production problems.
+                </p>
+                <p class="text-neutral-400 leading-relaxed mb-4">
+                  Participants work in teams of 2–6, with access to APIs, compute credits,
+                  datasets, and mentorship. At the end of the event, teams demo their
+                  projects to a panel of judges from partner companies and the AI industry.
+                </p>
+                <p class="text-neutral-400 leading-relaxed">
+                  The best AI hackathons differ from general hackathons in their focus on
+                  frontier models, deployment challenges, and the gap between research and
+                  production. At Since AI events, the focus is explicitly on building systems
+                  that work in production — not just demos.
+                </p>
+              </section>
+
+              <section class="mb-16">
+                <h2 class="text-3xl font-bold text-white mb-8 tracking-tight">
+                  How to succeed at an AI hackathon
+                </h2>
+                <div class="space-y-5">
+                  {tips.map((tip) => (
+                    <div class="flex gap-4 items-start">
+                      <span class="text-white font-bold mt-1 min-w-[8px]">—</span>
+                      <div>
+                        <span class="text-white font-semibold">{tip.title}:</span>{" "}
+                        <span class="text-neutral-400">{tip.body}</span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </section>
+
+              <section class="mb-16">
+                <h2 class="text-3xl font-bold text-white mb-6 tracking-tight">
+                  Who organizes Since AI Hackathon?
+                </h2>
+                <p class="text-neutral-300 leading-relaxed mb-4">
+                  Since AI is a non-profit organization based in Turku, Europe&apos;s
+                  execution-focused AI innovation ecosystem — connecting 10,000+ AI builders
+                  across Europe with leading AI companies, research groups, and investors.
+                </p>
+                <p class="text-neutral-400 leading-relaxed mb-6">
+                  Since AI Hackathon 2026 is our flagship annual event, with 15 company
+                  challenges from Valmet, Bayer, Elisa, Meyer Turku, DNA, Traficom, Fonecta
+                  and others, and backed by Google for Developers, ElevenLabs, Aiven,
+                  Lovable, Antler, Inventure, Wave Ventures, and the universities of Turku
+                  and Aalto.
+                </p>
+                <ButtonPair
+                  primaryLabel="Apply to Hackathon 2026 →"
+                  primaryHref="/hackathon"
+                  secondaryLabel="About Since AI"
+                  secondaryHref="/about"
+                />
+              </section>
+
+              <section class="mb-16">
+                <h2 class="text-3xl font-bold text-white mb-6 tracking-tight">
+                  How to find AI hackathons in Europe
+                </h2>
+                <p class="text-neutral-300 leading-relaxed mb-4">
+                  Beyond Since AI events, several resources aggregate European hackathons and
+                  developer events:
+                </p>
+                <ul class="space-y-3 text-neutral-400">
+                  <li class="flex items-start gap-3">
+                    <span class="text-white font-bold mt-1">—</span>
+                    <span>
+                      <strong class="text-white">Since AI Discord & Telegram:</strong>{" "}
+                      We share notable AI hackathons across Europe in our community channels.{" "}
+                      <a target="_blank" rel="noopener noreferrer"
+                        href={ORG.social.discord}
+                        data-analytics-event="discord_join_click"
+                        class="text-neutral-300 hover:text-white underline"
+                      >
+                        Join here.
+                      </a>
+                    </span>
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <span class="text-white font-bold mt-1">—</span>
+                    <span>
+                      <strong class="text-white">Devpost:</strong> Largest hackathon
+                      aggregator. Filter by region and prize type to find EU-based events.
+                    </span>
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <span class="text-white font-bold mt-1">—</span>
+                    <span>
+                      <strong class="text-white">LinkedIn Events:</strong> Following AI
+                      labs, incubators, and innovation programs in your target region surfaces
+                      events early.
+                    </span>
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <span class="text-white font-bold mt-1">—</span>
+                    <span>
+                      <strong class="text-white">University AI societies:</strong> Aalto
+                      AI, HankenAI, and equivalent groups at top European tech universities
+                      run or aggregate local hackathons.
+                    </span>
+                  </li>
+                </ul>
+              </section>
+
+              <section class="mb-8">
+                <h2 class="text-xl font-bold text-white mb-4 tracking-tight">
+                  Explore more
+                </h2>
+                <div class="flex flex-wrap gap-3 text-sm">
+                  <a href="/hackathon" class="text-neutral-400 hover:text-white underline">
+                    Since AI Hackathon 2026
+                  </a>
+                  <span class="text-neutral-700" aria-hidden="true">&bull;</span>
+                  <a href="/for-builders" class="text-neutral-400 hover:text-white underline">
+                    For builders
+                  </a>
+                  <span class="text-neutral-700" aria-hidden="true">&bull;</span>
+                  <a href="/europe-ai" class="text-neutral-400 hover:text-white underline">
+                    European AI ecosystem
+                  </a>
+                  <span class="text-neutral-700" aria-hidden="true">&bull;</span>
+                  <a href="/partners" class="text-neutral-400 hover:text-white underline">
+                    Partner with Since AI
+                  </a>
+                  <span class="text-neutral-700" aria-hidden="true">&bull;</span>
+                  <a href="/faq" class="text-neutral-400 hover:text-white underline">
+                    FAQ
+                  </a>
+                  <span class="text-neutral-700" aria-hidden="true">&bull;</span>
+                  <a href="/about" class="text-neutral-400 hover:text-white underline">
+                    About
+                  </a>
+                </div>
+              </section>
+
+              <p class="text-xs text-white/55 mt-16 pt-6 border-t border-white/5">
+                Last updated: April 2026
+              </p>
+            </div>
+          </div>
+        </div>
+      </main>
+
+</BaseLayout>
