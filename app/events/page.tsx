@@ -146,7 +146,7 @@ export default function EventsPage() {
 
                     {/* Proof Line */}
                     <p className="text-lg text-neutral-300 mb-6">
-                      260+ builders • 30+ AI projects • 6 partner companies
+                      {FIRST_EVENT.attendance} builders • 30+ AI projects • 6 partner companies
                     </p>
                   </div>
 
@@ -154,7 +154,7 @@ export default function EventsPage() {
                   <div className="relative w-full h-64 md:h-80 overflow-hidden bg-neutral-900/50">
                     <Image
                       src="/assets/images/educity-card.webp"
-                      alt="Since AI Hackathon 2025 — 260+ AI builders collaborating at EduCity campus in Turku, Finland"
+                      alt="Since AI Hackathon 2025 — 260 AI builders collaborating at EduCity campus in Turku, Finland"
                       fill
                       sizes="(max-width: 768px) 100vw, 80vw"
                       className="object-cover"
@@ -164,7 +164,7 @@ export default function EventsPage() {
                   {/* Highlights Grid */}
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-4">
                     <div className="text-center sm:text-left">
-                      <div className="text-3xl font-bold text-white mb-1">260+</div>
+                      <div className="text-3xl font-bold text-white mb-1">{FIRST_EVENT.attendance}</div>
                       <div className="text-sm text-white/55">Builders</div>
                     </div>
                     <div className="text-center sm:text-left">

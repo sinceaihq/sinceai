@@ -40,8 +40,8 @@ describe("Hackathon 2026 recap", () => {
   it("publishes no unconfirmed numbers: no attendance, winners or other statistics", () => {
     const { container } = render(<Recap2026 />);
     const text = container.textContent ?? "";
-    // The only numbers are the dates, the 15 published challenges and the 2027 edition.
-    const numbers = (text.match(/\d[\d,.]*\+?/g) ?? []).filter((n) => !["6", "8", "2026", "15", "2027"].includes(n));
+    // The only numbers are the dates (2026, and the confirmed 15–17 October 2027), the 15 published challenges.
+    const numbers = (text.match(/\d[\d,.]*\+?/g) ?? []).filter((n) => !["6", "8", "2026", "15", "17", "2027"].includes(n));
     expect(numbers).toEqual([]);
     // "winner or not" is fine; naming winners or counting attendees is not.
     expect(text).not.toMatch(/\bwinners\b|\bwon\b|attendees|attended/i);

@@ -7,6 +7,7 @@ import {
   HACKATHON_2026_HIGHLIGHT_PHOTOS,
   HACKATHON_2026_PARTNERS,
   HACKATHON_2026_RECAP,
+  NEXT_EVENT_2027,
 } from "@/lib/sinceai";
 
 const primaryButton =
@@ -112,11 +113,12 @@ export function Recap2026() {
           <li className="flex flex-col border border-white/10 p-6 sm:p-8" data-recap="2027">
             <h3 className="text-2xl font-bold tracking-tight text-white mb-3">Since AI 2027</h3>
             <p className="text-sm text-neutral-400 leading-relaxed mb-6">
-              Missed this one, or ready for the next? Pre-register for Since AI 2027 in sinceai.app.
+              Missed this one, or ready for the next? {NEXT_EVENT_2027.name} is on {NEXT_EVENT_2027.dateRange} in{" "}
+              {NEXT_EVENT_2027.place}. Pre-register in sinceai.app.
             </p>
             <div className="mt-auto">
               <TrackedLink
-                href={HACKATHON_2026_RECAP.preregistration2027Href}
+                href={NEXT_EVENT_2027.preregistrationHref}
                 analyticsEvent={ANALYTICS_EVENTS.PREREGISTER_2027_CLICK}
                 className={ghostButton}
               >

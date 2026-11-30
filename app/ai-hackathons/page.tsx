@@ -11,7 +11,7 @@ import StructuredData from "@/components/StructuredData";
 import { ButtonPair } from "@/components/ui/ButtonPair";
 import { TrackedLink } from "@/components/analytics/TrackedLink";
 import { OG_IMAGE } from "@/lib/og";
-import { HACKATHON_2026_RECAP } from "@/lib/sinceai";
+import { NEXT_EVENT_2027 } from "@/lib/sinceai";
 
 export const metadata: Metadata = {
   title: "AI Hackathons 2026 — The Best AI Hackathons | Since AI",
@@ -103,9 +103,9 @@ const sinceAiEdge = [
 // Since AI Hackathon 2026 concluded on 8 Nov 2026; the next edition takes pre-registrations in sinceai.app.
 const upcomingEvents = [
   {
-    name: "Since AI 2027",
-    meta: ["The next Since AI hackathon", "Pre-registration in sinceai.app"],
-    url: HACKATHON_2026_RECAP.preregistration2027Href,
+    name: NEXT_EVENT_2027.name,
+    meta: [NEXT_EVENT_2027.dateRange, NEXT_EVENT_2027.place, "Pre-registration in sinceai.app"],
+    url: NEXT_EVENT_2027.preregistrationHref,
     cta: "Pre-register →",
     summary: "Since AI Hackathon 2026 took place 6–8 November 2026 with 15 company challenges from Valmet, Bayer, Elisa, Meyer Turku, DNA and more. Pre-register in sinceai.app for the next edition.",
     highlight: true,

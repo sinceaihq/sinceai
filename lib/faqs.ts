@@ -1,3 +1,5 @@
+import { NEXT_EVENT_2027 } from "./sinceai";
+
 export type Faq = { question: string; answer: string };
 
 export const faqs: Faq[] = [
@@ -9,7 +11,7 @@ export const faqs: Faq[] = [
   {
     question: "Where is Since AI based?",
     answer:
-      "Since AI is headquartered in Turku, Finland, with active networks across Helsinki, Tampere, Tallinn, Stockholm, and other European AI hubs. Since AI Hackathon 2026, the flagship event, takes place in Turku in November 6 to 8, 2026.",
+      `Since AI is headquartered in Turku, Finland, with active networks across Helsinki, Tampere, Tallinn, Stockholm, and other European AI hubs. Since AI Hackathon, the flagship event, is held in Turku: the 2026 edition took place on November 6 to 8, 2026, and the next, ${NEXT_EVENT_2027.name}, is on ${NEXT_EVENT_2027.dateRange}.`,
   },
   {
     question: "Who are Since AI's partners?",
@@ -22,9 +24,9 @@ export const faqs: Faq[] = [
       "Since AI is built around execution, not content or networking. The focus is on moving builders from idea to prototype, prototype to production, and production to startup-scale opportunity. The ecosystem spans industrial partners, research groups, and venture capital, not just developers.",
   },
   {
-    question: "When and where is Since AI Hackathon 2026?",
+    question: "When and where was Since AI Hackathon 2026?",
     answer:
-      "Since AI Hackathon 2026 takes place November 6 to 8, 2026, in Turku, Finland: the opening (Friday 17:00) and the closing (Sunday) are at EduCity, Joukahaisenkatu 7, and teams build at BioCity and Joki next door. It targets 1,000+ builders, with 15 company challenges from Valmet, Bayer, Elisa, Meyer Turku, DNA, Traficom, Fonecta and more.",
+      `Since AI Hackathon 2026 took place on November 6 to 8, 2026, in Turku, Finland: the opening (Friday 17:00) and the closing (Sunday) were at EduCity, Joukahaisenkatu 7, and teams built at BioCity and Joki next door. It had 15 company challenges from Valmet, Bayer, Elisa, Meyer Turku, DNA, Traficom, Fonecta and more. The next edition, ${NEXT_EVENT_2027.name}, is on ${NEXT_EVENT_2027.dateRange} in ${NEXT_EVENT_2027.place}.`,
   },
   {
     question: "Who can join Since AI?",

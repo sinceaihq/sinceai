@@ -114,7 +114,7 @@ const STAGES: {
     programs: [
       {
         title: "Hackathons",
-        body: "Weekend hackathons on real challenges from leading companies, with mentors, tools and data from day one. The flagship brings 1,000+ builders to Finland every November.",
+        body: `Weekend hackathons on real challenges from leading companies, with mentors, tools and data from day one. The flagship is held in Turku, Finland — next on ${NEXT_EVENT_2027.dateRange}.`,
         href: "/hackathon",
         cta: "Since AI Hackathon 2026",
       },

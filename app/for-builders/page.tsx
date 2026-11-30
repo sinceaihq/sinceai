@@ -6,7 +6,8 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { FadeIn } from "@/components/motion-primitives/fade-in";
 import { ORG } from "@/lib/org";
-import { HACKATHON_2026_RECAP } from "@/lib/sinceai";
+import { NEXT_EVENT_2027 } from "@/lib/sinceai";
+import { ANALYTICS_EVENTS } from "@/lib/gtag";
 import StructuredData from "@/components/StructuredData";
 import { ButtonPair } from "@/components/ui/ButtonPair";
 import { OG_IMAGE } from "@/lib/og";
@@ -38,7 +39,7 @@ const builderFaqs = [
   {
     question: "Do I need to be based in Europe to join Since AI?",
     answer:
-      "No. Since AI is open to builders globally. Our network spans 120+ countries. Since AI Hackathon 2026 accepts international applications, and our Discord community is active worldwide.",
+      "No. Since AI is open to builders globally. Our network spans 120+ countries. Since AI hackathons accept international applications, and our Discord community is active worldwide.",
   },
   {
     question: "Is there a cost to join Since AI?",
@@ -46,9 +47,9 @@ const builderFaqs = [
       "No. Since AI is a non-profit. Joining the community, participating in Discord, and applying to hackathons is free. Our operations are funded by partner sponsorships.",
   },
   {
-    question: "What is the application process for Since AI Hackathon 2026?",
+    question: "How do I apply to a Since AI Hackathon?",
     answer:
-      "Applications for Since AI Hackathon 2026 open on a rolling basis ahead of the event. Apply at sinceai.ai/hackathon. You can apply as an individual or as a pre-formed team. Team formation support is available at the event.",
+      `In sinceai.app, the Since AI platform. The next edition, ${NEXT_EVENT_2027.name}, is on ${NEXT_EVENT_2027.dateRange} in ${NEXT_EVENT_2027.place}, and pre-registration is open at ${NEXT_EVENT_2027.preregistrationHref.replace("https://", "")}. You can apply as an individual or as a pre-formed team. Team formation support is available at the event.`,
   },
   {
     question: "Do I keep the IP from my work at Since AI events?",
@@ -184,7 +185,9 @@ export default function ForBuildersPage() {
                       Pre-register for Since AI 2027
                     </h3>
                     <div className="flex flex-wrap gap-x-3 gap-y-1 text-sm text-white/55 mb-4">
-                      <span>The next flagship hackathon</span>
+                      <span>{NEXT_EVENT_2027.dateRange}</span>
+                      <span aria-hidden="true">·</span>
+                      <span>{NEXT_EVENT_2027.place}</span>
                       <span aria-hidden="true">·</span>
                       <span>Pre-registration in sinceai.app</span>
                     </div>
@@ -198,7 +201,7 @@ export default function ForBuildersPage() {
                       .
                     </p>
                     <a
-                      href={HACKATHON_2026_RECAP.preregistration2027Href}
+                      href={NEXT_EVENT_2027.preregistrationHref}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex min-h-12 items-center justify-center px-7 py-3 text-sm font-semibold text-black bg-white rounded-none hover:bg-neutral-100 transition-all"
@@ -362,12 +365,13 @@ export default function ForBuildersPage() {
                   Ready to build?
                 </h2>
                 <p className="text-neutral-400 mb-8 max-w-lg mx-auto leading-relaxed">
-                  Apply to Hackathon 2026 or join the network today. No experience
-                  threshold. No membership fee. Just ship.
+                  Pre-register for {NEXT_EVENT_2027.name} ({NEXT_EVENT_2027.dateRange}) or join the
+                  network today. No experience threshold. No membership fee. Just ship.
                 </p>
                 <ButtonPair
-                  primaryLabel="Apply to Hackathon 2026 →"
-                  primaryHref="/hackathon"
+                  primaryLabel="Pre-register for Since AI 2027 →"
+                  primaryHref={NEXT_EVENT_2027.preregistrationHref}
+                  primaryAnalyticsEvent={ANALYTICS_EVENTS.PREREGISTER_2027_CLICK}
                   secondaryLabel="Join the Discord →"
                   secondaryHref={ORG.social.discord}
                   secondaryAnalyticsEvent="discord_join_click"
