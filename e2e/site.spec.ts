@@ -200,13 +200,13 @@ test.describe("public site", () => {
     await expect(main.getByRole("link", { name: /Google — Since AI Hackathon 2026 infrastructure partner/ })).toHaveCount(0);
     await expect(main).toContainText("gave eligible, pre-registered participants access to the LUMI");
     await expect(main).toContainText("the official submission platform, not Devpost");
-    await expect(main).toContainText("AI-assisted development is permitted and encouraged");
+    await expect(main).toContainText("AI-assisted development was permitted and encouraged");
   });
 
   test("the awards FAQ answer links to Optional awards; its JSON-LD answer stays plain text", async ({ page }) => {
     await acceptNoCookies(page);
     await page.goto("/hackathon");
-    const item = page.locator("details.faq-item").filter({ hasText: "Are there prizes besides the company challenges?" });
+    const item = page.locator("details.faq-item").filter({ hasText: "Were there prizes besides the company challenges?" });
     await item.locator("summary").click();
     await expect(item.getByRole("link", { name: "Optional awards in the Field Guide" })).toHaveAttribute(
       "href",
