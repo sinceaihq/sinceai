@@ -8,8 +8,13 @@ import { ANALYTICS_EVENTS } from "@/lib/gtag";
 import { ORG } from "@/lib/org";
 import { HACKATHON_2026_RECAP } from "@/lib/sinceai";
 
+/**
+ * "Events" leads: it lists the next hackathon and every past one with its
+ * recap, guide and projects. (Before, /events was reachable only from the
+ * footer on desktop.) A single event's page lives under it — see ACTIVE_UNDER.
+ */
 const NAV_LINKS = [
-  { label: "Hackathon", href: "/hackathon" },
+  { label: "Events", href: "/events" },
   { label: "Builders", href: "/for-builders" },
   { label: "Partners", href: "/partners" },
   { label: "About", href: "/about" },
@@ -18,12 +23,17 @@ const NAV_LINKS = [
 
 /** Shown in the mobile menu under the main links. */
 const MORE_LINKS = [
-  { label: "Events", href: "/events" },
+  { label: "Hackathon 2026", href: "/hackathon" },
   { label: "Projects", href: "/projects" },
   { label: "Blog", href: "/blog" },
   { label: "Impact", href: "/impact" },
   { label: "FAQ", href: "/faq" },
 ] as const;
+
+/** Pages that belong to a main link without sharing its path. */
+const ACTIVE_UNDER: Record<string, readonly string[]> = {
+  "/events": ["/hackathon"],
+};
 
 export const Navbar = () => {
   const pathname = usePathname();
@@ -64,7 +74,13 @@ export const Navbar = () => {
     };
   }, [menuOpen]);
 
-  const isActive = (href: string) => pathname === href || (href !== "/" && pathname.startsWith(href + "/"));
+  // "page" for the link to this page (or a page under its path); "true" for the main link a page
+  // belongs to via ACTIVE_UNDER — so one page never has two aria-current="page" links.
+  const current = (href: string): "page" | "true" | undefined => {
+    if (pathname === href || (href !== "/" && pathname.startsWith(href + "/"))) return "page";
+    return ACTIVE_UNDER[href]?.includes(pathname) ? "true" : undefined;
+  };
+  const isActive = (href: string) => current(href) !== undefined;
 
   return (
     <>
@@ -88,7 +104,7 @@ export const Navbar = () => {
               <Link
                 key={href}
                 href={href}
-                aria-current={isActive(href) ? "page" : undefined}
+                aria-current={current(href)}
                 className={[
                   "text-[13px] font-normal no-underline transition-colors duration-300",
                   "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white",
@@ -159,7 +175,7 @@ export const Navbar = () => {
                 key={href}
                 href={href}
                 onClick={() => setMenuOpen(false)}
-                aria-current={isActive(href) ? "page" : undefined}
+                aria-current={current(href)}
                 className={[
                   "border-b border-white/10 py-4 text-4xl font-bold tracking-tight leading-none no-underline",
                   "focus-visible:outline focus-visible:outline-2 focus-visible:outline-white",
@@ -175,7 +191,7 @@ export const Navbar = () => {
                   <Link
                     href={href}
                     onClick={() => setMenuOpen(false)}
-                    aria-current={isActive(href) ? "page" : undefined}
+                    aria-current={current(href)}
                     className="flex min-h-11 items-center text-base text-neutral-400 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
                   >
                     {label}
