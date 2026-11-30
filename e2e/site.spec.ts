@@ -134,7 +134,10 @@ test.describe("public site", () => {
     for (const name of [/Sarita Runeberg/, /Niko Elers/, /Tuomas Mäkilä/, /Rasmus Harmaala/, /Chandra Challagonda/, /Matyas Karel Stoch/]) {
       const portrait = panel.getByRole("img", { name });
       await expect(portrait).toBeVisible();
-      expect(await portrait.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true);
+      await portrait.scrollIntoViewIfNeeded();
+      await expect
+        .poll(() => portrait.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0))
+        .toBe(true);
     }
     await expect(panel.getByRole("link", { name: /Voima Ventures/ })).toHaveAttribute("href", "https://voimaventures.com/");
     await expect(panel.getByRole("link", { name: /Tuomas Mäkilä on LinkedIn/ })).toHaveAttribute(
