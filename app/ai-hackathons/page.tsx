@@ -5,7 +5,7 @@ import SmoothScroll from "@/components/smoothScroll";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { FadeIn } from "@/components/motion-primitives/fade-in";
-import { getBreadcrumbSchema } from "@/lib/schema";
+import { getBreadcrumbSchema, getHackathon2026EventSchema, getNext2027EventSchema } from "@/lib/schema";
 import { ORG } from "@/lib/org";
 import StructuredData from "@/components/StructuredData";
 import { ButtonPair } from "@/components/ui/ButtonPair";
@@ -144,38 +144,13 @@ export default function AIHackathonsPage() {
   const eventListSchema = {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    name: "AI Hackathons 2026",
-    description: "List of major AI hackathons globally, including Since AI Hackathon 2026",
-    itemListElement: [
-      {
-        "@type": "ListItem",
-        position: 1,
-        item: {
-          "@id": "https://sinceai.ai/hackathon#event",
-          "@type": "Event",
-          name: "Since AI Hackathon 2026",
-          startDate: "2026-11-06",
-          endDate: "2026-11-08",
-          location: {
-            "@type": "Place",
-            name: "Educity, Turku, Finland",
-            address: {
-              "@type": "PostalAddress",
-              addressLocality: "Turku",
-              addressCountry: "FI",
-            },
-          },
-          url: "https://sinceai.ai/hackathon",
-          organizer: { "@id": "https://sinceai.ai/#organization" },
-          offers: {
-            "@type": "Offer",
-            price: "0",
-            priceCurrency: "EUR",
-            availability: "https://schema.org/SoldOut",
-          },
-        },
-      },
-    ],
+    name: "Since AI hackathons",
+    description: "The next Since AI Hackathon and the most recent one, both in Turku, Finland",
+    itemListElement: [getNext2027EventSchema(), getHackathon2026EventSchema()].map((item, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      item,
+    })),
   };
 
   return (

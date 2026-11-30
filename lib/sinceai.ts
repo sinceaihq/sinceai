@@ -186,17 +186,3 @@ export const COPY = {
 export function getCurrentYear(): number {
   return new Date().getFullYear();
 }
-
-// Helper to check if event has happened (based on end date)
-export function hasEventOccurred(): boolean {
-  const eventEndDate = new Date(FIRST_EVENT.endDate);
-  const now = new Date();
-  return now > eventEndDate;
-}
-
-// Event status for schema.org
-export function getEventStatus() {
-  return hasEventOccurred() 
-    ? "https://schema.org/EventCompleted" as const
-    : "https://schema.org/EventScheduled" as const;
-}
