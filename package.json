@@ -30,7 +30,9 @@
     "test:coverage": "jest --coverage",
     "test:e2e": "playwright test",
     "brand:build": "node scripts/brand/build.mjs",
-    "brand:check": "node scripts/brand/build.mjs --check"
+    "brand:check": "node scripts/brand/build.mjs --check",
+    "migration:inventory": "node scripts/migration/inventory.mjs crawl",
+    "migration:compare": "node scripts/migration/inventory.mjs compare"
   },
   "dependencies": {
     "@emailjs/browser": "^4.4.1",
