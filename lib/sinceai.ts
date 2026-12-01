@@ -166,9 +166,11 @@ export function hasEventOccurred(): boolean {
   return now > eventEndDate;
 }
 
-// Event status for schema.org
+// Event status for schema.org. EventStatusType has no "completed" value
+// (Scheduled, Cancelled, Postponed, Rescheduled, MovedOnline): an event that
+// took place as planned stays EventScheduled, and endDate says it is over.
+// "EventCompleted" is not a schema.org term, so validators flag it and search
+// engines ignore the field. Same rule as lib/schema.ts and app/hackathon/layout.tsx.
 export function getEventStatus() {
-  return hasEventOccurred() 
-    ? "https://schema.org/EventCompleted" as const
-    : "https://schema.org/EventScheduled" as const;
+  return "https://schema.org/EventScheduled" as const;
 }
