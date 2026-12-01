@@ -17,8 +17,12 @@ test.describe("routes and indexing", () => {
       await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /nofollow/);
       await expect(page.locator('meta[name="googlebot"]')).toHaveAttribute("content", /noindex/);
       await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+      // The event has concluded: every page says the guide is an archive and links the participant portal.
+      const archive = page.locator("[data-guide-archive-notice]");
+      await expect(archive).toContainText("Since AI Hackathon 2026 has concluded");
+      await expect(archive.getByRole("link", { name: /sinceai\.app/ })).toHaveAttribute("href", "https://sinceai.app/dashboard");
       expect(await horizontalOverflow(page)).toBeLessThanOrEqual(0);
-      // The marketing "Apply" popup never interrupts the guide.
+      // The marketing popup never interrupts the guide.
       await page.waitForTimeout(2500);
       await expect(page.getByRole("dialog")).toHaveCount(0);
       expect(problems).toEqual([]);
