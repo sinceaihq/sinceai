@@ -33,7 +33,9 @@
     "brand:check": "node scripts/brand/build.mjs --check",
     "migration:inventory": "node scripts/migration/inventory.mjs crawl",
     "migration:compare": "node scripts/migration/inventory.mjs compare",
-    "test:astro": "playwright test -c playwright.astro.config.ts"
+    "test:astro": "playwright test -c playwright.astro.config.ts",
+    "test:astro:perf": "playwright test -c playwright.astro.config.ts e2e-astro/performance.spec.ts",
+    "report:astro:perf": "node scripts/astro-perf-report.mjs"
   },
   "dependencies": {
     "@emailjs/browser": "^4.4.1",
