@@ -25,21 +25,17 @@
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
   --font-sans: Inter, ui-sans-serif, system-ui, sans-serif;
 }
-@theme inline {
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-  --radius-2xl: calc(var(--radius) + 8px);
-  --radius-3xl: calc(var(--radius) + 12px);
-  --radius-4xl: calc(var(--radius) + 16px);
-}
 
-/* The Next.js site's root tokens (app/globals.css): they also resize Tailwind's text-xs/sm/base/lg. */
 :root {
-  --radius: 1.25rem;
   --color-bg: #000000;
   --color-fg: #ffffff;
+  /* The live site's type scale (app/globals.css :root). Without --text-xs and --text-base Tailwind
+     falls back to its own 12px/16px, and every text-xs/text-base element renders larger than live. */
+  --text-xs: 11px;
+  --text-sm: 13px;
+  --text-base: 15px;
+  /* The Next.js site's root radius and spacing tokens (app/globals.css), from #158. */
+  --radius: 1.25rem;
   --space-xs: 0.5rem;
   --space-sm: 1rem;
   --space-md: 1.5rem;
@@ -47,12 +43,12 @@
   --space-xl: 4rem;
   --space-2xl: 6rem;
   --space-3xl: 10rem;
-  --text-xs: 11px;
-  --text-sm: 13px;
-  --text-base: 15px;
   --text-lg: 18px;
   --text-headline-sm: clamp(36px, 6vw, 64px);
   --text-headline-lg: clamp(48px, 8vw, 96px);
+  /* Used by .hero-backdrop below, as on the live site (app/globals.css). Not Tailwind colours. */
+  --color-brand: #ff2d78;
+  --color-event-strong: #6d4dff;
 }
 
 @layer base {
@@ -139,4 +135,89 @@ dialog.site-menu::backdrop {
   .fade-in-view {
     animation: none;
   }
+}
+
+/* ── Hero backdrop (app/globals.css): two soft light sources and a fine grid, CSS only ── */
+.hero-backdrop::before,
+.hero-backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.hero-backdrop::before {
+  background:
+    radial-gradient(56rem 36rem at 88% -8%, color-mix(in srgb, var(--color-brand) 20%, transparent), transparent 62%),
+    radial-gradient(48rem 34rem at -6% 108%, color-mix(in srgb, var(--color-event-strong) 22%, transparent), transparent 64%);
+}
+.hero-backdrop::after {
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--color-fg) 5%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--color-fg) 5%, transparent) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 75%);
+}
+
+/* ── About: the story timeline (app/globals.css, for /about) ── */
+/* Each chapter draws the track down to the next one, and the track fills in the brand colour as the chapter passes
+   the middle of the screen; its marker lights as it gets there. Scroll-driven and CSS only — without support, or with
+   reduced motion, the timeline is simply drawn. */
+.story { --story-x: 5px; }
+@media (min-width: 768px) { .story { --story-x: 15rem; } }
+/* The timeline's "viewport" is the line across the middle of the screen. */
+.story > li { view-timeline: --chapter block; view-timeline-inset: 50% 50%; }
+.story > li:not(:last-child)::before,
+.story > li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: calc(0.4rem + 11px);
+  bottom: -0.4rem;
+  left: var(--story-x);
+  width: 1px;
+  pointer-events: none;
+}
+.story > li::before { background: color-mix(in srgb, var(--color-fg) 14%, transparent); }
+.story > li::after {
+  background: var(--color-brand);
+  transform-origin: top;
+}
+.story-mark {
+  position: absolute;
+  top: 0.4rem;
+  left: calc(var(--story-x) - 5px);
+  width: 11px;
+  height: 11px;
+  border: 1px solid color-mix(in srgb, var(--color-fg) 45%, transparent);
+  background: #000;
+}
+.story-mark-now { border-color: var(--color-brand); background: var(--color-brand); outline: 1px solid color-mix(in srgb, var(--color-brand) 55%, transparent); outline-offset: 3px; }
+@supports (animation-timeline: view()) {
+  .story > li::after {
+    scale: 1 0;
+    animation: story-fill linear both;
+    animation-timeline: --chapter;
+    /* From the chapter's top to its bottom crossing the middle of the screen — where the reader's eye is. */
+    animation-range: cover 0% cover 100%;
+  }
+  .story-mark:not(.story-mark-now) {
+    animation: story-mark linear both;
+    animation-timeline: --chapter;
+    animation-range: cover 0% cover 6%;
+  }
+}
+@keyframes story-fill { from { scale: 1 0; } to { scale: 1 1; } }
+@keyframes story-mark { to { border-color: var(--color-fg); background: var(--color-fg); } }
+@media (prefers-reduced-motion: reduce) {
+  .story > li::after { animation: none; scale: 1 1; }
+  .story-mark:not(.story-mark-now) { animation: none; }
+}
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
 }

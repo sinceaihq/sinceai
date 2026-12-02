@@ -1,0 +1,353 @@
+---
+/** Port of app/impact/page.tsx (text unchanged). */
+import BaseLayout from "../layouts/BaseLayout.astro";
+import type { PageMeta } from "../lib/meta";
+import { ORG } from "../../../lib/org";
+import { REACH, fmt } from "../../../lib/reach";
+
+const meta: PageMeta = {
+  title: "Impact & Numbers — Since AI",
+  description:
+    "Since AI's published metrics, each with a methodology note: network reach, community, hackathon builders, partners, projects and production case studies.",
+  canonical: "https://sinceai.ai/impact",
+  og: {
+    title: "Impact & Numbers — Since AI",
+    description:
+      "Since AI's published metrics, each with a methodology note: network reach, community, hackathon builders, partners, projects and production case studies.",
+    url: "https://sinceai.ai/impact",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Impact & Numbers — Since AI",
+    description:
+      "Since AI's published metrics, each with a methodology note: network reach, community, hackathon builders, partners, projects and production case studies.",
+  },
+};
+
+// From app/impact/layout.tsx.
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://sinceai.ai/" },
+    { "@type": "ListItem", position: 2, name: "Impact & Numbers", item: "https://sinceai.ai/impact" },
+  ],
+};
+
+const metrics: {
+  metric: string;
+  value: string;
+  methodology: string;
+  todo?: boolean;
+}[] = [
+  {
+    metric: "AI builders in our network globally",
+    value: ORG.stats.network,
+    methodology:
+      "Includes direct community members (Discord, newsletter, Medium), hackathon attendees (past and registered), and verified reach across partner AI communities globally. Not membership — reach.",
+  },
+  {
+    metric: "Direct community members",
+    value: ORG.stats.members,
+    methodology:
+      "Active members in our core Discord community. Figure from Discord server analytics.",
+  },
+  {
+    metric: "Hackathon builders to date",
+    value: ORG.stats.hackathonParticipants,
+    methodology:
+      "Cumulative builders across all Since AI events. Since AI Hackathon, Nov 21–23 2025, EduCity, Turku: 260 builders. Exact figure, not rounded.",
+  },
+  {
+    metric: "Hackathon 2026 participants targeted",
+    value: ORG.stats.hackathon2026Target,
+    methodology:
+      "Target based on venue capacity (EduCity, BioCity and Joki in Turku) and partner challenge scale. Since AI Hackathon 2026: 6–8 November 2026.",
+  },
+  {
+    metric: "Partners & supporters",
+    value: ORG.stats.partners,
+    methodology:
+      "Counted as organizations with a formal partnership role: event sponsorship (challenge partner), ecosystem support (MoU or named collaboration), or capital/research partner.",
+  },
+  {
+    metric: "Projects shipped",
+    value: ORG.stats.projects,
+    methodology:
+      "Hackathon and post-hackathon projects with public deliverables — GitHub repositories, live demos, or partner-accepted prototypes. See sinceai.ai/projects for public summaries.",
+  },
+  {
+    metric: "Countries represented",
+    value: ORG.stats.countries,
+    methodology: `${REACH.members.countries} countries on the profiles of ${fmt(REACH.members.total)} sinceai.app accounts, ${REACH.asOfLabel}. Counted from the profile country; accounts without one are not counted.`,
+  },
+  {
+    metric: "Since AI Hackathon 2026 applications",
+    value: fmt(REACH.applicants.total),
+    methodology: `Registrations for 6–8 November 2026 as of ${REACH.asOfLabel}, from ${REACH.applicants.countries} countries of residence; ${fmt(REACH.applicants.travelling)} applicants plan to travel to Turku from abroad. The homepage map shows both datasets by country.`,
+  },
+];
+
+const EVENTS: { name: string; href?: string; dates: string; builders: string; projects: string }[] = [
+  { name: "Since AI Hackathon 2025", dates: "21–23 Nov 2025", builders: "260", projects: "30+" },
+  {
+    name: "Since AI Hackathon 2026",
+    href: "/hackathon",
+    dates: "6–8 Nov 2026",
+    builders: `${ORG.stats.hackathon2026Target} targeted`,
+    projects: "Upcoming",
+  },
+];
+
+/** Hackathon 2025 projects that went on to production support (figures as reported by the teams and partners). */
+const CASE_STUDIES: { title: string; facts: [string, string][] }[] = [
+  {
+    title: "Maritime sound signal detection (Kongsberg)",
+    facts: [
+      ["Built at", "Since AI Hackathon 2025"],
+      ["Support", "8 weeks"],
+      ["Status", "Production deployment"],
+      ["Impact", "Real-time maritime safety monitoring"],
+    ],
+  },
+  {
+    title: "Intelligent spare part discovery (Sandvik)",
+    facts: [
+      ["Built at", "Since AI Hackathon 2025 (RAG-based system)"],
+      ["Support", "6 weeks"],
+      ["Status", "Production use"],
+      ["Impact", "8+ hours saved per search"],
+    ],
+  },
+];
+
+---
+
+<BaseLayout meta={meta} schema={[breadcrumbSchema]}>
+  <main class="flex flex-col w-full bg-black min-h-screen">
+        <div class="w-full max-w-4xl mx-auto px-6 py-32 md:py-40">
+          <div class="fade-in">
+            <div class="prose prose-invert prose-neutral max-w-none">
+
+              <h1 class="text-5xl md:text-6xl lg:text-7xl font-bold text-white mb-8 tracking-tight leading-tight">
+                Impact &amp; numbers
+              </h1>
+
+              <p class="text-xl md:text-2xl text-neutral-300 leading-relaxed mb-16">
+                Since AI publishes real numbers with methodology notes. We believe
+                credible ecosystems require transparent metrics. All figures below were
+                last updated in {ORG.stats.lastUpdated} and are reviewed quarterly.
+              </p>
+
+              <section class="mb-16">
+                <h2 class="text-3xl font-bold text-white mb-6 tracking-tight">
+                  Our numbers
+                </h2>
+
+                <dl class="divide-y divide-white/10 border-y border-white/10 sm:hidden">
+                  {metrics.map((row) => (
+                    <div class="py-5">
+                      <dt class="text-sm font-medium leading-snug text-neutral-200">{row.metric}</dt>
+                      <dd class="mt-1 text-2xl font-bold tracking-tight text-white">
+                        {row.value}{row.todo && <span class="ml-2 text-xs font-normal text-yellow-600">⚠ verify</span>}
+                      </dd>
+                      <dd class="mt-2 text-sm leading-relaxed text-white/55">{row.methodology}</dd>
+                    </div>
+                  ))}
+                </dl>
+
+                <div class="hidden overflow-x-auto sm:block">
+                  <table class="w-full text-sm text-left border-collapse">
+                    <thead>
+                      <tr class="border-b border-white/10">
+                        <th class="py-3 pr-6 text-neutral-400 font-semibold w-2/5">
+                          Metric
+                        </th>
+                        <th class="py-3 pr-6 text-neutral-400 font-semibold w-1/5 whitespace-nowrap">
+                          Current value
+                        </th>
+                        <th class="py-3 text-neutral-400 font-semibold">
+                          Methodology note
+                        </th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {metrics.map((row) => (
+                        <tr
+                          class="border-b border-white/5 last:border-b-0 align-top"
+                        >
+                          <td class="py-4 pr-6 text-neutral-200 font-medium leading-snug">
+                            {row.metric}
+                          </td>
+                          <td class="py-4 pr-6 font-bold text-white whitespace-nowrap">
+                            {row.value}{row.todo && (
+                              <span class="ml-2 text-xs font-normal text-yellow-600">
+                                ⚠ verify
+                              </span>
+                            )}
+                          </td>
+                          <td class="py-4 text-white/55 text-xs leading-relaxed">
+                            {row.methodology}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+
+              </section>
+
+              <section class="mb-16">
+                <h2 class="text-3xl font-bold text-white mb-6 tracking-tight">Events to date</h2>
+                <ul class="divide-y divide-white/10 border-y border-white/10 sm:hidden">
+                  {EVENTS.map((event) => (
+                    <li class="py-5">
+                      <p class="text-base font-semibold text-white">
+                        {event.href ? (
+                          <a href={event.href} class="underline hover:text-neutral-300">
+                            {event.name}
+                          </a>
+                        ) : (
+                          event.name
+                        )}
+                      </p>
+                      <dl class="mt-2 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-sm">
+                        <dt class="text-white/55">Dates</dt>
+                        <dd class="text-neutral-300">{event.dates}</dd>
+                        <dt class="text-white/55">Builders</dt>
+                        <dd class="text-neutral-300">{event.builders}</dd>
+                        <dt class="text-white/55">Projects</dt>
+                        <dd class="text-neutral-300">{event.projects}</dd>
+                      </dl>
+                    </li>
+                  ))}
+                </ul>
+                <div class="hidden overflow-x-auto sm:block">
+                  <table class="w-full text-sm text-left border-collapse">
+                    <thead>
+                      <tr class="border-b border-white/10">
+                        <th class="py-3 pr-6 text-neutral-400 font-semibold">Event</th>
+                        <th class="py-3 pr-6 text-neutral-400 font-semibold whitespace-nowrap">Dates</th>
+                        <th class="py-3 pr-6 text-neutral-400 font-semibold">Builders</th>
+                        <th class="py-3 text-neutral-400 font-semibold">Projects</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {EVENTS.map((event) => (
+                        <tr class="border-b border-white/5 last:border-b-0 align-top">
+                          <td class="py-4 pr-6 text-neutral-200 font-medium">
+                            {event.href ? (
+                              <a href={event.href} class="text-white underline hover:text-neutral-300">
+                                {event.name}
+                              </a>
+                            ) : (
+                              event.name
+                            )}
+                          </td>
+                          <td class="py-4 pr-6 text-neutral-300 whitespace-nowrap">{event.dates}</td>
+                          <td class="py-4 pr-6 text-neutral-300">{event.builders}</td>
+                          <td class="py-4 text-neutral-300">{event.projects}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+
+              <section class="mb-16">
+                <h2 class="text-3xl font-bold text-white mb-4 tracking-tight">From hackathon to production</h2>
+                <p class="text-neutral-300 leading-relaxed mb-8">
+                  Since AI supports selected teams after the event, so that their solutions reach production
+                  use with the challenge company.{" "}
+                  <a href="/production-support" class="text-white underline hover:text-neutral-300">
+                    How production support works →
+                  </a>
+                </p>
+                <div class="grid grid-cols-1 gap-4 md:grid-cols-2 not-prose">
+                  {CASE_STUDIES.map((study) => (
+                    <div class="border border-white/10 p-6">
+                      <h3 class="text-lg font-bold text-white mb-4">{study.title}</h3>
+                      <dl class="grid grid-cols-[7rem_1fr] gap-y-2 text-sm">
+                        {study.facts.map(([label, value]) => (
+                          <div class="contents">
+                            <dt class="text-white/55">{label}</dt>
+                            <dd class="text-neutral-300">{value}</dd>
+                          </div>
+                        ))}
+                      </dl>
+                    </div>
+                  ))}
+                </div>
+              </section>
+
+              <section class="mb-12">
+                <h2 class="text-3xl font-bold text-white mb-5 tracking-tight">
+                  What we don&apos;t claim
+                </h2>
+                <p class="text-neutral-300 leading-relaxed">
+                  We do not claim formal paid membership, venture-scale funding of Since
+                  AI itself, or placement guarantees. Our value is the ecosystem —
+                  partners, events, and execution pathways — not a membership database.
+                </p>
+              </section>
+
+              <section class="mb-12">
+                <h2 class="text-3xl font-bold text-white mb-5 tracking-tight">
+                  Governance and funding
+                </h2>
+                <p class="text-neutral-300 leading-relaxed">
+                  Since AI ry is funded through partner sponsorships, public innovation
+                  program support where applicable, and in-kind contributions from
+                  ecosystem partners. We are a registered non-profit. Financial statements
+                  are available on request to members.
+                </p>
+              </section>
+
+              <section class="mb-12">
+                <h2 class="text-3xl font-bold text-white mb-5 tracking-tight">Data inquiries</h2>
+                <p class="text-neutral-300 leading-relaxed">
+                  For media, research or partnership questions about these figures, email{" "}
+                  <a href={`mailto:${ORG.contact.infoEmail}`} class="text-white underline hover:text-neutral-300">
+                    {ORG.contact.infoEmail}
+                  </a>
+                  .
+                </p>
+              </section>
+
+              <p class="text-xs text-white/55 pt-6 border-t border-white/5">
+                Last updated: {ORG.stats.lastUpdated}. Maintained by Since AI ry.
+              </p>
+
+              <div class="mt-10 flex flex-wrap gap-3 text-sm">
+                <a href="/about" class="text-neutral-400 hover:text-white underline">
+                  About Since AI
+                </a>
+                <span class="text-neutral-700" aria-hidden="true">&bull;</span>
+                <a href="/partners" class="text-neutral-400 hover:text-white underline">
+                  Partners
+                </a>
+                <span class="text-neutral-700" aria-hidden="true">&bull;</span>
+                <a href="/projects" class="text-neutral-400 hover:text-white underline">
+                  Projects
+                </a>
+                <span class="text-neutral-700" aria-hidden="true">&bull;</span>
+                <a href="/hackathon" class="text-neutral-400 hover:text-white underline">
+                  Hackathon 2026
+                </a>
+                <span class="text-neutral-700" aria-hidden="true">&bull;</span>
+                <a href="/press" class="text-neutral-400 hover:text-white underline">
+                  Press
+                </a>
+                <span class="text-neutral-700" aria-hidden="true">&bull;</span>
+                <a href="/faq" class="text-neutral-400 hover:text-white underline">
+                  FAQ
+                </a>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </main>
+
+</BaseLayout>

@@ -6,10 +6,20 @@
 /terms
 /code-of-conduct
 
-# Content pages (second slice)
-/production-support
+# Content pages
+/faq
 /research-to-market
+/production-support
 /finland-ai
+/for-builders
+/europe-ai
+/impact
+/ai-hackathons
+/press
+/events
+/about
+/partners
+/resources
 
 # Not found
 /this-page-does-not-exist
