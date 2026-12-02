@@ -21,6 +21,8 @@ interface Props {
 const { meta, schema = [] } = Astro.props;
 const og = meta.og ?? {};
 const ogImage = og.image ?? DEFAULT_OG_IMAGE;
+// As in Next.js: the root googleBot unless the page sets its own robots.
+const googlebot = meta.googlebot ?? (meta.robots ? undefined : ROOT_META.googlebot);
 // A page-level twitter object replaces the root one (Next.js semantics).
 const twitter: NonNullable<PageMeta["twitter"]> = meta.twitter ?? ROOT_META.twitter;
 
@@ -67,7 +69,7 @@ const gaLoader = `(function () {
     <meta name="creator" content={ROOT_META.creator} />
     <meta name="publisher" content={ROOT_META.publisher} />
     <meta name="robots" content={meta.robots ?? "index, follow"} />
-    {meta.googlebot && <meta name="googlebot" content={meta.googlebot} />}
+    {googlebot && <meta name="googlebot" content={googlebot} />}
     <meta name="category" content={ROOT_META.category} />
     <link rel="canonical" href={meta.canonical} />
     <link rel="icon" href="/favicon.ico" sizes="any" />
@@ -76,7 +78,7 @@ const gaLoader = `(function () {
     <meta property="og:description" content={og.description ?? meta.description} />
     <meta property="og:url" content={og.url ?? meta.canonical} />
     <meta property="og:site_name" content="Since AI" />
-    <meta property="og:locale" content="en_US" />
+    {og.locale && <meta property="og:locale" content={og.locale} />}
     <meta property="og:image" content={ogImage.url} />
     <meta property="og:image:width" content={String(ogImage.width)} />
     <meta property="og:image:height" content={String(ogImage.height)} />

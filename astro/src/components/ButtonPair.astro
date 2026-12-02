@@ -1,5 +1,9 @@
 ---
-/** Port of components/ui/ButtonPair.tsx: primary white + ghost border CTA pair. */
+/**
+ * Port of components/ui/ButtonPair.tsx: a primary and a secondary link side by side. External links
+ * open in a new tab; an analytics event is reported on click through data-analytics-event (the
+ * layout's consent-aware click handler), exactly as the React version's trackEvent did.
+ */
 interface Props {
   primaryLabel: string;
   primaryHref: string;
@@ -9,11 +13,11 @@ interface Props {
   primaryAnalyticsEvent?: string;
   secondaryAnalyticsEvent?: string;
 }
-const { primaryLabel, primaryHref, secondaryLabel, secondaryHref, class: className, primaryAnalyticsEvent, secondaryAnalyticsEvent } = Astro.props;
+const { primaryLabel, primaryHref, secondaryLabel, secondaryHref, class: extra, primaryAnalyticsEvent, secondaryAnalyticsEvent } = Astro.props;
 const external = (href: string) => (href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {});
 ---
 
-<div class={`flex flex-col sm:flex-row gap-3 ${className ?? ""}`}>
+<div class={`flex flex-col sm:flex-row gap-3 ${extra ?? ""}`}>
   <a
     href={primaryHref}
     {...external(primaryHref)}

@@ -8,7 +8,9 @@ const meta: PageMeta = {
   title: "Privacy Policy - Since AI",
   description: "Learn how Since AI collects, uses, and protects your personal information. GDPR-compliant privacy policy for our AI community.",
   canonical: "https://sinceai.ai/privacy",
-  og: { title: "Privacy Policy — Since AI", description: "Learn how Since AI collects, uses, and protects your personal information. GDPR-compliant." },
+  // The Next.js metadata sets robots { index, follow } (so no googlebot) and og locale en_US.
+  robots: "index, follow",
+  og: { locale: "en_US", title: "Privacy Policy — Since AI", description: "Learn how Since AI collects, uses, and protects your personal information. GDPR-compliant." },
   twitter: { card: "summary", title: "Privacy Policy — Since AI", description: "Learn how Since AI collects, uses, and protects your personal information. GDPR-compliant." },
 };
 ---

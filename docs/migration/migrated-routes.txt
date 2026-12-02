@@ -6,10 +6,20 @@
 /terms
 /code-of-conduct
 
-# Content pages (second slice)
-/production-support
+# Content pages
+/faq
 /research-to-market
+/production-support
 /finland-ai
+/for-builders
+/europe-ai
+/impact
+/ai-hackathons
+/press
+/events
+/about
+/partners
+/resources
 
 # Redesigned on migration (#145): intended differences in parity-exceptions.json
 /contact
