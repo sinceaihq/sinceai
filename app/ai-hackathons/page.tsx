@@ -11,11 +11,12 @@ import StructuredData from "@/components/StructuredData";
 import { ButtonPair } from "@/components/ui/ButtonPair";
 import { TrackedLink } from "@/components/analytics/TrackedLink";
 import { OG_IMAGE } from "@/lib/og";
+import { HACKATHON_2026_RECAP } from "@/lib/sinceai";
 
 export const metadata: Metadata = {
   title: "AI Hackathons 2026 — The Best AI Hackathons | Since AI",
   description:
-    "A guide to the best AI hackathons worldwide. Since AI Hackathon 2026: 6–8 November in Turku, Finland — 1,000+ builders, 15 company challenges. Free.",
+    "A guide to the best AI hackathons worldwide. Since AI Hackathon 2026 took place 6–8 November in Turku, Finland, with 15 company challenges.",
   keywords: [
     "AI hackathons global",
     "AI hackathon 2026",
@@ -32,7 +33,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "AI Hackathons 2026 | Since AI",
     description:
-      "Since AI Hackathon 2026: November 6–8, Turku, Finland. 1,000+ builders, real partner challenges. Free to attend.",
+      "Since AI Hackathon 2026 took place November 6–8 in Turku, Finland, with real partner challenges. Pre-register for Since AI 2027.",
     url: "https://sinceai.ai/ai-hackathons",
     siteName: "Since AI",
     type: "website",
@@ -42,7 +43,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "AI Hackathons 2026 | Since AI",
     description:
-      "Since AI Hackathon 2026: Nov 6–8, Turku. 1,000+ builders, 15 company challenges from Valmet, Bayer, Elisa, Meyer Turku and more.",
+      "Since AI Hackathon 2026 took place Nov 6–8 in Turku, with 15 company challenges from Valmet, Bayer, Elisa, Meyer Turku and more.",
     images: [OG_IMAGE.url],
   },
 };
@@ -99,14 +100,14 @@ const sinceAiEdge = [
   },
 ];
 
+// Since AI Hackathon 2026 concluded on 8 Nov 2026; the next edition takes pre-registrations in sinceai.app.
 const upcomingEvents = [
   {
-    name: "Since AI Hackathon 2026",
-    date: "November 6–8, 2026",
-    location: "Turku, Finland",
-    format: "In-person, 6–8 November",
-    size: "1,000+ builders targeted",
-    url: "/hackathon",
+    name: "Since AI 2027",
+    meta: ["The next Since AI hackathon", "Pre-registration in sinceai.app"],
+    url: HACKATHON_2026_RECAP.preregistration2027Href,
+    cta: "Pre-register →",
+    summary: "Since AI Hackathon 2026 took place 6–8 November 2026 with 15 company challenges from Valmet, Bayer, Elisa, Meyer Turku, DNA and more. Pre-register in sinceai.app for the next edition.",
     highlight: true,
   },
 ];
@@ -170,7 +171,7 @@ export default function AIHackathonsPage() {
             "@type": "Offer",
             price: "0",
             priceCurrency: "EUR",
-            availability: "https://schema.org/InStock",
+            availability: "https://schema.org/SoldOut",
           },
         },
       },
@@ -220,25 +221,30 @@ export default function AIHackathonsPage() {
                         <div>
                           <h3 className="text-lg font-bold text-white mb-2">{event.name}</h3>
                           <div className="flex flex-wrap gap-x-3 gap-y-1 text-sm text-neutral-400 mb-3">
-                            <span>{event.date}</span>
-                            <span className="text-neutral-700" aria-hidden="true">·</span>
-                            <span>{event.location}</span>
-                            <span className="text-neutral-700" aria-hidden="true">·</span>
-                            <span>{event.format}</span>
-                            <span className="text-neutral-700" aria-hidden="true">·</span>
-                            <span>{event.size}</span>
+                            {event.meta.map((item, i) => (
+                              <React.Fragment key={item}>
+                                {i > 0 && <span className="text-neutral-700" aria-hidden="true">·</span>}
+                                <span>{item}</span>
+                              </React.Fragment>
+                            ))}
                           </div>
                           <p className="text-neutral-400 text-sm">
-                            15 company challenges from Valmet, Bayer, Elisa, Meyer Turku, DNA
-                            and more. Free to attend. Open globally.
+                            {event.summary}{" "}
+                            <Link href="/hackathon#recap" className="text-neutral-300 hover:text-white underline">
+                              Read the 2026 recap
+                            </Link>
+                            .
                           </p>
                         </div>
-                        <Link
+                        <a
                           href={event.url}
-                          className="inline-flex items-center justify-center px-6 py-3 text-sm font-semibold text-black bg-white rounded-none hover:bg-neutral-100 transition-all whitespace-nowrap"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex min-h-12 items-center justify-center px-6 py-3 text-sm font-semibold text-black bg-white rounded-none hover:bg-neutral-100 transition-all whitespace-nowrap"
                         >
-                          Apply now →
-                        </Link>
+                          {event.cta}
+                          <span className="sr-only"> {event.name} (opens in a new tab)</span>
+                        </a>
                       </div>
                     </div>
                   ))}
@@ -358,15 +364,15 @@ export default function AIHackathonsPage() {
                   across Europe with leading AI companies, research groups, and investors.
                 </p>
                 <p className="text-neutral-400 leading-relaxed mb-6">
-                  Since AI Hackathon 2026 is our flagship annual event, with 15 company
+                  Since AI Hackathon is our flagship annual event. The 2026 edition, 6–8 November, had 15 company
                   challenges from Valmet, Bayer, Elisa, Meyer Turku, DNA, Traficom, Fonecta
-                  and others, and backed by Google for Developers, ElevenLabs, Aiven,
+                  and others, and was backed by Google for Developers, ElevenLabs, Aiven,
                   Lovable, Antler, Inventure, Wave Ventures, and the universities of Turku
                   and Aalto.
                 </p>
                 <ButtonPair
-                  primaryLabel="Apply to Hackathon 2026 →"
-                  primaryHref="/hackathon"
+                  primaryLabel="Since AI Hackathon 2026 recap →"
+                  primaryHref="/hackathon#recap"
                   secondaryLabel="About Since AI"
                   secondaryHref="/about"
                 />

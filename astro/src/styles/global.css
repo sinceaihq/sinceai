@@ -34,6 +34,15 @@
   --text-xs: 11px;
   --text-sm: 13px;
   --text-base: 15px;
+  /* The Next.js site's root radius and spacing tokens (app/globals.css), from #158. */
+  --radius: 1.25rem;
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 2.5rem;
+  --space-xl: 4rem;
+  --space-2xl: 6rem;
+  --space-3xl: 10rem;
   --text-lg: 18px;
   --text-headline-sm: clamp(36px, 6vw, 64px);
   --text-headline-lg: clamp(48px, 8vw, 96px);
@@ -201,4 +210,14 @@ dialog.site-menu::backdrop {
 @media (prefers-reduced-motion: reduce) {
   .story > li::after { animation: none; scale: 1 1; }
   .story-mark:not(.story-mark-now) { animation: none; }
+}
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
 }
