@@ -64,6 +64,7 @@ The website shows event dates as **dates**, read in `Europe/Helsinki`: 15–17 O
 | The translation registry: which page exists in which language, `draft` or `reviewed` | `astro/src/i18n/registry.json` |
 | Translated text, one file per page and language | `astro/src/i18n/content/<page>/<code>.json` |
 | The selector's, offer's and draft notice's words | `astro/src/i18n/ui.json` |
+| The shell's words: header, mobile menu, footer, cookie banner, Hackathon 2026 wrap-up card | `astro/src/i18n/shell.json`; English shell output guarded by `astro/test/shell.test.mjs` |
 | Canonical, hreflang, noindex-while-draft, sitemap and selector rules (pure, unit-tested) | `astro/src/lib/i18n-core.ts`, bound in `astro/src/lib/i18n.ts`; tests in `astro/test/i18n.test.mjs` |
 | `<html lang>`, robots and hreflang per page | `astro/src/layouts/BaseLayout.astro` |
 | The selector (header globe and mobile-menu row) | `astro/src/components/LanguageSelector.astro` |
@@ -90,8 +91,21 @@ when a text file is not listed, when a `reviewed` entry names no reviewer, or wh
 **The selector** links each language to this page in that language when it exists, otherwise to that language's
 home with a "not translated yet" note in that language. While a language has no home yet (true in this step: only
 `/faq` is translated), the link stays on the current page with the note; choosing still saves the
-`sinceai_locale` cookie. The still-English header, footer, cookie banner and wrap-up card carry `lang="en"` on
-other languages' pages.
+`sinceai_locale` cookie.
+
+**The shell** (header, mobile menu, footer, cookie banner, wrap-up card) is in the page's language on every translated
+page, so a translated page is translated end to end; it takes its language from `<html lang>` and carries no
+`lang="en"` marker any more. Its words are in `astro/src/i18n/shell.json`, AI drafts like the pages (nothing about
+indexing changes). Where the English is the platform's (`frontend/messages/<code>.json`: Events, Privacy Policy,
+Terms of Service, Business ID, the cookie buttons, Log in), the platform's translation is reused so the two sites
+say the same; the cookie text is the website's own, because it names advertising cookies and cookieless
+measurement. The association's legal name, Business ID and street address stay as registered; only the labels are
+translated (fi "Y-tunnus", sv "FO-nummer", de "Organisationskennung", as on the platform). A shell link goes to the
+page in the page's language when the registry has it (today `/faq`), otherwise to the English URL marked
+`hreflang="en"` (`i18n.shellLink`); a page is never invented. Translated labels run longer, so on translated pages
+the inline navigation starts at 1024 px (the menu button covers 768–1023 px); English pages keep 768 px. English
+pages are byte-identical to before: `npm test` compares their shell with `astro/test/fixtures/shell-en.json`.
+The consent choice is one key in every language, so declining on `/de/faq` holds on `/faq`.
 
 **The offer** appears only on a page that exists in the language the visitor's saved choice (cookie) or browser
 asks for (`negotiateLocale`, no country, no IP), never takes focus and never moves anyone. "No thanks" is

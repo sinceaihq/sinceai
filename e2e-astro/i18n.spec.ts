@@ -25,6 +25,15 @@ async function seriousViolations(page: Page, include?: string) {
     .map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`);
 }
 
+/** The language a screen reader uses for an element: its nearest lang attribute. */
+const effectiveLang = (page: Page, selector: string) => page.locator(selector).first().evaluate((el) => el.closest("[lang]")?.getAttribute("lang"));
+
+/** Shows the wrap-up card the way a visitor does: by scrolling a third of the page. */
+async function showCard(page: Page) {
+  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+  await expect(page.locator("aside[aria-labelledby='hackathon-popup-title']")).toBeVisible();
+}
+
 test("there are translated pages to test", () => {
   expect(TRANSLATED.length).toBeGreaterThan(0);
 });
@@ -40,9 +49,10 @@ for (const t of TRANSLATED) {
       await expect(page.locator("html")).toHaveAttribute("lang", t.code);
       await expect(page.locator("h1")).toHaveCount(1);
       await expect(page.locator(`link[rel="canonical"]`)).toHaveAttribute("href", `https://sinceai.ai${t.path}`);
-      // The still-English header and footer say so, for screen readers.
-      await expect(page.locator("header[data-site-header]")).toHaveAttribute("lang", "en");
-      await expect(page.locator("footer")).toHaveAttribute("lang", "en");
+      // The shell is in the page's language too: no part of it is marked English any more.
+      for (const part of ["header[data-site-header]", "#mobile-menu", "footer", "[data-cookie-banner]"]) {
+        expect(await effectiveLang(page, part), part).toBe(t.code);
+      }
       await page.evaluate(() => document.fonts.ready);
       expect(await seriousViolations(page)).toEqual([]);
       expect(errors).toEqual([]);
@@ -223,4 +233,135 @@ test.describe("the language selector (mobile menu)", () => {
     await page.keyboard.press("Tab");
     await expect(links.first()).toBeFocused();
   });
+});
+
+test.describe("the translated shell (/de/faq)", () => {
+  test("header, menu, footer, cookie banner and wrap-up card are German and carry lang=de", async ({ page }) => {
+    await page.goto("/de/faq");
+    await expect(page.locator("html")).toHaveAttribute("lang", "de");
+    const header = page.locator("header[data-site-header]");
+    // Translated labels are longer: the inline navigation starts at 1024 px on translated pages.
+    if ((page.viewportSize()?.width ?? 0) < 1024) {
+      await expect(header.getByRole("button", { name: "Menü öffnen" })).toBeVisible();
+      await expect(header.getByRole("navigation", { name: "Hauptnavigation" })).toBeHidden();
+    } else {
+      const nav = header.getByRole("navigation", { name: "Hauptnavigation" });
+      await expect(nav.getByRole("link")).toHaveText(["Hackathon", "Builder", "Partner", "Über uns", "Kontakt"]);
+      // A page that exists only in English is linked as English.
+      await expect(nav.getByRole("link", { name: "Über uns" })).toHaveAttribute("href", "/about");
+      await expect(nav.getByRole("link", { name: "Über uns" })).toHaveAttribute("hreflang", "en");
+      await expect(header.getByRole("link", { name: /Vorregistrierung 2027/ })).toBeVisible();
+    }
+    const footer = page.locator("footer");
+    await expect(footer).toContainText("Ein globales, umsetzungsorientiertes KI-Innovationsökosystem");
+    await expect(footer).toContainText("Since AI ry ist ein eingetragener gemeinnütziger Verein in Finnland · Organisationskennung 3593920-2");
+    await expect(footer).toContainText("Alle Rechte vorbehalten.");
+    // The FAQ exists in German: the footer links it, not the English page.
+    await expect(footer.getByRole("link", { name: "FAQ", exact: true })).toHaveAttribute("href", "/de/faq");
+    await expect(footer.getByRole("link", { name: "Datenschutzerklärung" })).toHaveAttribute("href", "/privacy");
+    const banner = page.locator("[data-cookie-banner]");
+    await expect(banner).toBeVisible();
+    await expect(banner).toContainText("Wir verwenden Analyse- und Werbe-Cookies");
+    await expect(banner.getByRole("button")).toHaveText(["Ablehnen", "Akzeptieren"]);
+    await showCard(page);
+    const card = page.getByRole("complementary", { name: "Since AI Hackathon 2026" });
+    await expect(card).toContainText("Beendet · 6.–8. Nov. 2026 · Turku");
+    await expect(card.getByRole("button", { name: "Rückblick auf den Since AI Hackathon 2026 schließen" })).toBeVisible();
+    await expect(card.getByRole("link", { name: "Rückblick lesen" })).toHaveAttribute("href", "/hackathon#recap");
+    for (const part of ["header[data-site-header]", "#mobile-menu", "footer", "[data-cookie-banner]", "aside[aria-labelledby='hackathon-popup-title']"]) {
+      expect(await effectiveLang(page, part), part).toBe("de");
+    }
+    // The only English marker left in the shell is the selector's "English" option.
+    expect(await page.locator("header [lang='en'], #mobile-menu [lang='en'], footer [lang='en'], [data-cookie-banner] [lang='en']").evaluateAll((els) => els.map((e) => e.textContent?.trim()))).toEqual(
+      ["English", "English"],
+    );
+  });
+
+  test("the consent choice is the same in every language: declining on /de/faq holds on /faq", async ({ page }) => {
+    await page.goto("/de/faq");
+    await page.getByRole("button", { name: "Ablehnen" }).click();
+    await expect(page.locator("[data-cookie-banner]")).toBeHidden();
+    expect(await page.evaluate(() => localStorage.getItem("cookie_consent"))).toBe("denied");
+    await page.goto("/faq");
+    await page.waitForLoadState("load");
+    await expect(page.locator("[data-cookie-banner]")).toBeHidden();
+  });
+
+  test("keyboard and axe: the cookie banner and card are reachable and clean", async ({ page }) => {
+    await page.goto("/de/faq");
+    await showCard(page);
+    const card = page.locator("aside[aria-labelledby='hackathon-popup-title']");
+    await page.evaluate(() => document.fonts.ready);
+    expect(await seriousViolations(page, "footer")).toEqual([]);
+    expect(await seriousViolations(page, "[data-cookie-banner]")).toEqual([]);
+    expect(await seriousViolations(page, "aside[aria-labelledby='hackathon-popup-title']")).toEqual([]);
+    // The cookie buttons and the card's links are in the tab order.
+    await page.getByRole("button", { name: "Ablehnen" }).focus();
+    await page.keyboard.press("Tab");
+    await expect(page.getByRole("button", { name: "Akzeptieren" })).toBeFocused();
+    await card.getByRole("button", { name: /schließen/ }).focus();
+    await page.keyboard.press("Tab");
+    await expect(card.getByRole("link", { name: /Anmelden/ })).toBeFocused();
+    await page.keyboard.press("Escape");
+    await expect(card).toHaveCount(0);
+  });
+
+  test.describe("mobile menu", () => {
+    test.use({ viewport: { width: 390, height: 844 } });
+
+    test("opens and closes with the keyboard in German, axe clean", async ({ page }) => {
+      await page.goto("/de/faq");
+      const opener = page.getByRole("button", { name: "Menü öffnen" });
+      await opener.focus();
+      await page.keyboard.press("Enter");
+      const dialog = page.getByRole("dialog", { name: "Navigationsmenü" });
+      await expect(dialog).toBeVisible();
+      await expect(dialog.getByRole("button", { name: "Menü schließen" })).toBeFocused();
+      const nav = dialog.getByRole("navigation", { name: "Mobile Navigation" });
+      await expect(nav.getByRole("link", { name: "FAQ" })).toHaveAttribute("aria-current", "page");
+      await expect(nav.getByRole("link", { name: "FAQ" })).toHaveAttribute("href", "/de/faq");
+      await expect(dialog.getByRole("link", { name: /Für Since AI 2027 vorregistrieren/ })).toBeVisible();
+      await expect(dialog.getByRole("link", { name: /Teilnehmende am Hackathon 2026: anmelden/ })).toBeVisible();
+      await page.evaluate(() => document.fonts.ready);
+      expect(await seriousViolations(page, "#mobile-menu")).toEqual([]);
+      await page.keyboard.press("Escape");
+      await expect(dialog).toBeHidden();
+      await expect(opener).toBeFocused();
+    });
+  });
+});
+
+test.describe("the translated shell at 320 px", () => {
+  test.use({ viewport: { width: 320, height: 640 } });
+
+  // Every language; de, fi and pl carry the longest words.
+  for (const code of TRANSLATED.filter((t) => t.path.endsWith("/faq")).map((t) => t.code)) {
+    test(`/${code}/faq: no overflow with the cookie banner, the card and the menu open`, async ({ page }, info) => {
+      test.skip(info.project.name !== "desktop", "one run is enough; it sets the width itself");
+      await page.goto(`/${code}/faq`);
+      await page.evaluate(() => document.fonts.ready);
+      await expect(page.locator("[data-cookie-banner]")).toBeVisible();
+      await showCard(page);
+      const overflow = () =>
+        page.evaluate(() => {
+          const over = document.documentElement.scrollWidth - window.innerWidth;
+          const wide = [...document.querySelectorAll("header *, #mobile-menu *, footer *, [data-cookie-banner] *, aside[aria-labelledby='hackathon-popup-title'] *")]
+            .filter((el) => {
+              const r = el.getBoundingClientRect();
+              return r.width > 0 && (r.right > window.innerWidth + 0.5 || r.left < -0.5) && !el.closest(".sr-only") && getComputedStyle(el).position !== "absolute";
+            })
+            .map((el) => `${el.tagName.toLowerCase()}: ${el.textContent?.trim().slice(0, 40)}`);
+          // A word too long for its box spills over its neighbour even when the page does not scroll.
+          const spilled = [...document.querySelectorAll("footer a, footer p, #mobile-menu a, #mobile-menu summary, [data-cookie-banner] p, [data-cookie-banner] button, aside[aria-labelledby='hackathon-popup-title'] a")]
+            .filter((el) => el.getBoundingClientRect().width > 0 && el.scrollWidth > el.clientWidth + 1)
+            .map((el) => `${el.tagName.toLowerCase()}: ${el.textContent?.trim().slice(0, 40)}`);
+          return { over, wide: [...wide, ...spilled] };
+        });
+      expect(await overflow()).toEqual({ over: 0, wide: [] });
+      await page.keyboard.press("Escape");
+      await page.locator("header [data-menu-open]").click();
+      await expect(page.locator("#mobile-menu")).toBeVisible();
+      expect(await overflow()).toEqual({ over: 0, wide: [] });
+    });
+  }
 });

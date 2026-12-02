@@ -12,32 +12,35 @@ import { ANALYTICS_EVENTS } from "../../../lib/gtag";
 import { GUIDE_BASE_PATH } from "../../../lib/hackathon-2026/route";
 import { HACKATHON_2026_RECAP } from "../../../lib/sinceai";
 import { POPUP_STORAGE_KEY } from "../../../lib/hackathon-popup";
+import { i18n, shellStrings, type Locale } from "../lib/i18n";
 
 interface Props {
-  /** "en" on another language's page while this part is still English (#149); unset on English pages. */
-  lang?: string;
+  /** The page's language: the card's words follow it (#149, src/i18n/shell.json). */
+  locale: Locale;
 }
-const { lang } = Astro.props;
+const { locale } = Astro.props;
+const t = shellStrings(locale).popup;
+// The recap exists only in English for now: linked as such (hreflang="en") on other languages' pages.
+const recap = i18n.shellLink("/hackathon#recap", locale);
 ---
 
 <template id="hackathon-popup" data-storage-key={POPUP_STORAGE_KEY} data-guide={GUIDE_BASE_PATH}>
   <aside
-    lang={lang}
     aria-labelledby="hackathon-popup-title"
     class="announce-in fixed inset-x-4 bottom-4 z-50 border border-(--color-brand)/60 bg-black p-5 sm:inset-x-auto sm:right-6 sm:bottom-6 sm:w-[22rem]"
   >
     <button
       type="button"
       data-popup-close
-      aria-label="Close the Since AI Hackathon 2026 wrap-up"
+      aria-label={t.close}
       class="absolute top-2 right-2 inline-flex h-11 w-11 items-center justify-center text-neutral-400 transition-colors hover:text-white cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
     >
       <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
     </button>
-    <p class="text-xs font-mono uppercase tracking-widest text-(--color-brand)">Concluded · 6–8 Nov 2026 · Turku</p>
+    <p class="text-xs font-mono uppercase tracking-widest text-(--color-brand)">{t.eyebrow}</p>
     <h2 id="hackathon-popup-title" class="mt-2 pr-8 text-xl font-bold tracking-tight text-white">Since AI Hackathon 2026</h2>
     <p class="mt-2 text-sm text-neutral-300 leading-relaxed">
-      Thank you for building with us. Participants: sign in to sinceai.app for your photos, feedback survey and next steps.
+      {t.body}
     </p>
     <div class="mt-4 flex gap-3">
       <a
@@ -48,14 +51,15 @@ const { lang } = Astro.props;
         data-popup-dismiss
         class="inline-flex min-h-11 flex-1 items-center justify-center bg-white text-black rounded-none px-4 py-2.5 text-sm font-semibold hover:bg-neutral-100 transition-colors cursor-pointer"
       >
-        Sign in →<span class="sr-only"> to sinceai.app (opens in a new tab)</span>
+        {t.signIn}<span class="sr-only">{t.signInNote}</span>
       </a>
       <a
-        href="/hackathon#recap"
+        href={recap.href}
+        hreflang={recap.hreflang}
         data-popup-snooze
         class="inline-flex min-h-11 flex-1 items-center justify-center border border-white/20 text-white rounded-none px-4 py-2.5 text-sm font-semibold hover:border-white transition-colors cursor-pointer"
       >
-        Read the recap
+        {t.recap}
       </a>
     </div>
   </aside>

@@ -229,7 +229,22 @@ export function createI18n(config: I18nConfig) {
     });
   }
 
-  return { defaultLocale, locales, localizedPath, splitPath, versions, version, translatedLocales, canonical, hreflang, head, sitemap, selectorOptions };
+  /**
+   * A link in the site shell (header, footer, wrap-up card) from a page in `locale` to the English path
+   * `path` (a #fragment is kept): that page in this language when the registry has it, otherwise the
+   * English page, marked hreflang="en" so it is clear the link leads to English. On English pages the
+   * link is exactly `path`, so their output does not change. Never a page the registry does not list.
+   */
+  function shellLink(path: string, locale: string): { href: string; hreflang?: string } {
+    if (locale === defaultLocale) return { href: path };
+    const hashAt = path.indexOf("#");
+    const page = hashAt === -1 ? path : path.slice(0, hashAt);
+    const hash = hashAt === -1 ? "" : path.slice(hashAt);
+    const translated = version(page, locale);
+    return translated ? { href: translated.path + hash } : { href: path, hreflang: defaultLocale };
+  }
+
+  return { defaultLocale, locales, localizedPath, splitPath, versions, version, translatedLocales, canonical, hreflang, head, sitemap, selectorOptions, shellLink };
 }
 
 export type I18n = ReturnType<typeof createI18n>;

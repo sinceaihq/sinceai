@@ -2,20 +2,25 @@
 /**
  * Cookie banner — port of components/CookieConsent.tsx. Same storage key and Consent Mode v2
  * updates; hidden until the script finds no stored choice, so it never flashes for returning visitors.
+ * Its words are in the page's language (#149, src/i18n/shell.json); the choice itself is the same in
+ * every language (one key, the same two states), so a choice made on one language's page holds on all.
  */
+import { i18n, shellStrings, type Locale } from "../lib/i18n";
 
 interface Props {
-  /** "en" on another language's page while this part is still English (#149); unset on English pages. */
-  lang?: string;
+  /** The page's language. */
+  locale: Locale;
 }
-const { lang } = Astro.props;
+const { locale } = Astro.props;
+const t = shellStrings(locale).cookies;
+const privacy = i18n.shellLink("/privacy", locale);
 ---
 
-<div data-cookie-banner hidden lang={lang} class="fixed bottom-0 left-0 right-0 z-50 px-6 py-4">
+<div data-cookie-banner hidden class="fixed bottom-0 left-0 right-0 z-50 px-6 py-4">
   <div class="mx-auto w-full max-w-6xl flex flex-col sm:flex-row items-start sm:items-center gap-4 px-6 py-3 bg-[rgba(10,10,10,0.95)] backdrop-blur-[12px] border border-white/25">
     <p class="flex-1 text-sm text-neutral-400 leading-relaxed">
-      We use analytics and advertising cookies to understand site usage and measure our campaigns. Declined visits are measured without cookies.{" "}
-      <a href="/privacy" class="text-white underline underline-offset-[3px]">Privacy policy</a>
+      {t.text}{" "}
+      <a href={privacy.href} hreflang={privacy.hreflang} class="text-white underline underline-offset-[3px]">{t.privacyPolicy}</a>
     </p>
     <div class="flex gap-3 shrink-0">
       <button
@@ -23,14 +28,14 @@ const { lang } = Astro.props;
         data-consent="denied"
         class="text-sm font-medium text-neutral-400 bg-transparent border border-white/25 px-4 py-2 rounded-none cursor-pointer transition-colors duration-300 hover:text-white hover:border-white"
       >
-        Decline
+        {t.decline}
       </button>
       <button
         type="button"
         data-consent="granted"
         class="text-sm font-medium text-black bg-white border border-white px-4 py-2 rounded-none cursor-pointer hover:bg-neutral-100 transition-colors"
       >
-        Accept
+        {t.accept}
       </button>
     </div>
   </div>

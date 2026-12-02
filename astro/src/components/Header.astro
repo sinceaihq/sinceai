@@ -9,7 +9,7 @@ import { ORG } from "../../../lib/org";
 import { ANALYTICS_EVENTS } from "../../../lib/gtag";
 import { HACKATHON_2026_RECAP } from "../../../lib/sinceai";
 import LanguageSelector from "./LanguageSelector.astro";
-import { DEFAULT_LOCALE, type Locale } from "../lib/i18n";
+import { DEFAULT_LOCALE, i18n, shellStrings, type Locale } from "../lib/i18n";
 
 interface Props {
   /** The page's language and English path (BaseLayout, from the URL). */
@@ -17,25 +17,29 @@ interface Props {
   path: string;
 }
 const { locale, path } = Astro.props;
-// The navigation is English until it is translated: marked so on other languages' pages (#149).
-const chromeLang = locale === DEFAULT_LOCALE ? undefined : DEFAULT_LOCALE;
+// In the page's language (#149, src/i18n/shell.json); the <html lang> covers it. A link goes to the page
+// in this language when it exists (src/i18n/registry.json), otherwise to the English page (hreflang="en").
+const t = shellStrings(locale).header;
+const link = (label: string, href: string) => ({ label, ...i18n.shellLink(href, locale) });
+const home = i18n.shellLink("/", locale);
+// Translated labels run longer than the English ones (most need 730–820 px where English needs 720): on
+// other languages' pages the inline navigation starts at 1024 px and the menu button covers 768–1023 px.
+// English pages keep the 768 px breakpoint (and their exact output). lg:inline-flex, not lg:flex: a flex
+// item either way, and a utility the stylesheet already has, so English pages keep the same CSS file.
+const english = locale === DEFAULT_LOCALE;
+const inlineNav = english ? "hidden md:flex" : "hidden lg:inline-flex";
+const menuButton = english ? "md:hidden" : "lg:hidden";
 
 const NAV_LINKS = [
-  { label: "Hackathon", href: "/hackathon" },
-  { label: "Builders", href: "/for-builders" },
-  { label: "Partners", href: "/partners" },
-  { label: "About", href: "/about" },
-  { label: "Contact", href: "/contact" },
-] as const;
+  link(t.hackathon, "/hackathon"),
+  link(t.builders, "/for-builders"),
+  link(t.partners, "/partners"),
+  link(t.about, "/about"),
+  link(t.contact, "/contact"),
+];
 
 /** Shown in the mobile menu under the main links. */
-const MORE_LINKS = [
-  { label: "Events", href: "/events" },
-  { label: "Projects", href: "/projects" },
-  { label: "Blog", href: "/blog" },
-  { label: "Impact", href: "/impact" },
-  { label: "FAQ", href: "/faq" },
-] as const;
+const MORE_LINKS = [link(t.events, "/events"), link(t.projects, "/projects"), link(t.blog, "/blog"), link(t.impact, "/impact"), link(t.faq, "/faq")];
 
 // Prerendered with build.format "file", a page's URL is /partners.html (or /index.html): compare the route.
 const pathname = Astro.url.pathname.replace(/(\/index)?\.html$/, "").replace(/\/$/, "") || "/";
@@ -45,19 +49,19 @@ const focus = "focus-visible:outline focus-visible:outline-2 focus-visible:outli
 
 <header
   data-site-header
-  lang={chromeLang}
   class="fixed top-0 left-0 right-0 z-50 w-full px-6 py-4 md:py-5 transition-[background-color,backdrop-filter,border-color] duration-300 border-b bg-transparent border-transparent data-[scrolled]:bg-black/75 data-[scrolled]:backdrop-blur-md data-[scrolled]:border-white/10"
 >
   <div class="flex items-center justify-between mx-auto w-full max-w-6xl">
-    <a href="/" aria-label="Since AI — home" class={`-ml-2 inline-flex min-h-11 items-center px-2 ${focus}`}>
-      <img src="/assets/logo/sinceai-white.png" class="w-auto h-[28px]" alt="Since AI — Global AI builders community logo" width="28" height="28" />
+    <a href={home.href} hreflang={home.hreflang} aria-label={t.home} class={`-ml-2 inline-flex min-h-11 items-center px-2 ${focus}`}>
+      <img src="/assets/logo/sinceai-white.png" class="w-auto h-[28px]" alt={t.logoAlt} width="28" height="28" />
     </a>
 
-    <nav class="hidden md:flex items-center gap-8" aria-label="Main navigation">
+    <nav class={`${inlineNav} items-center gap-8`} aria-label={t.mainNav}>
       {
-        NAV_LINKS.map(({ label, href }) => (
+        NAV_LINKS.map(({ label, href, hreflang }) => (
           <a
             href={href}
+            hreflang={hreflang}
             aria-current={isActive(href) ? "page" : undefined}
             class:list={[
               "text-[13px] font-normal no-underline transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white",
@@ -80,15 +84,15 @@ const focus = "focus-visible:outline focus-visible:outline-2 focus-visible:outli
         data-analytics-event={ANALYTICS_EVENTS.PREREGISTER_2027_CLICK}
         class="hidden md:inline-block text-[13px] font-bold text-black bg-white rounded-none px-4 py-2 border border-white whitespace-nowrap transition-colors duration-300 hover:bg-neutral-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
       >
-        Pre-register 2027 →<span class="sr-only"> (Since AI 2027, opens in a new tab)</span>
+        {t.preregister}<span class="sr-only">{t.preregisterNote}</span>
       </a>
     </div>
 
     <button
       type="button"
       data-menu-open
-      class={`md:hidden -mr-2 inline-flex h-11 w-11 items-center justify-center cursor-pointer text-neutral-300 hover:text-white transition-colors bg-transparent border-none ${focus}`}
-      aria-label="Open menu"
+      class={`${menuButton} -mr-2 inline-flex h-11 w-11 items-center justify-center cursor-pointer text-neutral-300 hover:text-white transition-colors bg-transparent border-none ${focus}`}
+      aria-label={t.openMenu}
       aria-expanded="false"
       aria-controls="mobile-menu"
     >
@@ -101,17 +105,17 @@ const focus = "focus-visible:outline focus-visible:outline-2 focus-visible:outli
   </div>
 </header>
 
-<dialog id="mobile-menu" class="site-menu" aria-label="Navigation menu" lang={chromeLang}>
+<dialog id="mobile-menu" class="site-menu" aria-label={t.menu}>
   <div class="flex min-h-full flex-col overflow-y-auto px-6 pt-4 pb-10">
     <div class="flex items-center justify-between">
-      <a href="/" aria-label="Since AI — home" class="-ml-2 inline-flex min-h-11 items-center px-2">
-        <img src="/assets/logo/sinceai-white.png" class="w-auto h-[28px]" alt="Since AI — Global AI builders community logo" width="28" height="28" />
+      <a href={home.href} hreflang={home.hreflang} aria-label={t.home} class="-ml-2 inline-flex min-h-11 items-center px-2">
+        <img src="/assets/logo/sinceai-white.png" class="w-auto h-[28px]" alt={t.logoAlt} width="28" height="28" />
       </a>
       <button
         type="button"
         data-menu-close
         autofocus
-        aria-label="Close menu"
+        aria-label={t.closeMenu}
         class={`-mr-2 inline-flex h-11 w-11 items-center justify-center cursor-pointer text-neutral-300 hover:text-white transition-colors bg-transparent border-none ${focus}`}
       >
         <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
@@ -121,11 +125,12 @@ const focus = "focus-visible:outline focus-visible:outline-2 focus-visible:outli
       </button>
     </div>
 
-    <nav class="mt-12 flex flex-col" aria-label="Mobile navigation">
+    <nav class="mt-12 flex flex-col" aria-label={t.mobileNav}>
       {
-        NAV_LINKS.map(({ label, href }) => (
+        NAV_LINKS.map(({ label, href, hreflang }) => (
           <a
             href={href}
+            hreflang={hreflang}
             aria-current={isActive(href) ? "page" : undefined}
             class:list={[
               "border-b border-white/10 py-4 text-4xl font-bold tracking-tight leading-none no-underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-white",
@@ -138,10 +143,11 @@ const focus = "focus-visible:outline focus-visible:outline-2 focus-visible:outli
       }
       <ul class="mt-8 grid grid-cols-2 gap-x-6">
         {
-          MORE_LINKS.map(({ label, href }) => (
+          MORE_LINKS.map(({ label, href, hreflang }) => (
             <li>
               <a
                 href={href}
+                hreflang={hreflang}
                 aria-current={isActive(href) ? "page" : undefined}
                 class={`flex min-h-11 items-center text-base text-neutral-400 hover:text-white ${focus}`}
               >
@@ -163,7 +169,7 @@ const focus = "focus-visible:outline focus-visible:outline-2 focus-visible:outli
         data-analytics-event={ANALYTICS_EVENTS.PREREGISTER_2027_CLICK}
         class={`inline-flex min-h-12 items-center justify-center text-sm font-bold text-black bg-white rounded-none px-5 py-3 transition-colors hover:bg-neutral-100 ${focus}`}
       >
-        Pre-register for Since AI 2027 →<span class="sr-only"> (opens in a new tab)</span>
+        {t.menuPreregister}<span class="sr-only">{t.newTab}</span>
       </a>
       <a
         href={HACKATHON_2026_RECAP.participantPortalHref}
@@ -172,7 +178,7 @@ const focus = "focus-visible:outline focus-visible:outline-2 focus-visible:outli
         data-analytics-event={ANALYTICS_EVENTS.PORTAL_SIGN_IN_CLICK}
         class={`inline-flex min-h-12 items-center justify-center text-sm font-semibold text-white border border-white/20 rounded-none px-5 py-3 transition-colors hover:border-white ${focus}`}
       >
-        Hackathon 2026 participants: sign in<span class="sr-only"> to sinceai.app (opens in a new tab)</span>
+        {t.portal}<span class="sr-only">{t.portalNote}</span>
       </a>
       <a
         href={ORG.social.discord}
@@ -181,7 +187,7 @@ const focus = "focus-visible:outline focus-visible:outline-2 focus-visible:outli
         data-analytics-event="discord_join_click"
         class={`inline-flex min-h-12 items-center justify-center text-sm font-semibold text-white border border-white/20 rounded-none px-5 py-3 transition-colors hover:border-white ${focus}`}
       >
-        Join the community on Discord<span class="sr-only"> (opens in a new tab)</span>
+        {t.discord}<span class="sr-only">{t.newTab}</span>
       </a>
     </div>
   </div>
