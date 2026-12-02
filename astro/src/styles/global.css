@@ -364,3 +364,15 @@ dialog.site-menu::backdrop {
   --radius-3xl: calc(var(--radius) + 12px);
   --radius-4xl: calc(var(--radius) + 16px);
 }
+
+/* The Hackathon 2026 wrap-up card (HackathonPopup) slides up from the edge (app/globals.css). */
+@keyframes announce-in {
+  from { opacity: 0; translate: 0 16px; }
+  to { opacity: 1; translate: 0 0; }
+}
+.announce-in {
+  animation: announce-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .announce-in { animation: none; }
+}

@@ -162,3 +162,31 @@ test.describe("cookie consent", () => {
     await expect(banner).toBeVisible();
   });
 });
+
+test.describe("Hackathon 2026 wrap-up card (HackathonPopup)", () => {
+  test("appears after the visitor reads a third of the page, takes no focus, closes with Escape and stays closed", async ({ page }) => {
+    await page.goto("/about");
+    const card = page.getByRole("complementary", { name: "Since AI Hackathon 2026" });
+    await expect(card).toHaveCount(0);
+    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight * 0.5));
+    await expect(card).toBeVisible();
+    await expect(card).not.toContainText("Apply");
+    // It never takes focus: the visitor keeps reading where they were.
+    expect(await page.evaluate(() => document.activeElement === document.body)).toBe(true);
+    const results = await new AxeBuilder({ page }).include('aside[aria-labelledby="hackathon-popup-title"]').analyze();
+    expect(results.violations).toEqual([]);
+    await page.keyboard.press("Escape");
+    await expect(card).toHaveCount(0);
+    await page.reload();
+    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight * 0.5));
+    await page.waitForTimeout(300);
+    await expect(card).toHaveCount(0);
+  });
+
+  test("is not shown on /hackathon, the recap itself", async ({ page }) => {
+    await page.goto("/hackathon");
+    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight * 0.5));
+    await page.waitForTimeout(300);
+    await expect(page.getByRole("complementary", { name: "Since AI Hackathon 2026" })).toHaveCount(0);
+  });
+});
