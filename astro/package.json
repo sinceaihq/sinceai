@@ -12,7 +12,7 @@
     "build:node": "SINCEAI_ADAPTER=node astro build",
     "preview:node": "node server/node.mjs",
     "check": "astro check",
-    "test": "node --test test/*.test.mjs",
+    "test": "node --test --disable-warning=MODULE_TYPELESS_PACKAGE_JSON test/*.test.mjs",
     "parity": "node scripts/parity.mjs"
   },
   "dependencies": {

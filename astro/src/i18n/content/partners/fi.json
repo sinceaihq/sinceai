@@ -1,0 +1,186 @@
+{
+  "meta": {
+    "title": "Ryhdy Since AI:n kumppaniksi — tekoälyosaajat, haasteet ja pilotit",
+    "description": "Tavoita {network} tekoälytekijää ympäri maailmaa: sponsoroi Since AI Hackathon 2026:n haasteita, rekrytoi parhaat tekoälyosaajat ja toteuta soveltavan tekoälyn pilotteja osaavien tekijöiden kanssa.",
+    "ogTitle": "Ryhdy Since AI:n kumppaniksi — rekrytoi tekoälyosaajia, sponsoroi hackathon-haasteita",
+    "ogDescription": "Tavoita {network} tekoälytekijää ympäri maailmaa. Sponsoroi Since AI Hackathon 2026:n haasteita, rekrytoi parhaat tekoälyosaajat ja toteuta soveltavan tekoälyn pilotteja.",
+    "twitterTitle": "Ryhdy Since AI:n kumppaniksi",
+    "twitterDescription": "Tavoita {network} tekoälytekijää. Sponsoroi Hackathon 2026, rekrytoi osaajia, toteuta tekoälypilotteja."
+  },
+  "breadcrumb": {
+    "home": "Etusivu",
+    "page": "Kumppanit"
+  },
+  "eyebrow": "Organisaatioille",
+  "h1": [
+    "Ryhdy Since AI:n",
+    "kumppa­niksi"
+  ],
+  "intro": "Voittoa tavoittelematon ekosysteemi, joka yhdistää {network} tekoälytekijää johtaviin tekoälyyrityksiin, tutkimusryhmiin ja sijoittajiin. Sponsoroi haasteita, rekrytoi koeteltuja osaajia tai toteuta soveltavan tekoälyn pilotteja.",
+  "start": "Aloitetaan kumppanuuskeskustelu →",
+  "hackathon": "Hackathon 2026",
+  "partnersSection": {
+    "heading": "Tukenamme globaalit tekoälyn edelläkävijät, pääomasijoittajat ja maailmanluokan tutkimusryhmät.",
+    "tiers": {
+      "1": "Strategiset kumppanit",
+      "2": "Pääoma- ja tutkimuskumppanit",
+      "3": "Yhteisön tukijat"
+    },
+    "linkLabel": "{name} — Since AI -kumppanin verkkosivusto",
+    "logoAlt": "Logo: {name} — Since AI -kumppani"
+  },
+  "stats": {
+    "network": "tekoälytekijää verkostossamme",
+    "target": "tekijää tavoitteena Hackathon 2026:ssa",
+    "partners": "kumppania ja tukijaa",
+    "countries": "maata edustettuna"
+  },
+  "ways": {
+    "title": "Kolme tapaa ryhtyä kumppaniksi",
+    "sponsor": {
+      "title": "Sponsoroi hackathon-haaste",
+      "body": "Tuo todellinen tekoälyongelma Since AI Hackathon 2026 -tapahtumaan. {target} tekijää ratkoo sitä viikonlopun ajan. Parhaat tiimit jatkavat pilottiinne.",
+      "points": [
+        "Oma haasteraita hackathonissa",
+        "Pääsy parhaiden osallistujien luo rekrytointia ja pilotteja varten"
+      ],
+      "cta": "Sponsoroi haaste → {email}"
+    },
+    "recruit": {
+      "title": "Rekrytoi tekoälyosaajia",
+      "body": "Since AI:n verkostoon kuuluu {network} tekoälytekijää ympäri maailmaa. Tavoita parhaat hackathonien, soveltavien projektien ja suorien esittelyjen kautta.",
+      "points": [
+        "Esivalittu hackathon-suoritusten perusteella",
+        "Voittoa tavoittelematon — ei rekrytointipalkkioita"
+      ],
+      "cta": "Rekrytoi verkostostamme → {email}"
+    },
+    "pilot": {
+      "title": "Toteuta soveltavan tekoälyn pilotti",
+      "body": "Tee tutkimusongelmasta toimiva prototyyppi Since AI -verkoston huipputiimin kanssa. Pilotit toteutetaan hackathonin jälkeen tai omalla aikataulullaan.",
+      "points": [
+        "Ongelma-alueen mukaan valittu tiimi",
+        "Polku kaupallistamiseen {programme}"
+      ],
+      "programme": "Research to Market -ohjelman kautta",
+      "cta": "Aloitetaan keskustelu pilotista → {email}"
+    }
+  },
+  "challenges": {
+    "title": "Aiempien kumppanien haasteiden aiheita",
+    "note": "Vain julkiset tiivistelmät. Haasteiden koko aineistoa ja ratkaisuja ei julkaista.",
+    "seeAll": "Katso kaikki projektit →",
+    "items": {
+      "Kongsberg": {
+        "sector": "Merenkulku",
+        "title": "Merenkulun äänimerkkien tunnistus",
+        "body": "Äänen koneoppimista merenkulun äänimerkkien tunnistamiseen ja luokitteluun reaaliajassa autonomisten alusten turvallisuuden hyväksi. Tiimit kokeilivat CNN-pohjaisia malleja COLREG-säännöstön pilliäänimerkeille meluisissa ympäristöissä. Parhaat tiimit jatkoivat yhteistyöhön.",
+        "tags": [
+          "Ääni",
+          "CNN",
+          "Reaaliaikainen ML",
+          "Turvallisuus"
+        ]
+      },
+      "Sandvik": {
+        "sector": "Valmistus",
+        "title": "Älykäs varaosahaku",
+        "body": "Agenttipohjainen järjestelmä, joka tunnistaa varaosakyselyt ja ratkaisee ne SKU-haun ja tuotevertailun avulla. Tiimit rakensivat tuoteluetteloiden päälle RAG-putkia lyhentääkseen tuen vasteaikaa. Tulokset etenivät kohti tuotantokäytön arviointia.",
+        "tags": [
+          "Agentit",
+          "RAG",
+          "NLP",
+          "Haku"
+        ]
+      },
+      "Valmet": {
+        "sector": "Valmistus",
+        "title": "Teollisuuden kenttälaitteiden visuaalinen tunnistus",
+        "body": "Teollisuuslaitteiden 3D- ja konenäköpohjainen tunnistus vaativissa kenttäolosuhteissa. Tiimit kokeilivat konenäkömalleja, jotka kestävät vaihtelevan valaistuksen, peittymisen ja hankalat kuvakulmat, kunnossapidon työnkulkuihin liitettäviksi.",
+        "tags": [
+          "Konenäkö",
+          "Kohteiden tunnistus",
+          "3D",
+          "CV"
+        ]
+      },
+      "ElevenLabs": {
+        "sector": "Kehittäjätyökalut",
+        "title": "Avoin rakennusraita: puhetekoälysovellukset",
+        "body": "Vapaata puhetekoälyn tutkimista ElevenLabsin API:lla. Tiimit toteuttivat luovia puhesovelluksia tekstistä puheeksi -muunnoksesta äänen kloonaukseen ja keskusteleviin agentteihin ja osoittivat uusia kaupallisia käyttötapauksia.",
+        "tags": [
+          "Puhe",
+          "Ääni",
+          "Agentit",
+          "TTS"
+        ]
+      }
+    }
+  },
+  "steps": {
+    "title": "Näin kumppanuus etenee",
+    "items": {
+      "01": {
+        "title": "Tutustumispuhelu",
+        "body": "Selvitämme tavoitteenne — rekrytointi, hackathon-haaste, pilottiprojekti tai strateginen kumppanuus. 30 minuuttia."
+      },
+      "02": {
+        "title": "Laajuuden määrittely",
+        "body": "Määrittelemme haasteen, aikataulun, tuotokset ja IPR-ehdot. Suunnittelemme haasteet yhdessä, jotta ne ovat teknisesti toteutettavissa ja kaupallisesti merkityksellisiä."
+      },
+      "03": {
+        "title": "Toteutus",
+        "body": "Hackathon, erillinen projekti tai jatkuva yhteistyö. {target} tekijää haasteenne parissa yhden viikonlopun ajan tai valittu tiimi rajatun ongelman parissa."
+      },
+      "04": {
+        "title": "Jatkuva yhteistyö",
+        "body": "Parhaat tiimit jatkavat pilotteihin, rekrytointeihin tai sijoituksiin. Since AI on mukana jatkossakin tukemalla tuotantoon viemisessä ja tarvittaessa esittelemällä pääomasijoittajille."
+      }
+    }
+  },
+  "faq": {
+    "title": "Usein kysyttyä kumppanuudesta",
+    "items": [
+      {
+        "question": "Mitä Since AI Hackathon 2026:n haasteen sponsorointi maksaa?",
+        "answer": "Kumppanuuspaketit porrastetaan laajuuden mukaan — haasteen sponsorointi, pääsy rekrytointiin, työpaja tai laaja strateginen kumppanuus. Pyydä räätälöity ehdotus osoitteesta {email}."
+      },
+      {
+        "question": "Kenelle hackathon-projektien immateriaalioikeudet kuuluvat?",
+        "answer": "Immateriaalioikeuksista sovitaan kumppanuuskohtaisesti. Oletuksena tekijät omistavat työnsä, ja kumppanit saavat ei-yksinomaisen lisenssin sen arviointiin. Piloteissa ja kaupallisissa hankkeissa voidaan sopia toisin."
+      },
+      {
+        "question": "Voimmeko rekrytoida tiettyjä henkilöitä hackathonista?",
+        "answer": "Kyllä. Kumppanit esitellään parhaille osallistujille tapahtuman aikana ja sen jälkeen. Rekrytointi tapahtuu aina suoraan kumppanin ja tekijän välillä — Since AI mahdollistaa, mutta ei toimi välittäjänä."
+      },
+      {
+        "question": "Pitääkö meidän toimia Suomessa ryhtyäksemme kumppaniksi?",
+        "answer": "Ei. Since AI:n kumppaneihin kuuluu kansainvälisiä organisaatioita. Esimerkiksi Google for Developers toimii kansainvälisesti. Kumppanit voivat sijaita missä tahansa."
+      },
+      {
+        "question": "Kuinka nopeasti kumppanuus voi alkaa?",
+        "answer": "Useimmat kumppanuudet sovitaan 2–4 viikon kuluessa ensimmäisestä tutustumispuhelusta laajuudesta riippuen. Hackathonin sponsoroinnit otetaan vastaan viimeistään 6 viikkoa ennen tapahtumaa."
+      },
+      {
+        "question": "Millaisia tuloksia voimme odottaa?",
+        "answer": "Hackathon-sponsoroinnin realistisia tuloksia ovat 3–8 vahvaa prototyyppiä haasteeseenne, 2–5 lupaavaa rekrytointikeskustelua ja 1–2 ehdokasta syvempiin pilotteihin tai yhteistyöhön."
+      }
+    ]
+  },
+  "ready": {
+    "title": "Valmiina kumppanuuteen?",
+    "body": "Liity Google for Developersin, Bayerin, Sandvikin, ElevenLabsin ja {supporters} muun organisaation joukkoon rakentamaan soveltavan tekoälyn eturintamassa.",
+    "cta": "Aloita kumppanuus →"
+  },
+  "related": {
+    "label": "Aiheeseen liittyvät sivut",
+    "links": {
+      "/hackathon": "Hackathon 2026",
+      "/projects": "Aiemmat projektit",
+      "/for-builders": "Tekijöille",
+      "/research-to-market": "Research to Market",
+      "/faq": "UKK",
+      "/about": "Tietoa Since AI:sta"
+    }
+  }
+}

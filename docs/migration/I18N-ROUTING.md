@@ -111,3 +111,35 @@ The consent choice is one key in every language, so declining on `/de/faq` holds
 asks for (`negotiateLocale`, no country, no IP), never takes focus and never moves anyone. "No thanks" is
 remembered per language in `localStorage` (`sinceai_locale_offer_dismissed`); it is not a language choice and
 writes no cookie.
+
+## Page by page (step 3)
+
+**`/events` and `/partners`** are in all eight languages, as AI drafts (`status: "draft"`: noindex, no hreflang, not in
+the sitemap, with the notice linking the English page), built by `astro/src/pages/[lang]/events.astro` and
+`[lang]/partners.astro` from `astro/src/i18n/content/{events,partners}/<code>.json`. The English pages are left as
+they are; their only change is the selector, which now links each language's version. The shell links
+`/<code>/events` and `/<code>/partners` through `i18n.shellLink`, as it does `/<code>/faq`.
+
+| What | Where |
+|---|---|
+| Dates, counts, euro amounts and country names in the page's language (Intl) | `astro/src/lib/i18n-format.ts` |
+| The events `/events` shows, by stable id, read from `lib/sinceai.ts` | `astro/src/lib/events.ts` |
+| Partner tier titles, logo alt and link label in the page's language | `strings` prop of `astro/src/components/PartnersSection.astro` (English by default) |
+| Every data id translated, shape, placeholders and figures equal across languages, dates | `astro/test/i18n-pages.test.mjs` |
+
+**Data stays data.** Event, partner, organisation and place names are never translated. The shared data in
+`lib/*.ts` (the Next.js site uses it too) is read, not changed: a translation keys its words by a stable id
+(event id, `Partner.tier`, the partner's name for a challenge summary, the step number, the English path for a
+related link). `npm test` fails when an id in the data, or an event, challenge, step, question or related link on
+the English page, has no translation in a language, so a new one is translated before it ships.
+
+**Dates** are calendar dates in `Europe/Helsinki` (the contract's `eventTimeZone`), formatted with Intl in the
+page's language and never shifted: a date-time is first read as its Helsinki date, and the date is formatted at
+noon UTC (`formatDateRange`). Each date range carries `data-event-dates="YYYY-MM-DD/YYYY-MM-DD"`. **Counts and
+amounts** keep their number and take the language's notation (`10.000+`, `10 000+`, `1000+` in Polish,
+`10.000+ €`, `€ 10.000+` in Dutch). Translations write figures under 1,000 as they are; larger figures are
+`{placeholders}` filled with Intl, and `npm test` checks that every language has the same figures and
+placeholders as German.
+
+**Narrow screens.** Headings are monospace and wide: where a word does not fit at 320 px it carries a soft
+hyphen (U+00AD) in the translation (fi "Tapah­tumat", pl "Wyda­rzenia"), as in the shell.

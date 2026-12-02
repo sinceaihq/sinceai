@@ -79,7 +79,7 @@ test("the first page: /faq exists in all nine languages, every translation a dra
     assert.equal(keys(c), keys(de), `${code}: same fields as de`);
     for (const f of c.faqs) assert.ok(f.question.trim() && f.answer.trim(), code);
   }
-  // No other page is translated yet.
+  // A page outside the registry has no translations.
   assert.equal(real.versions("/about").length, 1);
   assert.equal(real.version("/", "de"), undefined);
 });

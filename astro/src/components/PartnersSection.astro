@@ -1,25 +1,52 @@
 ---
-/** Port of components/sections/homepage/PartnersSection.tsx: the three partner tiers as logo grids. */
+/**
+ * Port of components/sections/homepage/PartnersSection.tsx: the three partner tiers as logo grids.
+ * Translated pages (#149) pass `strings` in their language; partner names stay as they are. Without it,
+ * the English words below, so English pages render exactly as before.
+ */
 import FillImage from "./FillImage.astro";
 import { tier1Partners, tier2Partners, tier3Partners, type Partner } from "../../../lib/partners";
+import { fill } from "../lib/i18n";
+
+export interface PartnersSectionStrings {
+  heading: string;
+  /** Keyed by Partner.tier in lib/partners.ts. */
+  tiers: Record<"1" | "2" | "3", string>;
+  /** "{name} — Since AI partner website" */
+  linkLabel: string;
+  /** "{name} logo — Since AI partner" */
+  logoAlt: string;
+}
+
+interface Props {
+  strings?: PartnersSectionStrings;
+}
+
+const ENGLISH: PartnersSectionStrings = {
+  heading: "Backed by global AI leaders, VCs, and world-class research groups.",
+  tiers: { "1": "Strategic Partners", "2": "Capital & Research Partners", "3": "Community Supporters" },
+  linkLabel: "{name} — Since AI partner website",
+  logoAlt: "{name} logo — Since AI partner",
+};
+const t = Astro.props.strings ?? ENGLISH;
 
 const tiers: { title: string; partners: Partner[]; wrap: string; grid: string; box: string }[] = [
   {
-    title: "Strategic Partners",
+    title: t.tiers["1"],
     partners: tier1Partners,
     wrap: "mb-14 sm:mb-20",
     grid: "grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-y-2 gap-x-2",
     box: "w-28 h-10 sm:w-32 sm:h-11 lg:w-36 lg:h-12",
   },
   {
-    title: "Capital & Research Partners",
+    title: t.tiers["2"],
     partners: tier2Partners,
     wrap: "mb-12 sm:mb-16",
     grid: "grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-y-2 gap-x-2",
     box: "w-24 h-9 sm:w-28 sm:h-10 lg:w-32 lg:h-11",
   },
   {
-    title: "Community Supporters",
+    title: t.tiers["3"],
     partners: tier3Partners,
     wrap: "",
     grid: "grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-y-2 gap-x-2",
@@ -32,7 +59,7 @@ const light = "rounded-md bg-white p-1.5 opacity-55 group-hover:opacity-100 tran
 <section class="py-24 px-6 bg-black border-t border-white/5">
   <div class="max-w-6xl mx-auto">
     <h2 class="text-center text-xl sm:text-2xl font-semibold text-white mb-14 sm:mb-20 tracking-tight max-w-2xl mx-auto leading-snug">
-      Backed by global AI leaders, VCs, and world-class research groups.
+      {t.heading}
     </h2>
     {
       tiers.map((tier, i) => (
@@ -47,7 +74,7 @@ const light = "rounded-md bg-white p-1.5 opacity-55 group-hover:opacity-100 tran
                   target="_blank"
                   rel="noopener noreferrer"
                   class="group flex items-center justify-center w-full py-3 sm:py-4"
-                  aria-label={`${partner.name} — Since AI partner website`}
+                  aria-label={fill(t.linkLabel, { name: partner.name })}
                 >
                   <div
                     class={`relative flex-shrink-0 ${tier.box} ${partner.surface === "light" ? light : ""}`}
@@ -56,7 +83,7 @@ const light = "rounded-md bg-white p-1.5 opacity-55 group-hover:opacity-100 tran
                     <div class="relative h-full w-full">
                       <FillImage
                         src={partner.logo}
-                        alt={`${partner.name} logo — Since AI partner`}
+                        alt={fill(t.logoAlt, { name: partner.name })}
                         class={
                           partner.surface === "light"
                             ? "object-contain object-center"

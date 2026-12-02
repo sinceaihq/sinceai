@@ -34,6 +34,74 @@
         "status": "draft",
         "reviewedBy": null
       }
+    },
+    "/events": {
+      "de": {
+        "status": "draft",
+        "reviewedBy": null
+      },
+      "fr": {
+        "status": "draft",
+        "reviewedBy": null
+      },
+      "nl": {
+        "status": "draft",
+        "reviewedBy": null
+      },
+      "pl": {
+        "status": "draft",
+        "reviewedBy": null
+      },
+      "it": {
+        "status": "draft",
+        "reviewedBy": null
+      },
+      "es": {
+        "status": "draft",
+        "reviewedBy": null
+      },
+      "fi": {
+        "status": "draft",
+        "reviewedBy": null
+      },
+      "sv": {
+        "status": "draft",
+        "reviewedBy": null
+      }
+    },
+    "/partners": {
+      "de": {
+        "status": "draft",
+        "reviewedBy": null
+      },
+      "fr": {
+        "status": "draft",
+        "reviewedBy": null
+      },
+      "nl": {
+        "status": "draft",
+        "reviewedBy": null
+      },
+      "pl": {
+        "status": "draft",
+        "reviewedBy": null
+      },
+      "it": {
+        "status": "draft",
+        "reviewedBy": null
+      },
+      "es": {
+        "status": "draft",
+        "reviewedBy": null
+      },
+      "fi": {
+        "status": "draft",
+        "reviewedBy": null
+      },
+      "sv": {
+        "status": "draft",
+        "reviewedBy": null
+      }
     }
   }
 }

@@ -1,0 +1,186 @@
+{
+  "meta": {
+    "title": "Bli partner till Since AI — AI-talanger, utmaningar och piloter",
+    "description": "Nå {network} AI-byggare världen över: sponsra utmaningar på Since AI Hackathon 2026, rekrytera de främsta AI-talangerna och genomför tillämpade AI-piloter med beprövade byggare.",
+    "ogTitle": "Bli partner till Since AI — rekrytera AI-talanger, sponsra hackathonutmaningar",
+    "ogDescription": "Få tillgång till {network} AI-byggare världen över. Sponsra utmaningar på Since AI Hackathon 2026, rekrytera de främsta AI-talangerna och genomför tillämpade AI-piloter.",
+    "twitterTitle": "Bli partner till Since AI",
+    "twitterDescription": "Få tillgång till {network} AI-byggare. Sponsra Hackathon 2026, rekrytera talanger, genomför AI-piloter."
+  },
+  "breadcrumb": {
+    "home": "Startsida",
+    "page": "Partner"
+  },
+  "eyebrow": "För organisationer",
+  "h1": [
+    "Bli partner",
+    "till Since AI"
+  ],
+  "intro": "Ett ideellt ekosystem som kopplar samman {network} AI-byggare med ledande AI-företag, forskargrupper och investerare. Sponsra utmaningar, rekrytera beprövade talanger eller genomför tillämpade AI-piloter.",
+  "start": "Inled ett partnersamtal →",
+  "hackathon": "Hackathon 2026",
+  "partnersSection": {
+    "heading": "Med stöd av globala AI-ledare, riskkapitalbolag och forskargrupper i världsklass.",
+    "tiers": {
+      "1": "Strategiska partner",
+      "2": "Kapital- och forskningspartner",
+      "3": "Supportrar i gemenskapen"
+    },
+    "linkLabel": "{name} — webbplats för Since AI-partner",
+    "logoAlt": "Logotyp för {name} — partner till Since AI"
+  },
+  "stats": {
+    "network": "AI-byggare i vårt nätverk",
+    "target": "byggare som mål för Hackathon 2026",
+    "partners": "partner och supportrar",
+    "countries": "representerade länder"
+  },
+  "ways": {
+    "title": "Tre sätt att bli partner",
+    "sponsor": {
+      "title": "Sponsra en hackathonutmaning",
+      "body": "Ta med ett verkligt AI-problem till Since AI Hackathon 2026. {target} byggare arbetar med det under en helg. De bästa teamen fortsätter i er pilot.",
+      "points": [
+        "Ett eget utmaningsspår på hackathonet",
+        "Tillgång till de främsta deltagarna för rekrytering och piloter"
+      ],
+      "cta": "Sponsra en utmaning → {email}"
+    },
+    "recruit": {
+      "title": "Rekrytera AI-talanger",
+      "body": "Since AI:s nätverk omfattar {network} AI-byggare världen över. Nå de främsta genom hackathons, tillämpade projekt och direkta introduktioner.",
+      "points": [
+        "Förhandsgranskade utifrån sina insatser på hackathonet",
+        "Ideellt — inga rekryteringsavgifter"
+      ],
+      "cta": "Rekrytera ur vårt nätverk → {email}"
+    },
+    "pilot": {
+      "title": "Genomför en tillämpad AI-pilot",
+      "body": "Gör ett forskningsproblem till en fungerande prototyp med ett toppteam från Since AI:s nätverk. Piloter genomförs efter hackathonet eller enligt en egen tidplan.",
+      "points": [
+        "Ett team som matchas efter problemområde",
+        "En väg till kommersialisering via {programme}"
+      ],
+      "programme": "programmet Research to Market",
+      "cta": "Inled ett samtal om en pilot → {email}"
+    }
+  },
+  "challenges": {
+    "title": "Utmaningsteman från tidigare partner",
+    "note": "Endast offentliga sammanfattningar. Fullständigt utmaningsmaterial och lösningar publiceras inte.",
+    "seeAll": "Se alla projekt →",
+    "items": {
+      "Kongsberg": {
+        "sector": "Sjöfart",
+        "title": "Detektering av ljudsignaler till sjöss",
+        "body": "Ljudbaserad ML för att i realtid upptäcka och klassificera ljudsignaler till sjöss, för säkerheten hos autonoma fartyg. Teamen utforskade CNN-baserade modeller för visselsignaler enligt sjövägsreglerna (COLREG) i bullriga miljöer. De bästa teamen gick vidare till fortsatt samarbete.",
+        "tags": [
+          "Ljud",
+          "CNN",
+          "ML i realtid",
+          "Säkerhet"
+        ]
+      },
+      "Sandvik": {
+        "sector": "Tillverkning",
+        "title": "Intelligent sökning efter reservdelar",
+        "body": "Ett agentbaserat system som känner igen och besvarar reservdelsförfrågningar med SKU-sökning och produktmatchning. Teamen byggde RAG-pipelines över produktkataloger för att korta svarstiden i supporten. Resultaten gick vidare mot utvärdering i produktion.",
+        "tags": [
+          "Agenter",
+          "RAG",
+          "NLP",
+          "Sökning"
+        ]
+      },
+      "Valmet": {
+        "sector": "Tillverkning",
+        "title": "Visuell objektdetektering för industriella fältenheter",
+        "body": "3D- och bildbaserad detektering av industriutrustning under svåra förhållanden i fält. Teamen utforskade datorseendemodeller som klarar varierande ljus, skymda objekt och svåra vinklar, för integrering i underhållsflöden.",
+        "tags": [
+          "Datorseende",
+          "Objektdetektering",
+          "3D",
+          "CV"
+        ]
+      },
+      "ElevenLabs": {
+        "sector": "Utvecklarverktyg",
+        "title": "Öppet byggspår: tillämpningar med röst-AI",
+        "body": "Fri utforskning av röst-AI med ElevenLabs API. Teamen levererade kreativa röstapplikationer, från text till tal och röstkloning till konversationsagenter, och visade nya kommersiella användningsområden.",
+        "tags": [
+          "Röst",
+          "Ljud",
+          "Agenter",
+          "TTS"
+        ]
+      }
+    }
+  },
+  "steps": {
+    "title": "Så fungerar partnerskap",
+    "items": {
+      "01": {
+        "title": "Introduktionssamtal",
+        "body": "Vi förstår era mål — rekrytering, hackathonutmaning, pilotprojekt eller strategiskt partnerskap. 30 minuter."
+      },
+      "02": {
+        "title": "Avgränsning",
+        "body": "Vi definierar utmaningen, tidplanen, leveranserna och villkoren för immateriella rättigheter. Vi utformar utmaningarna tillsammans så att de är tekniskt genomförbara och kommersiellt meningsfulla."
+      },
+      "03": {
+        "title": "Genomförande",
+        "body": "Hackathon, fristående projekt eller löpande samarbete. {target} byggare på er utmaning under en helg, eller ett matchat team för ett avgränsat problem."
+      },
+      "04": {
+        "title": "Fortsatt samarbete",
+        "body": "De bästa teamen går vidare till piloter, anställningar eller investeringar. Since AI fortsätter att vara med genom stöd på vägen till produktion och, där det är relevant, introduktioner till riskkapitalbolag."
+      }
+    }
+  },
+  "faq": {
+    "title": "Vanliga frågor om partnerskap",
+    "items": [
+      {
+        "question": "Vad kostar det att sponsra en utmaning på Since AI Hackathon 2026?",
+        "answer": "Partnerpaketen är nivåindelade efter omfattning — sponsring av en utmaning, tillgång till rekrytering, workshop eller fullständigt strategiskt partnerskap. Kontakta {email} för ett skräddarsytt förslag."
+      },
+      {
+        "question": "Vem äger de immateriella rättigheterna till hackathonprojekten?",
+        "answer": "De immateriella rättigheterna bestäms för varje partnerskap. Standard: byggarna äger sitt arbete och partnerna får en icke-exklusiv licens för att utvärdera det. För piloter och kommersiella uppdrag går det att komma överens om andra villkor."
+      },
+      {
+        "question": "Kan vi rekrytera specifika personer från hackathonet?",
+        "answer": "Ja. Partner får introduktioner till de främsta deltagarna under och efter evenemanget. All rekrytering sker direkt mellan partner och byggare — Since AI underlättar men förmedlar inte."
+      },
+      {
+        "question": "Måste vi finnas i Finland för att bli partner?",
+        "answer": "Nej. Bland Since AI:s partner finns internationella organisationer. Google for Developers, till exempel, verkar internationellt. Partner kan finnas var som helst."
+      },
+      {
+        "question": "Hur snart kan ett partnerskap börja?",
+        "answer": "De flesta partnerskap formaliseras inom 2–4 veckor från det första introduktionssamtalet, beroende på omfattning. Sponsring av hackathonet tas emot fram till 6 veckor före evenemanget."
+      },
+      {
+        "question": "Vilka resultat kan vi förvänta oss?",
+        "answer": "Realistiska resultat av en hackathonsponsring är 3–8 starka prototyper för er utmaning, 2–5 lovande rekryteringssamtal och 1–2 kandidater för fördjupade piloter eller samarbete."
+      }
+    ]
+  },
+  "ready": {
+    "title": "Redo att bli partner?",
+    "body": "Anslut er till Google for Developers, Bayer, Sandvik, ElevenLabs och {supporters} andra organisationer som bygger i framkant av tillämpad AI.",
+    "cta": "Inled ett partnerskap →"
+  },
+  "related": {
+    "label": "Relaterade sidor",
+    "links": {
+      "/hackathon": "Hackathon 2026",
+      "/projects": "Tidigare projekt",
+      "/for-builders": "För byggare",
+      "/research-to-market": "Research to Market",
+      "/faq": "Vanliga frågor",
+      "/about": "Om Since AI"
+    }
+  }
+}
