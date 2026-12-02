@@ -1,45 +1,53 @@
 ---
-/** Site footer — port of components/layout/Footer.tsx (same links, text and classes). */
+/**
+ * Site footer — port of components/layout/Footer.tsx (same links, text and classes), in the page's
+ * language (#149, src/i18n/shell.json). A link goes to the page in this language when it exists
+ * (src/i18n/registry.json), otherwise to the English page (hreflang="en"). The association's legal name,
+ * Business ID and address stay as registered; only their labels are translated.
+ */
 import { ORG } from "../../../lib/org";
+import { fill, i18n, shellStrings, type Locale } from "../lib/i18n";
 
 interface Props {
-  /** "en" on another language's page while this part is still English (#149); unset on English pages. */
-  lang?: string;
+  /** The page's language. */
+  locale: Locale;
 }
-const { lang } = Astro.props;
+const { locale } = Astro.props;
+const t = shellStrings(locale).footer;
+const link = (name: string, href: string) => ({ name, ...i18n.shellLink(href, locale) });
 
 const NAV_COLUMNS = [
   {
-    label: "// build",
+    label: t.build,
     links: [
-      { name: "Hackathon 2026", href: "/hackathon" },
-      { name: "Events", href: "/events" },
-      { name: "Projects", href: "/projects" },
-      { name: "For Builders", href: "/for-builders" },
-      { name: "Blog", href: "/blog" },
-      { name: "Resources", href: "/resources" },
+      link(t.hackathon2026, "/hackathon"),
+      link(t.events, "/events"),
+      link(t.projects, "/projects"),
+      link(t.forBuilders, "/for-builders"),
+      link(t.blog, "/blog"),
+      link(t.resources, "/resources"),
     ],
   },
   {
-    label: "// organization",
+    label: t.organization,
     links: [
-      { name: "About", href: "/about" },
-      { name: "Partners", href: "/partners" },
-      { name: "Press", href: "/press" },
-      { name: "Impact & Numbers", href: "/impact" },
-      { name: "FAQ", href: "/faq" },
-      { name: "Contact", href: "/contact" },
+      link(t.about, "/about"),
+      link(t.partners, "/partners"),
+      link(t.press, "/press"),
+      link(t.impact, "/impact"),
+      link(t.faq, "/faq"),
+      link(t.contact, "/contact"),
     ],
   },
   {
-    label: "// explore",
+    label: t.explore,
     links: [
-      { name: "European AI Ecosystem", href: "/europe-ai" },
-      { name: "AI Hackathons", href: "/ai-hackathons" },
-      { name: "Finland AI", href: "/finland-ai" },
-      { name: "Turku", href: "/turku" },
-      { name: "Production Support", href: "/production-support" },
-      { name: "Research to Market", href: "/research-to-market" },
+      link(t.europeAi, "/europe-ai"),
+      link(t.aiHackathons, "/ai-hackathons"),
+      link(t.finlandAi, "/finland-ai"),
+      link(t.turku, "/turku"),
+      link(t.productionSupport, "/production-support"),
+      link(t.researchToMarket, "/research-to-market"),
     ],
   },
 ];
@@ -59,26 +67,23 @@ const SOCIAL_LINKS = [
   { name: "Facebook", href: ORG.social.facebook },
 ];
 
-const LEGAL_LINKS = [
-  { name: "Code of Conduct", href: "/code-of-conduct" },
-  { name: "Privacy Policy", href: "/privacy" },
-  { name: "Terms", href: "/terms" },
-];
+const LEGAL_LINKS = [link(t.codeOfConduct, "/code-of-conduct"), link(t.privacyPolicy, "/privacy"), link(t.terms, "/terms")];
 
 const SOCIAL_LINK =
   "inline-flex min-h-11 items-center text-sm text-neutral-400 hover:text-white transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-white whitespace-nowrap md:min-h-9";
 // Rendered at build time; the year in the HTML is refreshed by the small script below so a page
 // prerendered in December still says the right year in January (#142: no manual annual edits).
 const year = new Date().getFullYear();
+const [copyrightBefore, copyrightAfter] = t.copyright.split("{year}");
 ---
 
-<footer lang={lang} class="border-t border-white/10 bg-black">
+<footer class="border-t border-white/10 bg-black">
   <div class="mx-auto max-w-6xl py-24 px-6">
     <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-10 mb-24">
       <div class="max-w-[360px]">
         <p class="text-[15px] font-medium text-white mb-2">Since AI</p>
         <p class="text-sm text-neutral-400 leading-relaxed mb-4">
-          A global, execution-focused AI innovation ecosystem — where frontier AI becomes shipped products.
+          {t.tagline}
         </p>
         <a
           href={`mailto:${ORG.contact.infoEmail}`}
@@ -89,7 +94,7 @@ const year = new Date().getFullYear();
       </div>
 
       <div class="max-w-[320px]">
-        <span class="text-xs font-mono uppercase tracking-widest text-white/55 block mb-4">// community</span>
+        <span class="text-xs font-mono uppercase tracking-widest text-white/55 block mb-4">{t.community}</span>
         <div class="flex flex-wrap gap-x-6 gap-y-1">
           {
             SOCIAL_LINKS.map((s) => (
@@ -116,6 +121,7 @@ const year = new Date().getFullYear();
             {col.links.map((link) => (
               <a
                 href={link.href}
+                hreflang={link.hreflang}
                 class="flex min-h-11 items-center py-1 text-sm leading-snug text-neutral-400 hover:text-white transition-colors md:block md:min-h-0 md:py-0 md:leading-loose focus-visible:outline focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2"
               >
                 {link.name}
@@ -128,15 +134,16 @@ const year = new Date().getFullYear();
 
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between pt-10 border-t border-white/10 gap-4">
       <p class="text-xs text-white/55 leading-relaxed">
-        {ORG.legalName} is a registered Finnish nonprofit association · Business ID {ORG.businessId} · Haukilahdenkatu 1 A 89, 02200 Espoo, Finland
+        {fill(t.registered, { legalName: ORG.legalName })} · {fill(t.businessId, { id: ORG.businessId })} · {t.address}
         <br />
-        © <span data-current-year>{year}</span> Since AI. All rights reserved.
+        {copyrightBefore}<span data-current-year>{year}</span>{copyrightAfter}
       </p>
       <div class="flex flex-wrap items-center gap-x-6">
         {
           LEGAL_LINKS.map((l) => (
             <a
               href={l.href}
+              hreflang={l.hreflang}
               class="inline-flex min-h-11 items-center text-xs text-white/55 hover:text-white transition-colors whitespace-nowrap focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
             >
               {l.name}

@@ -10,6 +10,7 @@ const read = (rel) => JSON.parse(readFileSync(new URL(rel, import.meta.url), "ut
 const contract = read("../../locale/contract.json");
 const registry = read("../src/i18n/registry.json");
 const ui = read("../src/i18n/ui.json");
+const shell = read("../src/i18n/shell.json");
 const LOCALES = contract.locales.map((l) => l.code);
 const SITE = "https://sinceai.ai";
 const real = createI18n({ site: SITE, defaultLocale: contract.defaultLocale, locales: LOCALES, registry });
@@ -184,4 +185,46 @@ test("the selector's and offer's words exist in every language", () => {
     assert.ok(ui[code].button.includes("{language}"), code);
   }
   assert.equal(ui.de.offer, "Diese Seite gibt es auch auf Deutsch.");
+});
+
+test("every shell string (header, menu, footer, cookie banner, wrap-up card) exists in all nine languages, placeholders matching", () => {
+  const placeholders = (text) => (text.match(/\{\w+\}/g) ?? []).sort();
+  const groups = Object.keys(shell.en);
+  assert.deepEqual(groups, ["header", "footer", "cookies", "popup"]);
+  assert.deepEqual(Object.keys(shell).filter((k) => !k.startsWith("$")), LOCALES);
+  for (const code of LOCALES) {
+    assert.deepEqual(Object.keys(shell[code]), groups, code);
+    for (const g of groups) {
+      assert.deepEqual(Object.keys(shell[code][g]), Object.keys(shell.en[g]), `${code}.${g}: same keys as English`);
+      for (const [k, en] of Object.entries(shell.en[g])) {
+        const text = shell[code][g][k];
+        assert.equal(typeof text, "string", `${code}.${g}.${k}`);
+        assert.ok(text.trim(), `${code}.${g}.${k} is empty`);
+        assert.deepEqual(placeholders(text), placeholders(en), `${code}.${g}.${k}: placeholders`);
+        // Screen-reader suffixes follow the visible text: they start with a space, like the English.
+        assert.equal(text.startsWith(" "), en.startsWith(" "), `${code}.${g}.${k}: leading space`);
+      }
+    }
+    // The registered facts stay as registered: the legal name and Business ID come from lib/org.ts.
+    assert.ok(!JSON.stringify(shell[code]).includes("Since AI ry"), code);
+    assert.ok(!JSON.stringify(shell[code]).includes("3593920-2"), code);
+    assert.ok(shell[code].footer.address.startsWith("Haukilahdenkatu 1 A 89, 02200 Espoo, "), code);
+  }
+  // The national label for the Business ID, as on the platform (frontend/messages/<code>.json).
+  assert.equal(shell.fi.footer.businessId, "Y-tunnus {id}");
+  assert.equal(shell.sv.footer.businessId, "FO-nummer {id}");
+  assert.equal(shell.de.footer.businessId, "Organisationskennung {id}");
+});
+
+test("shell links: the page in this language when the registry has it, else the English URL marked hreflang=en", () => {
+  assert.deepEqual(real.shellLink("/faq", "en"), { href: "/faq" });
+  assert.deepEqual(real.shellLink("/about", "en"), { href: "/about" });
+  assert.deepEqual(real.shellLink("/faq", "de"), { href: "/de/faq" });
+  assert.deepEqual(real.shellLink("/about", "de"), { href: "/about", hreflang: "en" });
+  // No language homes yet: the logo goes to the English home.
+  assert.deepEqual(real.shellLink("/", "fi"), { href: "/", hreflang: "en" });
+  assert.deepEqual(real.shellLink("/hackathon#recap", "sv"), { href: "/hackathon#recap", hreflang: "en" });
+  assert.deepEqual(reviewed.shellLink("/", "de"), { href: "/de" });
+  assert.deepEqual(reviewed.shellLink("/faq#contact", "fi"), { href: "/fi/faq#contact" });
+  assert.deepEqual(reviewed.shellLink("/about", "sv"), { href: "/sv/about" });
 });

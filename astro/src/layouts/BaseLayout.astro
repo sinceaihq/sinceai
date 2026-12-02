@@ -13,7 +13,7 @@ import LocaleOffer from "../components/LocaleOffer.astro";
 import { GA_ID } from "../../../lib/gtag";
 import { jsonLd, ORGANIZATION_SCHEMA, WEBSITE_SCHEMA } from "../lib/structured-data";
 import { DEFAULT_OG_IMAGE, ROOT_META, type PageMeta } from "../lib/meta";
-import { DEFAULT_LOCALE, i18n, routeOf } from "../lib/i18n";
+import { i18n, routeOf } from "../lib/i18n";
 
 interface Props {
   meta: PageMeta;
@@ -32,9 +32,6 @@ const langHead = i18n.head(route.path, route.locale);
 const robots = langHead.robots ?? meta.robots ?? "index, follow";
 // As in Next.js: the root googleBot unless the page sets its own robots.
 const googlebot = langHead.robots ? undefined : (meta.googlebot ?? (meta.robots ? undefined : ROOT_META.googlebot));
-// Header, footer, cookie banner and wrap-up card are English until they are translated: marked so on
-// other languages' pages, so a screen reader reads them as English.
-const chromeLang = route.locale === DEFAULT_LOCALE ? undefined : DEFAULT_LOCALE;
 // A page-level twitter object replaces the root one (Next.js semantics).
 const twitter: NonNullable<PageMeta["twitter"]> = meta.twitter ?? ROOT_META.twitter;
 
@@ -124,11 +121,15 @@ const gaLoader = `(function () {
   </head>
   <body class="antialiased bg-black">
     <Header locale={route.locale} path={route.path} />
-    {i18n.versions(route.path).length > 1 && <LocaleOffer locale={route.locale} path={route.path} />}
+    {/* A draft translation already says the English version is there (its draft notice links to it), so the
+        offer would only repeat it, on top of the page. */}
+    {i18n.versions(route.path).length > 1 && i18n.version(route.path, route.locale)?.status !== "draft" && (
+      <LocaleOffer locale={route.locale} path={route.path} />
+    )}
     <slot />
-    <Footer lang={chromeLang} />
-    <CookieConsent lang={chromeLang} />
-    <HackathonPopup lang={chromeLang} />
+    <Footer locale={route.locale} />
+    <CookieConsent locale={route.locale} />
+    <HackathonPopup locale={route.locale} />
     <script is:inline set:html={gaLoader} />
   </body>
 </html>
