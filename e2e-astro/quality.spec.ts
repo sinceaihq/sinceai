@@ -3,6 +3,24 @@ import { expect, test, type Page } from "@playwright/test";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 
+// The contact form's Turnstile widget (#145): its script is answered here with a stand-in that fills
+// the token field as the real widget does, so the gate never depends on Cloudflare.
+const TURNSTILE_STAND_IN = `
+  for (const el of document.querySelectorAll(".cf-turnstile")) {
+    const input = document.createElement("input");
+    input.type = "hidden";
+    input.name = "cf-turnstile-response";
+    input.value = "quality-gate-token";
+    el.append(input);
+  }
+  window.turnstile = { reset() {} };
+`;
+test.beforeEach(async ({ page }) => {
+  await page.route("https://challenges.cloudflare.com/**", (route) =>
+    route.fulfill({ contentType: "application/javascript", body: TURNSTILE_STAND_IN }),
+  );
+});
+
 /**
  * Release gate for the migrated Astro routes (#148). Every route in docs/migration/migrated-routes.txt
  * that answers 200 is a page under test; redirects and the 404 probe are covered by `npm run parity`.
@@ -177,6 +195,19 @@ test.describe("contact form (#145)", () => {
     await expect(page.locator("[data-contact-status]")).not.toContainText("received");
     await expect(page.getByLabel("Message", { exact: true })).toHaveValue("Draft that must survive");
     await expect(page.getByRole("button", { name: "Send message" })).toBeEnabled();
+  });
+
+  test("the human check loads only once the visitor starts on the form", async ({ page }) => {
+    const toCloudflare: string[] = [];
+    page.on("request", (r) => {
+      if (r.url().startsWith("https://challenges.cloudflare.com/")) toCloudflare.push(r.url());
+    });
+    await page.goto("/contact");
+    await page.waitForLoadState("networkidle");
+    expect(toCloudflare).toEqual([]);
+    await page.getByLabel("Name", { exact: true }).focus();
+    await expect.poll(() => toCloudflare.length).toBeGreaterThan(0);
+    await expect(page.locator('[name="cf-turnstile-response"]')).toHaveValue("quality-gate-token");
   });
 
   test("a partnership CTA preselects the topic", async ({ page }) => {

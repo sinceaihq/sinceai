@@ -33,6 +33,9 @@ export default defineConfig({
       CONTACT_INTAKE_URL: envField.string({ context: "server", access: "secret", optional: true }),
       CONTACT_INTAKE_TOKEN: envField.string({ context: "server", access: "secret", optional: true }),
       CONTACT_CLIENT_SECRET: envField.string({ context: "server", access: "secret", optional: true }),
+      // The contact form's Turnstile widget. The key itself is public (it is in the page); "secret"
+      // access only makes it a runtime value, as a public one is inlined at build time.
+      TURNSTILE_SITE_KEY: envField.string({ context: "server", access: "secret", optional: true }),
     },
   },
   build: { format: "file" },

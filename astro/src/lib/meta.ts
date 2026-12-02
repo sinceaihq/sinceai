@@ -23,7 +23,11 @@ export interface PageMeta {
   googlebot?: string;
   /** Replaces the root keywords (Next.js semantics). */
   keywords?: readonly string[];
-  og?: { title?: string; description?: string; url?: string; type?: string; image?: OgImage };
+  /**
+   * Next.js replaces the root openGraph object with a page's own, so og:locale appears only where a
+   * page sets `locale` (the legal pages, /press, /events and the blog do; the others do not).
+   */
+  og?: { title?: string; description?: string; url?: string; type?: string; image?: OgImage; locale?: string };
   twitter?: { card?: "summary" | "summary_large_image"; title?: string; description?: string; site?: string; creator?: string };
 }
 
@@ -44,12 +48,16 @@ export const ROOT_META = {
     "Since AI",
   ],
   twitter: { card: "summary_large_image", site: "@sinceaihq", creator: "@sinceaihq" },
-  /** Root `robots` (with googleBot) — what a page that sets no robots of its own renders. */
+  /** Root `robots` (with googleBot): what a page that sets no robots of its own renders. */
   robots: "index, follow",
+  /** The root robots.googleBot. Next.js drops it on pages that set their own `robots`. */
   googlebot: "index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1",
 } as const;
 
-/** The subset of Next.js `Metadata` the site uses, so a ported page can keep its metadata literal verbatim. */
+/**
+ * The subset of Next.js `Metadata` the site uses, so a ported page can keep its
+ * metadata literal verbatim (astro/scripts/port-page.py generates pages that use it).
+ */
 export interface NextLikeMetadata {
   title: string;
   description: string;
@@ -61,7 +69,7 @@ export interface NextLikeMetadata {
   twitter?: { card?: "summary" | "summary_large_image"; title?: string; description?: string; images?: readonly string[]; site?: string; creator?: string };
 }
 
-/** Next.js metadata → PageMeta, with Next's rendering rules (robots words, OG image object). */
+/** Next.js metadata -> PageMeta, with Next's rendering rules (robots words, OG image object, og:locale only when set). */
 export function fromNextMetadata(m: NextLikeMetadata): PageMeta {
   const robots =
     typeof m.robots === "string"
@@ -85,6 +93,7 @@ export function fromNextMetadata(m: NextLikeMetadata): PageMeta {
           url: m.openGraph.url,
           type: m.openGraph.type,
           image: img ? { ...DEFAULT_OG_IMAGE, ...img } : undefined,
+          locale: m.openGraph.locale,
         }
       : undefined,
     twitter: m.twitter ? { card: m.twitter.card, title: m.twitter.title, description: m.twitter.description, site: m.twitter.site, creator: m.twitter.creator } : undefined,
