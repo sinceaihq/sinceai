@@ -32,6 +32,9 @@ export default defineConfig({
           PORT: String(PORT),
           CONTACT_INTAKE_URL: "http://127.0.0.1:9/api/contact/enquiries",
           CONTACT_INTAKE_TOKEN: "quality-gate-only-not-a-real-credential",
+          // Cloudflare's documented always-pass test site key; the widget script itself is answered
+          // locally by the spec (e2e-astro/quality.spec.ts), so nothing reaches Cloudflare.
+          TURNSTILE_SITE_KEY: "1x00000000000000000000AA",
         },
         url: `http://localhost:${PORT}/privacy`,
         reuseExistingServer: true,

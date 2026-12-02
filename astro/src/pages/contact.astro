@@ -21,7 +21,9 @@ const intake = {
   token: getSecret("CONTACT_INTAKE_TOKEN"),
   clientSecret: getSecret("CONTACT_CLIENT_SECRET"),
 };
-const configured = Boolean(intake.url && intake.token);
+// The platform refuses an enquiry without a verified human check, so without a widget the form is off.
+const siteKey = getSecret("TURNSTILE_SITE_KEY");
+const configured = Boolean(intake.url && intake.token && siteKey);
 
 let fields: ContactFields = { name: "", email: "", organisation: "", topic: topicFromSlug(Astro.url.searchParams.get("topic")), message: "" };
 let errors: FieldErrors = {};
@@ -42,9 +44,13 @@ if (Astro.request.method === "POST") {
   const presentedKey = str("idempotency_key");
   if (/^[A-Za-z0-9_-]{22,128}$/.test(presentedKey)) idempotencyKey = presentedKey;
 
+  const turnstileToken = str("cf-turnstile-response");
   if (str("website")) {
     // The honeypot: people never see this field, so a value means a bot. Nothing is forwarded.
     result = { kind: "unavailable" };
+  } else if (!turnstileToken || turnstileToken.length > 2048) {
+    // No human check done (or no JavaScript to run it): the platform would refuse, so don't ask it.
+    result = { kind: "verification_failed" };
   } else {
     const checked = validate(fields);
     if (!checked.ok) {
@@ -52,19 +58,21 @@ if (Astro.request.method === "POST") {
       result = { kind: "invalid", errors };
     } else {
       fields = checked.value;
-      result = await forward(checked.value, idempotencyKey, Astro.clientAddress, intake);
+      result = await forward(checked.value, idempotencyKey, Astro.clientAddress, intake, turnstileToken);
       if (result.kind === "invalid") errors = result.errors;
+      // The earlier version was accepted under this key: sending this one needs a new key.
+      if (result.kind === "conflict") idempotencyKey = newIdempotencyKey();
     }
   }
 
   if (wantsJson) {
-    const status = { received: 202, invalid: 400, rate_limited: 429, unavailable: 503 }[result.kind];
-    return new Response(JSON.stringify(result), {
+    const status = { received: 202, invalid: 400, rate_limited: 429, verification_failed: 403, conflict: 409, unavailable: 503 }[result.kind];
+    return new Response(JSON.stringify(result.kind === "conflict" ? { ...result, idempotencyKey } : result), {
       status,
       headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" },
     });
   }
-  Astro.response.status = { received: 200, invalid: 400, rate_limited: 429, unavailable: 503 }[result.kind];
+  Astro.response.status = { received: 200, invalid: 400, rate_limited: 429, verification_failed: 403, conflict: 409, unavailable: 503 }[result.kind];
 }
 Astro.response.headers.set("Cache-Control", "no-store");
 
@@ -75,7 +83,9 @@ const meta: PageMeta = {
   title: "Contact | Since AI",
   description: "Contact Since AI about partnerships, technology collaboration, events and the global builder community.",
   canonical: "https://sinceai.ai/contact",
-  og: { title: "Contact | Since AI", description: "Contact Since AI about partnerships, technology collaboration, events and the global builder community." },
+  // As the live page (app/contact/layout.tsx): its own robots, and og:locale.
+  robots: "index, follow",
+  og: { locale: "en_US", title: "Contact | Since AI", description: "Contact Since AI about partnerships, technology collaboration, events and the global builder community." },
   twitter: { card: "summary", title: "Contact | Since AI", description: "Contact Since AI about partnerships, technology collaboration, events and the global builder community." },
 };
 const breadcrumb = getBreadcrumbSchema([
@@ -130,6 +140,24 @@ const mail = ORG.contact.infoEmail;
                   <p class="mt-1">
                     Try again in a few minutes, or email <a class="underline" href={`mailto:${mail}`}>{mail}</a>.
                   </p>
+                </div>
+              )
+            }
+            {
+              result?.kind === "verification_failed" && (
+                <div class="border border-red-400/60 p-5 text-sm text-neutral-200">
+                  <p class="font-semibold text-white">The human check did not go through.</p>
+                  <p class="mt-1">
+                    Your text is still here. Complete the check above the button and send again, or email <a class="underline" href={`mailto:${mail}`}>{mail}</a>.
+                  </p>
+                </div>
+              )
+            }
+            {
+              result?.kind === "conflict" && (
+                <div class="border border-white/25 p-5 text-sm text-neutral-200">
+                  <p class="font-semibold text-white">An earlier version of this message already reached us.</p>
+                  <p class="mt-1">If you changed it and want us to have this version too, send it again.</p>
                 </div>
               )
             }
@@ -203,6 +231,14 @@ const mail = ORG.contact.infoEmail;
                   We use your information to respond to your enquiry. See our <a class="underline text-white" href="/privacy">privacy policy</a>.
                 </p>
 
+                {/* Cloudflare Turnstile: the platform verifies its token (hostname and action "contact"). */}
+                <div class="cf-turnstile min-h-[65px]" data-sitekey={siteKey} data-action="contact" data-theme="dark" data-size="flexible"></div>
+                <noscript>
+                  <p class="text-sm text-neutral-200">
+                    The form's human check needs JavaScript. Without it, email us at <a class="underline" href={`mailto:${mail}`}>{mail}</a>.
+                  </p>
+                </noscript>
+
                 <button type="submit" data-contact-submit
                   class="inline-flex min-h-12 items-center justify-center rounded-none border border-white bg-white px-6 py-3 text-sm font-bold text-black transition-colors hover:bg-neutral-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:cursor-wait disabled:opacity-70">
                   Send message
@@ -241,6 +277,30 @@ const mail = ORG.contact.infoEmail;
   const status = document.querySelector<HTMLElement>("[data-contact-status]");
   const button = form?.querySelector<HTMLButtonElement>("[data-contact-submit]");
   const mail = "info@sinceai.fi";
+  // A Turnstile token verifies once: after any answer but "received", get a fresh one.
+  const resetCheck = () => (window as unknown as { turnstile?: { reset: () => void } }).turnstile?.reset();
+
+  // The human check (Cloudflare Turnstile) loads when the visitor starts on the form, not with the
+  // page: a visit that only reads the page sends nothing to another site.
+  let checkRequested = false;
+  function loadCheck() {
+    if (checkRequested || !form?.querySelector(".cf-turnstile")) return;
+    checkRequested = true;
+    const script = document.createElement("script");
+    script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js";
+    script.async = true;
+    document.head.append(script);
+  }
+  form?.addEventListener("focusin", loadCheck);
+  form?.addEventListener("pointerdown", loadCheck);
+  if (form && form.contains(document.activeElement)) loadCheck();
+
+  /** Waits briefly for the check's token (it usually arrives within a second or two of loading). */
+  async function tokenReady(ms = 10_000) {
+    loadCheck();
+    const field = () => form?.querySelector<HTMLInputElement>('[name="cf-turnstile-response"]');
+    for (let waited = 0; waited < ms && !field()?.value; waited += 200) await new Promise((r) => setTimeout(r, 200));
+  }
 
   function show(html: string) {
     if (!status) return;
@@ -259,8 +319,10 @@ const mail = ORG.contact.infoEmail;
     button.disabled = true;
     button.textContent = "Sending…";
     try {
+      await tokenReady();
       const res = await fetch(form.action, { method: "POST", body: new FormData(form), headers: { accept: "application/json" } });
-      const body = (await res.json().catch(() => ({ kind: "unavailable" }))) as { kind: string; reference?: string; errors?: Record<string, string> };
+      const body = (await res.json().catch(() => ({ kind: "unavailable" }))) as { kind: string; reference?: string; errors?: Record<string, string>; idempotencyKey?: string };
+      if (body.kind !== "received") resetCheck();
       if (body.kind === "received" && body.reference) {
         form.remove();
         const box = document.createElement("div");
@@ -299,12 +361,23 @@ const mail = ORG.contact.infoEmail;
         first?.focus();
         return;
       }
+      if (body.kind === "conflict") {
+        const keyField = form.querySelector<HTMLInputElement>('[name="idempotency_key"]');
+        if (keyField && body.idempotencyKey) keyField.value = body.idempotencyKey;
+        show(`<div class="border border-white/25 p-5 text-sm text-neutral-200"><p class="font-semibold text-white">An earlier version of this message already reached us.</p><p class="mt-1">If you changed it and want us to have this version too, send it again.</p></div>`);
+        return;
+      }
+      if (body.kind === "verification_failed") {
+        show(`<div class="border border-red-400/60 p-5 text-sm text-neutral-200"><p class="font-semibold text-white">The human check did not go through.</p><p class="mt-1">Your text is still here. Complete the check above the button and send again, or email <a class="underline" href="mailto:${mail}">${mail}</a>.</p></div>`);
+        return;
+      }
       show(
         body.kind === "rate_limited"
           ? `<div class="border border-red-400/60 p-5 text-sm text-neutral-200"><p class="font-semibold text-white">Too many messages from here just now.</p><p class="mt-1">Try again in a few minutes, or email <a class="underline" href="mailto:${mail}">${mail}</a>.</p></div>`
           : `<div class="border border-red-400/60 p-5 text-sm text-neutral-200"><p class="font-semibold text-white">Your message could not be sent right now.</p><p class="mt-1">Your text is still here. Try again in a moment, or email <a class="underline" href="mailto:${mail}">${mail}</a>.</p></div>`,
       );
     } catch {
+      resetCheck();
       show(`<div class="border border-red-400/60 p-5 text-sm text-neutral-200"><p class="font-semibold text-white">Your message could not be sent right now.</p><p class="mt-1">Your text is still here. Try again in a moment, or email <a class="underline" href="mailto:${mail}">${mail}</a>.</p></div>`);
     } finally {
       if (button.isConnected) {

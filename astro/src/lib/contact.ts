@@ -74,11 +74,29 @@ export function newIdempotencyKey(): string {
 }
 
 /**
- * An opaque per-visitor value for the platform's per-visitor limit: HMAC of the client address with
- * a server secret, so the address itself never leaves this site.
+ * The part of a client address that names one visitor: an IPv4 address whole, an IPv6 address by its
+ * /64 (one subscriber's network; a script can rotate through the rest of it for free). An
+ * IPv4-mapped IPv6 address is read as the IPv4 address it carries.
+ */
+export function visitorPrefix(address: string): string {
+  const a = address.trim().toLowerCase().replace(/^\[|\]$/g, "").replace(/%.*$/, "");
+  const mapped = /^::ffff:(\d{1,3}(?:\.\d{1,3}){3})$/.exec(a);
+  if (mapped) return mapped[1];
+  if (!a.includes(":")) return a;
+  const [head, tail = ""] = a.split("::");
+  const left = head ? head.split(":") : [];
+  const right = a.includes("::") && tail ? tail.split(":") : [];
+  const groups = a.includes("::") ? [...left, ...Array(Math.max(0, 8 - left.length - right.length)).fill("0"), ...right] : left;
+  return `${groups.slice(0, 4).map((g) => (g || "0").replace(/^0+(?=.)/, "")).join(":")}::/64`;
+}
+
+/**
+ * An opaque per-visitor value for the platform's per-visitor limit: HMAC of the visitor's address
+ * prefix (see visitorPrefix) with a server secret, so the address itself never leaves this site.
  */
 export async function clientKey(address: string | undefined, secret: string | undefined): Promise<string | undefined> {
   if (!address || !secret) return undefined;
+  address = visitorPrefix(address);
   const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
   const sig = new Uint8Array(await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(address)));
   return btoa(String.fromCharCode(...sig.slice(0, 18))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
@@ -88,6 +106,13 @@ export type SubmitResult =
   | { kind: "received"; reference: string }
   | { kind: "invalid"; errors: FieldErrors }
   | { kind: "rate_limited" }
+  /** The human check (Turnstile) did not pass, or was not done: solve it and send again. */
+  | { kind: "verification_failed" }
+  /**
+   * The same submission key already carried a different version of this message, which the platform
+   * accepted: the earlier version reached us. Sending this version needs a fresh key.
+   */
+  | { kind: "conflict" }
   | { kind: "unavailable" };
 
 export interface IntakeConfig {
@@ -109,6 +134,7 @@ export async function forward(
   idempotencyKey: string,
   clientAddress: string | undefined,
   cfg: IntakeConfig,
+  turnstileToken: string,
 ): Promise<SubmitResult> {
   if (!cfg.url || !cfg.token) return { kind: "unavailable" };
   const client = await clientKey(clientAddress, cfg.clientSecret);
@@ -130,6 +156,8 @@ export async function forward(
         ...(value.organisation ? { organisation: value.organisation } : {}),
         topic: value.topic,
         message: value.message,
+        // Verified by the platform (a token verifies once), never here.
+        turnstileToken,
       }),
     });
     if (res.status === 202) {
@@ -139,6 +167,8 @@ export async function forward(
         : { kind: "unavailable" };
     }
     if (res.status === 429) return { kind: "rate_limited" };
+    if (res.status === 403) return { kind: "verification_failed" };
+    if (res.status === 409) return { kind: "conflict" };
     if (res.status === 400) {
       const body = (await res.json().catch(() => null)) as { field?: string } | null;
       const field = body?.field as keyof ContactFields | undefined;
