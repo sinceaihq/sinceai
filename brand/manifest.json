@@ -1,0 +1,74 @@
+{
+  "$description": "Approved Since AI brand assets: the exact bytes both domains must ship. Paths are relative to this repository; `id` and `sha256` are what the cross-repository check compares. Update with: sha256sum <file>.",
+  "contract": "sinceai-brand",
+  "fonts": [
+    {
+      "id": "font-inter-latin-variable",
+      "family": "Inter",
+      "version": "Version 4.001;git-66647c0bb",
+      "axes": "wght 100–900",
+      "subset": "latin",
+      "role": "primary (sans): every heading, body text, control and label",
+      "license": "SIL Open Font License 1.1",
+      "licenseFile": "app/fonts/OFL-Inter.txt",
+      "source": "https://github.com/rsms/inter",
+      "path": "app/fonts/Inter-latin-variable.woff2",
+      "sha256": "3100e775e8616cd2611beecfa23a4263d7037586789b43f035236a2e6fbd4c62"
+    },
+    {
+      "id": "font-jetbrains-mono-latin-variable",
+      "family": "JetBrains Mono",
+      "version": "Version 2.211",
+      "axes": "wght 400–800",
+      "subset": "latin",
+      "role": "optional mono: code, commands, IDs and times only",
+      "license": "SIL Open Font License 1.1",
+      "licenseFile": "app/fonts/OFL-JetBrainsMono.txt",
+      "source": "https://github.com/JetBrains/JetBrainsMono",
+      "path": "app/fonts/JetBrainsMono-latin-variable.woff2",
+      "sha256": "83c005d49d8a6a50474c73a5a36ac0468076e9c4a29da7bdb14995d80560a5be"
+    }
+  ],
+  "logos": [
+    {
+      "id": "logo-full-white",
+      "name": "Since AI full logo (white)",
+      "use": "dark backgrounds — header, footer, social cards",
+      "path": "public/assets/logo/SINCE AI full white.png",
+      "px": "2867×646",
+      "sha256": "ab928e4ed38d683e0d88509cea0662826b4b619b07d209a91757eb4dcc3211d5"
+    },
+    {
+      "id": "logo-full-black",
+      "name": "Since AI full logo (black)",
+      "use": "light backgrounds and print",
+      "path": "public/assets/logo/SINCE AI full black.png",
+      "px": "2867×646",
+      "sha256": "13ac1de877f56c7c263a43b97dc85043fa942945a43e1979967d59f1f3fc0602"
+    },
+    {
+      "id": "mark-white",
+      "name": "Since AI S mark (white)",
+      "use": "dark backgrounds; also sinceai.app frontend/public/images/since-ai-white.png (identical bytes)",
+      "path": "public/assets/logo/SINCE AI white.png",
+      "px": "2597×2597",
+      "sha256": "df75099de66c211f99f40b50dd10dfc9a97e46f3dd0494d9345156b1cb43b5c5"
+    },
+    {
+      "id": "mark-black",
+      "name": "Since AI S mark (black)",
+      "use": "light backgrounds and print",
+      "path": "public/assets/logo/SINCE AI black.png",
+      "px": "4000×4000",
+      "sha256": "902205b71c18611db3ee02e2222629131eb2ebbfc6b0a8a08101ac6f7d76d97a"
+    },
+    {
+      "id": "mark-white-256",
+      "name": "Since AI S mark (white, 256 px web size)",
+      "use": "in-page logo on the website",
+      "path": "public/assets/logo/sinceai-white.png",
+      "px": "256×256",
+      "sha256": "d6be3b29750d7b922c45995326992a7436a1504feeaee347e90a3dbbfc5433d0"
+    }
+  ]
+}

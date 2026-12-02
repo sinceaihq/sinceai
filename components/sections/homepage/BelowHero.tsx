@@ -6,20 +6,20 @@ import { TrackedLink } from "@/components/analytics/TrackedLink";
 import { ANALYTICS_EVENTS } from "@/lib/gtag";
 import { ORG } from "@/lib/org";
 import { PARTNERS, type Partner } from "@/lib/partners";
-import { HACKATHON_2026_PARTNERS, MLH_2027 } from "@/lib/sinceai";
+import { HACKATHON_2026_PARTNERS, HACKATHON_2026_RECAP, MLH_2027 } from "@/lib/sinceai";
 import { SectionIntro } from "./SectionIntro";
-import { REACH, fmt } from "@/lib/reach";
 
 const primaryButton =
   "inline-flex min-h-12 items-center justify-center bg-white text-black rounded-none px-7 py-3 text-sm font-semibold hover:bg-neutral-100 transition-colors cursor-pointer";
 const ghostButton =
   "inline-flex min-h-12 items-center justify-center border border-white/20 text-white rounded-none px-7 py-3 text-sm font-semibold hover:border-white transition-colors cursor-pointer";
 
-// ── Hackathon 2026 ─────────────────────────────────────────────────────────
+// ── Hackathon 2026 (concluded 8 Nov 2026) ─────────────────────────────────
 
+// Published facts only — no attendance figure until the organisers confirm one.
 const HACKATHON_FACTS = [
   { value: "€50,000+", label: "Prize pool", brand: true },
-  { value: "1,000+", label: "Builders from around the world" },
+  { value: "6–8 Nov", label: "2026 in Turku, Finland" },
   { value: String(HACKATHON_2026_PARTNERS.challengeTarget), label: "Real company challenges" },
   { value: "Free", label: "To take part" },
 ] as const;
@@ -31,9 +31,9 @@ function HackathonFeature() {
         <div>
           <SectionIntro
             id="home-hackathon-title"
-            eyebrow="// flagship event · 6–8 November 2026"
-            title="Since AI Hackathon 2026."
-            lede={`6–8 November, 1,000+ builders and ${HACKATHON_2026_PARTNERS.challengeTarget} real challenges from ${HACKATHON_2026_PARTNERS.challengePartnersShort} — ${fmt(REACH.applicants.total)} applications from ${REACH.applicants.countries} countries so far. The best solutions don't end as demos: they get eight weeks of production support.`}
+            eyebrow="// flagship event · concluded · 6–8 November 2026"
+            title="Since AI Hackathon 2026: thank you."
+            lede={`On 6–8 November 2026, builders in Turku took on ${HACKATHON_2026_PARTNERS.challengeTarget} real challenges from ${HACKATHON_2026_PARTNERS.challengePartnersShort}. Participants: sign in to sinceai.app for your photos, feedback survey and next steps.`}
           />
           <dl className="mt-10 grid grid-cols-2 gap-px bg-white/10 border border-white/10">
             {HACKATHON_FACTS.map((f) => (
@@ -57,19 +57,32 @@ function HackathonFeature() {
             Keynote by {HACKATHON_2026_PARTNERS.keynote} · {MLH_2027.label}
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <TrackedLink href="https://sinceai.app/sign-up" analyticsEvent={ANALYTICS_EVENTS.REGISTER_CLICK} className={primaryButton}>
-              Apply now <span aria-hidden="true" className="ml-2">→</span>
+            <TrackedLink
+              href={HACKATHON_2026_RECAP.participantPortalHref}
+              analyticsEvent={ANALYTICS_EVENTS.PORTAL_SIGN_IN_CLICK}
+              className={primaryButton}
+            >
+              Participants: sign in <span aria-hidden="true" className="ml-2">→</span>
+              <span className="sr-only"> to sinceai.app (opens in a new tab)</span>
+            </TrackedLink>
+            <Link href="/hackathon#recap" className={ghostButton}>
+              Read the recap
+            </Link>
+            <TrackedLink
+              href={HACKATHON_2026_RECAP.preregistration2027Href}
+              analyticsEvent={ANALYTICS_EVENTS.PREREGISTER_2027_CLICK}
+              className={ghostButton}
+            >
+              Pre-register for 2027
               <span className="sr-only"> (opens in a new tab)</span>
             </TrackedLink>
-            <Link href="/hackathon" className={ghostButton}>
-              Explore the hackathon
-            </Link>
           </div>
         </div>
         <figure className="relative m-0 aspect-[4/3] overflow-hidden border border-white/10">
           <Image
             src="/assets/images/educity-card.webp"
             alt="EduCity in Turku at night — home of the opening and the finals of Since AI Hackathon 2026"
+            loading="lazy"
             fill
             sizes="(max-width: 1024px) 100vw, 560px"
             className="object-cover"

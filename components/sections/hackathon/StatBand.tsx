@@ -1,18 +1,17 @@
 import React from "react";
 
 /**
- * High-contrast stat band that sits directly under the hackathon hero.
- *
- * This is the first thing paid-traffic visitors read after the headline, so it
- * answers "why should I care" in one glance: the money, the scale, the price,
- * and the format. The prize numeral is the single brand-pink moment on the page.
+ * High-contrast stat band on the hackathon page, under the recap: the money, the
+ * challenges, the price and the weekend. The prize numeral is the single
+ * brand-pink moment on the page.
  */
 
+// The event has concluded: only published facts, never an unconfirmed attendance figure.
 const stats = [
   { value: "€50,000+", label: "// prize pool", desc: "In cash, across the company challenges and the overall win", brand: true },
-  { value: "1,000+",  label: "// builders",   desc: "Expected from across the world" },
+  { value: "15",      label: "// challenges", desc: "Company challenges from 15 named partners" },
   { value: "Free",    label: "// entry",      desc: "No fee for any participant" },
-  { value: "6–8 Nov", label: "// weekend",    desc: "Friday to Sunday — 15 company challenges" },
+  { value: "6–8 Nov", label: "// 2026",       desc: "Friday to Sunday in Turku, Finland" },
 ];
 
 export function StatBand() {
