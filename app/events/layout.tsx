@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   title:
     "Events — Since AI Hackathons & AI Builder Meetups",
   description:
-    `Hackathons and meetups for builders who ship. ${COPY.firstEventLineShort}. Next: Since AI Hackathon 2026, 6–8 November.`,
+    `Hackathons and meetups for builders who ship. ${COPY.firstEventLineShort}. Since AI Hackathon 2026: 6–8 November 2026.`,
   keywords: [
     "Since AI hackathon",
     "AI hackathon Turku",
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Events — Since AI Hackathons & AI Builder Meetups",
     description:
-      `Global execution-focused AI hackathons. ${FIRST_EVENT.attendance} builders at the inaugural event, 30+ projects shipped. Since AI Hackathon 2026: November 6–8, Turku.`,
+      `Global execution-focused AI hackathons. ${FIRST_EVENT.attendance} builders at the inaugural event, 30+ projects shipped. Since AI Hackathon 2026 took place November 6–8, Turku.`,
     type: "website",
     locale: "en_US",
     siteName: "Since AI",
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Events — Since AI Hackathons & AI Builder Meetups",
-    description: `Global execution-focused AI hackathons. ${FIRST_EVENT.attendance} builders at the inaugural event, 30+ projects shipped. Since AI Hackathon 2026: November 6–8, Turku.`,
+    description: `Global execution-focused AI hackathons. ${FIRST_EVENT.attendance} builders at the inaugural event, 30+ projects shipped. Since AI Hackathon 2026 took place November 6–8, Turku.`,
     images: [OG_IMAGE.url],
   },
   robots: {
@@ -61,7 +61,7 @@ export default function EventsLayout({
     "@context": "https://schema.org",
     "@type": "ItemList",
     name: "Since AI Hackathons",
-    description: "Past and upcoming AI hackathons organized by Since AI in Turku, Finland",
+    description: "AI hackathons organized by Since AI in Turku, Finland",
     numberOfItems: 2,
     itemListElement: [
       { "@type": "ListItem", position: 1, item: upcoming2026Schema },

@@ -29,6 +29,8 @@
     "test:watch": "jest --watch",
     "test:coverage": "jest --coverage",
     "test:e2e": "playwright test",
+    "brand:build": "node scripts/brand/build.mjs",
+    "brand:check": "node scripts/brand/build.mjs --check",
     "migration:inventory": "node scripts/migration/inventory.mjs crawl",
     "migration:compare": "node scripts/migration/inventory.mjs compare",
     "test:astro": "playwright test -c playwright.astro.config.ts"
