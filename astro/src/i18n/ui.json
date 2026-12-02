@@ -1,0 +1,102 @@
+{
+  "$comment": "The language selector's, the language offer's and the draft notice's own words (#149), AI-drafted like the pages (status: draft until a native speaker reviews them). heading, button and inProgress are the platform's frontend/messages/<code>.json preferences.language strings, so both sites say the same. notTranslated is shown in the target language; offer/offerLink/offerDismiss are shown in the offered language; draftNotice/draftEnglish in the page's language.",
+  "en": {
+    "heading": "Language",
+    "button": "Language: {language}",
+    "inProgress": "Translation is in progress: some pages are still in English.",
+    "notTranslated": "This page is not translated yet",
+    "offer": "This page is also available in English.",
+    "offerLink": "Read in English",
+    "offerDismiss": "No thanks",
+    "draftNotice": "",
+    "draftEnglish": ""
+  },
+  "de": {
+    "heading": "Sprache",
+    "button": "Sprache: {language}",
+    "inProgress": "Die Übersetzung ist in Arbeit: Einige Seiten sind noch auf Englisch.",
+    "notTranslated": "Diese Seite ist noch nicht übersetzt",
+    "offer": "Diese Seite gibt es auch auf Deutsch.",
+    "offerLink": "Auf Deutsch lesen",
+    "offerDismiss": "Nein, danke",
+    "draftNotice": "Diese Übersetzung ist ein KI-gestützter Entwurf, den noch niemand mit Deutsch als Muttersprache geprüft hat. Im Zweifel gilt die englische Fassung.",
+    "draftEnglish": "Englische Fassung lesen"
+  },
+  "fr": {
+    "heading": "Langue",
+    "button": "Langue : {language}",
+    "inProgress": "La traduction est en cours : certaines pages sont encore en anglais.",
+    "notTranslated": "Cette page n’est pas encore traduite",
+    "offer": "Cette page existe aussi en français.",
+    "offerLink": "Lire en français",
+    "offerDismiss": "Non merci",
+    "draftNotice": "Cette traduction est un brouillon réalisé avec l’aide de l’IA, pas encore relu par une personne de langue maternelle française. En cas de doute, la version anglaise fait foi.",
+    "draftEnglish": "Lire la version anglaise"
+  },
+  "nl": {
+    "heading": "Taal",
+    "button": "Taal: {language}",
+    "inProgress": "De vertaling is nog bezig: sommige pagina’s zijn nog in het Engels.",
+    "notTranslated": "Deze pagina is nog niet vertaald",
+    "offer": "Deze pagina is ook beschikbaar in het Nederlands.",
+    "offerLink": "Lees in het Nederlands",
+    "offerDismiss": "Nee, bedankt",
+    "draftNotice": "Deze vertaling is een concept dat met hulp van AI is gemaakt en nog niet is nagekeken door een moedertaalspreker. Bij twijfel geldt de Engelse versie.",
+    "draftEnglish": "Lees de Engelse versie"
+  },
+  "pl": {
+    "heading": "Język",
+    "button": "Język: {language}",
+    "inProgress": "Tłumaczenie jest w toku: niektóre strony są jeszcze po angielsku.",
+    "notTranslated": "Ta strona nie jest jeszcze przetłumaczona",
+    "offer": "Ta strona jest dostępna także po polsku.",
+    "offerLink": "Czytaj po polsku",
+    "offerDismiss": "Nie, dziękuję",
+    "draftNotice": "To tłumaczenie jest wersją roboczą przygotowaną z pomocą AI i nie zostało jeszcze sprawdzone przez rodzimego użytkownika języka. W razie wątpliwości obowiązuje wersja angielska.",
+    "draftEnglish": "Przeczytaj wersję angielską"
+  },
+  "it": {
+    "heading": "Lingua",
+    "button": "Lingua: {language}",
+    "inProgress": "La traduzione è in corso: alcune pagine sono ancora in inglese.",
+    "notTranslated": "Questa pagina non è ancora tradotta",
+    "offer": "Questa pagina è disponibile anche in italiano.",
+    "offerLink": "Leggi in italiano",
+    "offerDismiss": "No, grazie",
+    "draftNotice": "Questa traduzione è una bozza realizzata con l’aiuto dell’IA e non è ancora stata rivista da un madrelingua. In caso di dubbio fa fede la versione inglese.",
+    "draftEnglish": "Leggi la versione inglese"
+  },
+  "es": {
+    "heading": "Idioma",
+    "button": "Idioma: {language}",
+    "inProgress": "La traducción está en curso: algunas páginas aún están en inglés.",
+    "notTranslated": "Esta página aún no está traducida",
+    "offer": "Esta página también está disponible en español.",
+    "offerLink": "Leer en español",
+    "offerDismiss": "No, gracias",
+    "draftNotice": "Esta traducción es un borrador hecho con ayuda de IA y aún no la ha revisado un hablante nativo. En caso de duda, prevalece la versión en inglés.",
+    "draftEnglish": "Leer la versión en inglés"
+  },
+  "fi": {
+    "heading": "Kieli",
+    "button": "Kieli: {language}",
+    "inProgress": "Käännöstyö on kesken: osa sivuista on vielä englanniksi.",
+    "notTranslated": "Tätä sivua ei ole vielä käännetty",
+    "offer": "Tämä sivu on saatavilla myös suomeksi.",
+    "offerLink": "Lue suomeksi",
+    "offerDismiss": "Ei kiitos",
+    "draftNotice": "Tämä käännös on tekoälyn avulla tehty luonnos, jota äidinkielinen puhuja ei ole vielä tarkistanut. Epäselvissä tapauksissa englanninkielinen versio on ratkaiseva.",
+    "draftEnglish": "Lue englanninkielinen versio"
+  },
+  "sv": {
+    "heading": "Språk",
+    "button": "Språk: {language}",
+    "inProgress": "Översättningen pågår: vissa sidor är fortfarande på engelska.",
+    "notTranslated": "Den här sidan är inte översatt än",
+    "offer": "Den här sidan finns också på svenska.",
+    "offerLink": "Läs på svenska",
+    "offerDismiss": "Nej tack",
+    "draftNotice": "Den här översättningen är ett utkast som tagits fram med hjälp av AI och har ännu inte granskats av någon med svenska som modersmål. Vid tveksamheter gäller den engelska versionen.",
+    "draftEnglish": "Läs den engelska versionen"
+  }
+}

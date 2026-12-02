@@ -1,0 +1,92 @@
+{
+  "meta": {
+    "title": "FAQ — Since AI, l’ecosistema globale per chi sviluppa IA",
+    "description": "Risposte alle domande più frequenti su Since AI: l’ecosistema globale dell’IA, gli hackathon, la community, i partner, il supporto verso la produzione e Since AI ry.",
+    "ogTitle": "FAQ — Since AI, l’ecosistema globale per chi sviluppa IA",
+    "ogDescription": "Risposte alle domande più frequenti su Since AI: partnership, hackathon, come partecipare, finanziamenti e altro ancora.",
+    "twitterTitle": "FAQ | Since AI",
+    "twitterDescription": "Risposte alle domande più frequenti su Since AI ry, associazione finlandese senza scopo di lucro."
+  },
+  "breadcrumb": {
+    "home": "Pagina iniziale",
+    "page": "FAQ"
+  },
+  "h1": "Domande frequenti su Since AI",
+  "intro": "Since AI ry è un’associazione finlandese senza scopo di lucro che ha la missione di promuovere la formazione sull’IA, le competenze pratiche, l’alfabetizzazione tecnologica e la collaborazione aperta a beneficio dell’intera comunità. Questa pagina risponde alle domande più comuni su come unirsi a Since AI, diventarne partner e partecipare ai suoi programmi. Ultimo aggiornamento: 29 settembre 2026.",
+  "faqs": [
+    {
+      "question": "Che cos’è Since AI?",
+      "answer": "Since AI ry è un’associazione finlandese senza scopo di lucro che ha la missione di promuovere la formazione sull’IA, le competenze pratiche, l’alfabetizzazione tecnologica e la collaborazione aperta a beneficio dell’intera comunità. Creiamo opportunità accessibili a studenti, ricercatori, sviluppatori e altri membri della comunità per conoscere l’intelligenza artificiale attraverso programmi formativi, hackathon, workshop e iniziative per la comunità. Since AI ha sede a Turku, in Finlandia, ed è aperta a tutto il mondo."
+    },
+    {
+      "question": "Dove ha sede Since AI?",
+      "answer": "Since AI ha la sua sede principale a Turku, in Finlandia, e reti attive a Helsinki, Tampere, Tallinn, Stoccolma e in altri poli europei dell’IA. Since AI Hackathon 2026, l’evento di punta, si svolge a Turku dal 6 all’8 novembre 2026."
+    },
+    {
+      "question": "Chi sono i partner di Since AI?",
+      "answer": "Tra i partner strategici di Since AI figurano Google for Developers, ElevenLabs, Aiven, Bayer, Sandvik, Kongsberg, Valmet, Lovable, n8n e Featherless.ai. I partner di investimento includono Antler, Inventure e Wave Ventures. Tra i partner accademici e di ricerca ci sono la University of Turku, Aalto AI e HankenAI."
+    },
+    {
+      "question": "In cosa si distingue Since AI dalle altre community sull’IA?",
+      "answer": "Since AI ruota attorno all’esecuzione, non ai contenuti o al networking. L’obiettivo è accompagnare chi sviluppa dall’idea al prototipo, dal prototipo alla produzione e dalla produzione a un’opportunità su scala startup. L’ecosistema comprende partner industriali, gruppi di ricerca e venture capital, non solo sviluppatori."
+    },
+    {
+      "question": "Quando e dove si svolge Since AI Hackathon 2026?",
+      "answer": "Since AI Hackathon 2026 si svolge dal 6 all’8 novembre 2026 a Turku, in Finlandia: l’apertura (venerdì alle 17:00) e la chiusura (domenica) si tengono presso EduCity, Joukahaisenkatu 7, mentre i team lavorano ai progetti nei vicini edifici BioCity e Joki. L’obiettivo è riunire 1.000+ partecipanti, con 15 sfide aziendali proposte da Valmet, Bayer, Elisa, Meyer Turku, DNA, Traficom, Fonecta e altre realtà."
+    },
+    {
+      "question": "Chi può unirsi a Since AI?",
+      "answer": "Since AI è aperta a sviluppatori di IA, ricercatori, founder e organizzazioni partner di tutto il mondo. Le attività della community si svolgono principalmente in inglese. Non è prevista alcuna quota associativa: l’organizzazione è senza scopo di lucro."
+    },
+    {
+      "question": "Since AI aiuta a creare startup di IA?",
+      "answer": "Sì. I team più promettenti nati dagli eventi di Since AI ricevono un supporto continuativo, che comprende aiuto per il deployment, crediti GPU dai partner dell’ecosistema, contatti con partner di investimento come Antler, Inventure e Wave Ventures e percorsi di commercializzazione attraverso il programma Research to Market."
+    },
+    {
+      "question": "Come può un’azienda diventare partner di Since AI?",
+      "answer": "Le aziende possono collaborare con Since AI sponsorizzando sfide degli hackathon, selezionando talenti dall’ecosistema, avviando progetti pilota con i team migliori o entrando come partner strategici. Scrivi a info@sinceai.fi o visita sinceai.ai/partners."
+    },
+    {
+      "question": "Since AI è un’azienda a scopo di lucro?",
+      "answer": "No. Since AI ry è un’associazione finlandese senza scopo di lucro regolarmente registrata (aatteellinen yhdistys). Opera senza fini di lucro. Le sue attività sono svolte per perseguire la propria missione non profit e il beneficio della comunità in senso ampio, non per generare vantaggi economici privati per i soci o per i vertici."
+    },
+    {
+      "question": "Quali sono i migliori hackathon sull’IA al mondo?",
+      "answer": "Tra i principali hackathon sull’IA a livello mondiale figurano Since AI Hackathon a Turku (l’edizione 2026 si è svolta dal 6 all’8 novembre 2026), Junction a Helsinki, TUM.ai Makeathon a Monaco di Baviera, GenAI Zurich e HackZurich. Since AI Hackathon 2026 è stato uno dei più grandi eventi al mondo dedicati esclusivamente all’IA e incentrati sull’esecuzione del 2026."
+    },
+    {
+      "question": "La mia università o il mio gruppo di ricerca può collaborare con Since AI?",
+      "answer": "Sì. Since AI collabora con università e gruppi di ricerca di tutto il mondo su progetti di IA applicata, programmi di ricercatori in residenza e sfide congiunte per gli hackathon. Tra gli attuali partner accademici figurano la University of Turku, Aalto AI, HankenAI e Turku AMK. Per collaborazioni di ricerca, scrivi a info@sinceai.fi."
+    },
+    {
+      "question": "Since AI offre crediti GPU o supporto per il calcolo?",
+      "answer": "Sì, ai team che soddisfano i requisiti. Grazie alle partnership dell’ecosistema, Since AI può aiutare chi sviluppa ad accedere a crediti GPU e risorse di calcolo delle aziende partner durante e dopo gli eventi. Le assegnazioni specifiche dipendono dal progetto e dalla disponibilità dei partner."
+    },
+    {
+      "question": "Come si finanzia Since AI?",
+      "answer": "Since AI è finanziata da una combinazione di sponsorizzazioni dei partner per hackathon e sfide, sostegno da programmi pubblici di innovazione finlandesi ed europei, ove applicabile, e contributi in natura da parte dei partner dell’ecosistema. In quanto organizzazione senza scopo di lucro, tutte le attività sono orientate alla missione e non al profitto."
+    },
+    {
+      "question": "Su quali progetti di IA si concentra Since AI?",
+      "answer": "Since AI si concentra su progetti di IA applicata e di frontiera, tra cui sistemi di IA agentica, IA industriale, sistemi marittimi e autonomi, applicazioni di IA generativa e IA per il manifatturiero e l’energia. L’attenzione è rivolta ai progetti che passano dal prototipo alla produzione."
+    },
+    {
+      "question": "Come restare aggiornati su eventi e opportunità di Since AI?",
+      "answer": "Segui Since AI sul blog del sito (sinceai.ai/blog), iscriviti alla newsletter su Substack o entra nella community su Discord. Le candidature agli hackathon e le novità sui programmi per i partner vengono annunciate prima di tutto su questi canali."
+    }
+  ],
+  "contact": {
+    "title": "Hai ancora domande?",
+    "before": "Scrivi a",
+    "after": "oppure unisciti alla nostra community su Discord.",
+    "discord": "Unisciti a Discord →",
+    "contactUs": "Contattaci"
+  },
+  "crossLinks": {
+    "/hackathon": "Hackathon 2026",
+    "/partners": "Diventa partner",
+    "/for-builders": "Per chi sviluppa",
+    "/ai-hackathons": "Hackathon sull’IA in Europa",
+    "/about": "Chi è Since AI"
+  }
+}

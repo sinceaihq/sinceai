@@ -6,6 +6,7 @@ import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "astro/config";
 import { compile } from "@mdx-js/mdx";
 import { cloudflareHeadersFile, httpContract, REDIRECTS } from "./src/lib/http";
+import { DEFAULT_LOCALE, LOCALES } from "../locale/negotiate";
 
 /**
  * sinceai.ai on Astro (#142). Static-first: every page is prerendered unless it opts out with
@@ -35,6 +36,14 @@ export default defineConfig({
   // Existing images, logos and files stay where they are and keep their URLs.
   publicDir: "../public",
   trailingSlash: "never",
+  // Languages (#149, docs/migration/I18N-ROUTING.md): the nine come from locale/contract.json. English
+  // keeps every URL unprefixed; another language lives under /<code>/ and only where its translation
+  // exists (src/i18n/registry.json). No fallback (no placeholder pages) and no redirect by language.
+  i18n: {
+    locales: [...LOCALES],
+    defaultLocale: DEFAULT_LOCALE,
+    routing: { prefixDefaultLocale: false, redirectToDefaultLocale: false },
+  },
   build: { format: "file" },
   // No sessions: the Cloudflare adapter would otherwise declare a SESSION KV namespace, which
   // `wrangler deploy` auto-provisions — a new resource nobody approved (#142). The passthrough image

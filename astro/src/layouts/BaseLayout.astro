@@ -9,9 +9,11 @@ import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import HackathonPopup from "../components/HackathonPopup.astro";
 import CookieConsent from "../components/CookieConsent.astro";
+import LocaleOffer from "../components/LocaleOffer.astro";
 import { GA_ID } from "../../../lib/gtag";
 import { jsonLd, ORGANIZATION_SCHEMA, WEBSITE_SCHEMA } from "../lib/structured-data";
 import { DEFAULT_OG_IMAGE, ROOT_META, type PageMeta } from "../lib/meta";
+import { DEFAULT_LOCALE, i18n, routeOf } from "../lib/i18n";
 
 interface Props {
   meta: PageMeta;
@@ -22,8 +24,17 @@ interface Props {
 const { meta, schema = [] } = Astro.props;
 const og = meta.og ?? {};
 const ogImage = og.image ?? DEFAULT_OG_IMAGE;
+// Languages (#149): the page's language and English path from its URL. A draft translation is noindex
+// whatever the page says; hreflang lists the published versions (none until a translation is reviewed,
+// so English pages keep the head they have).
+const route = routeOf(Astro.url);
+const langHead = i18n.head(route.path, route.locale);
+const robots = langHead.robots ?? meta.robots ?? "index, follow";
 // As in Next.js: the root googleBot unless the page sets its own robots.
-const googlebot = meta.googlebot ?? (meta.robots ? undefined : ROOT_META.googlebot);
+const googlebot = langHead.robots ? undefined : (meta.googlebot ?? (meta.robots ? undefined : ROOT_META.googlebot));
+// Header, footer, cookie banner and wrap-up card are English until they are translated: marked so on
+// other languages' pages, so a screen reader reads them as English.
+const chromeLang = route.locale === DEFAULT_LOCALE ? undefined : DEFAULT_LOCALE;
 // A page-level twitter object replaces the root one (Next.js semantics).
 const twitter: NonNullable<PageMeta["twitter"]> = meta.twitter ?? ROOT_META.twitter;
 
@@ -59,7 +70,7 @@ const gaLoader = `(function () {
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={route.locale}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -70,11 +81,12 @@ const gaLoader = `(function () {
     <meta name="keywords" content={(meta.keywords ?? ROOT_META.keywords).join(",")} />
     <meta name="creator" content={ROOT_META.creator} />
     <meta name="publisher" content={ROOT_META.publisher} />
-    <meta name="robots" content={meta.robots ?? "index, follow"} />
+    <meta name="robots" content={robots} />
     {googlebot && <meta name="googlebot" content={googlebot} />}
     <meta name="category" content={ROOT_META.category} />
     {Object.entries(meta.other ?? {}).map(([name, content]) => <meta name={name} content={content} />)}
     <link rel="canonical" href={meta.canonical} />
+    {langHead.alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
     {meta.rss && <link rel="alternate" type="application/rss+xml" href={meta.rss} />}
     <link rel="icon" href="/favicon.ico" sizes="any" />
 
@@ -111,11 +123,12 @@ const gaLoader = `(function () {
     <script is:inline set:html={consentDefault} />
   </head>
   <body class="antialiased bg-black">
-    <Header />
+    <Header locale={route.locale} path={route.path} />
+    {i18n.versions(route.path).length > 1 && <LocaleOffer locale={route.locale} path={route.path} />}
     <slot />
-    <Footer />
-    <CookieConsent />
-    <HackathonPopup />
+    <Footer lang={chromeLang} />
+    <CookieConsent lang={chromeLang} />
+    <HackathonPopup lang={chromeLang} />
     <script is:inline set:html={gaLoader} />
   </body>
 </html>

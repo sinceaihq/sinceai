@@ -3,9 +3,15 @@
  * Cookie banner — port of components/CookieConsent.tsx. Same storage key and Consent Mode v2
  * updates; hidden until the script finds no stored choice, so it never flashes for returning visitors.
  */
+
+interface Props {
+  /** "en" on another language's page while this part is still English (#149); unset on English pages. */
+  lang?: string;
+}
+const { lang } = Astro.props;
 ---
 
-<div data-cookie-banner hidden class="fixed bottom-0 left-0 right-0 z-50 px-6 py-4">
+<div data-cookie-banner hidden lang={lang} class="fixed bottom-0 left-0 right-0 z-50 px-6 py-4">
   <div class="mx-auto w-full max-w-6xl flex flex-col sm:flex-row items-start sm:items-center gap-4 px-6 py-3 bg-[rgba(10,10,10,0.95)] backdrop-blur-[12px] border border-white/25">
     <p class="flex-1 text-sm text-neutral-400 leading-relaxed">
       We use analytics and advertising cookies to understand site usage and measure our campaigns. Declined visits are measured without cookies.{" "}

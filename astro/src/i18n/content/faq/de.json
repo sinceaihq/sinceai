@@ -1,0 +1,92 @@
+{
+  "meta": {
+    "title": "FAQ – Since AI, das globale Ökosystem für KI-Builder",
+    "description": "Antworten auf häufige Fragen zu Since AI: das globale KI-Ökosystem, seine Hackathons, Community, Partner und Unterstützung auf dem Weg in die Produktion sowie Since AI ry.",
+    "ogTitle": "FAQ – Since AI, das globale Ökosystem für KI-Builder",
+    "ogDescription": "Antworten auf häufige Fragen zu Since AI – Partnerschaften, Hackathons, Mitmachen, Finanzierung und mehr.",
+    "twitterTitle": "FAQ | Since AI",
+    "twitterDescription": "Antworten auf häufige Fragen zu Since AI ry, einem gemeinnützigen Verein aus Finnland."
+  },
+  "breadcrumb": {
+    "home": "Startseite",
+    "page": "FAQ"
+  },
+  "h1": "Häufig gestellte Fragen zu Since AI",
+  "intro": "Since AI ry ist ein gemeinnütziger finnischer Verein, der sich zum Ziel gesetzt hat, KI-Bildung, praktische Kompetenzen, technologisches Grundverständnis und offene Zusammenarbeit für eine breite Community zu fördern. Auf dieser Seite beantworten wir häufige Fragen zum Beitritt, zu Partnerschaften und zur Teilnahme an den Programmen von Since AI. Zuletzt aktualisiert: 29. September 2026.",
+  "faqs": [
+    {
+      "question": "Was ist Since AI?",
+      "answer": "Since AI ry ist ein gemeinnütziger finnischer Verein, der sich zum Ziel gesetzt hat, KI-Bildung, praktische Kompetenzen, technologisches Grundverständnis und offene Zusammenarbeit für eine breite Community zu fördern. Wir schaffen niedrigschwellige Möglichkeiten für Studierende, Forschende, Entwicklerinnen und Entwickler sowie alle anderen aus der Community, sich in Bildungsprogrammen, Hackathons, Workshops und Community-Initiativen mit künstlicher Intelligenz vertraut zu machen. Since AI hat seinen Sitz in Turku, Finnland, und steht Menschen weltweit offen."
+    },
+    {
+      "question": "Wo hat Since AI seinen Sitz?",
+      "answer": "Since AI hat seinen Hauptsitz in Turku, Finnland, und verfügt über aktive Netzwerke in Helsinki, Tampere, Tallinn, Stockholm und weiteren europäischen KI-Hubs. Der Since AI Hackathon 2026, das Flaggschiff-Event, findet vom 6. bis 8. November 2026 in Turku statt."
+    },
+    {
+      "question": "Wer sind die Partner von Since AI?",
+      "answer": "Zu den strategischen Partnern von Since AI zählen Google for Developers, ElevenLabs, Aiven, Bayer, Sandvik, Kongsberg, Valmet, Lovable, n8n und Featherless.ai. Kapitalpartner sind unter anderem Antler, Inventure und Wave Ventures. Zu den Forschungs- und Hochschulpartnern gehören die University of Turku, Aalto AI und HankenAI."
+    },
+    {
+      "question": "Was unterscheidet Since AI von anderen KI-Communities?",
+      "answer": "Bei Since AI steht die Umsetzung im Mittelpunkt – nicht Content oder Networking. Ziel ist es, Builder von der Idee zum Prototyp, vom Prototyp in die Produktion und von der Produktion bis zu Chancen im Startup-Maßstab zu bringen. Das Ökosystem umfasst Industriepartner, Forschungsgruppen und Risikokapitalgeber, nicht nur Entwicklerinnen und Entwickler."
+    },
+    {
+      "question": "Wann und wo findet der Since AI Hackathon 2026 statt?",
+      "answer": "Der Since AI Hackathon 2026 findet vom 6. bis 8. November 2026 in Turku, Finnland, statt: Eröffnung (Freitag, 17:00 Uhr) und Abschluss (Sonntag) sind im EduCity, Joukahaisenkatu 7, und die Teams arbeiten in den benachbarten Gebäuden BioCity und Joki. Angestrebt werden 1.000+ Builder sowie 15 Unternehmens-Challenges von Valmet, Bayer, Elisa, Meyer Turku, DNA, Traficom, Fonecta und weiteren Unternehmen."
+    },
+    {
+      "question": "Wer kann bei Since AI mitmachen?",
+      "answer": "Since AI steht KI-Entwicklerinnen und -Entwicklern, Forschenden, Gründerinnen und Gründern sowie Partnerorganisationen weltweit offen. Die Community kommuniziert überwiegend auf Englisch. Es gibt keinen Mitgliedsbeitrag – die Organisation ist gemeinnützig."
+    },
+    {
+      "question": "Unterstützt Since AI bei der Gründung von KI-Startups?",
+      "answer": "Ja. Starke Teams, die aus Veranstaltungen von Since AI hervorgehen, erhalten weiterführende Unterstützung – darunter Hilfe beim Deployment, GPU-Credits von Partnern aus dem Ökosystem, Kontakte zu Kapitalpartnern wie Antler, Inventure und Wave Ventures sowie Wege zur Kommerzialisierung über das Programm Research to Market."
+    },
+    {
+      "question": "Wie kann ein Unternehmen Partner von Since AI werden?",
+      "answer": "Unternehmen können mit Since AI zusammenarbeiten, indem sie Hackathon-Challenges sponsern, Builder aus dem Ökosystem rekrutieren, Pilotprojekte mit den besten Teams durchführen oder als strategische Partner einsteigen. Schreiben Sie an info@sinceai.fi oder besuchen Sie sinceai.ai/partners."
+    },
+    {
+      "question": "Ist Since AI ein gewinnorientiertes Unternehmen?",
+      "answer": "Nein. Since AI ry ist ein eingetragener gemeinnütziger Verein nach finnischem Recht (aatteellinen yhdistys). Er arbeitet nicht gewinnorientiert. Seine Aktivitäten dienen der Förderung seines gemeinnützigen Zwecks und dem Nutzen der breiten Gemeinschaft, nicht der Erzielung privater finanzieller Vorteile für Mitglieder oder Vereinsführung."
+    },
+    {
+      "question": "Welche sind die besten KI-Hackathons weltweit?",
+      "answer": "Zu den führenden KI-Hackathons weltweit zählen der Since AI Hackathon in Turku (die Ausgabe 2026 fand vom 6. bis 8. November 2026 statt), Junction in Helsinki, der TUM.ai Makeathon in München, GenAI Zurich und HackZurich. Der Since AI Hackathon 2026 zählte zu den weltweit größten umsetzungsorientierten Events des Jahres 2026, die sich ausschließlich KI widmeten."
+    },
+    {
+      "question": "Kann meine Hochschule oder Forschungsgruppe mit Since AI zusammenarbeiten?",
+      "answer": "Ja. Since AI arbeitet weltweit mit Hochschulen und Forschungsgruppen zusammen – bei angewandten KI-Projekten, Researcher-in-Residence-Programmen und gemeinsamen Hackathon-Challenges. Zu den aktuellen akademischen Partnern gehören die University of Turku, Aalto AI, HankenAI und Turku AMK. Für Forschungskooperationen wenden Sie sich an info@sinceai.fi."
+    },
+    {
+      "question": "Bietet Since AI GPU-Credits oder Rechenkapazitäten an?",
+      "answer": "Ja, für qualifizierte Teams. Über Partnerschaften im Ökosystem kann Since AI Builder dabei unterstützen, während und nach Veranstaltungen Zugang zu GPU-Credits und Rechenressourcen von Partnerunternehmen zu erhalten. Der konkrete Umfang hängt vom jeweiligen Projekt und von der Verfügbarkeit der Partner ab."
+    },
+    {
+      "question": "Wie finanziert sich Since AI?",
+      "answer": "Since AI finanziert sich aus einer Kombination von Partner-Sponsorings für Hackathons und Challenges, gegebenenfalls Mitteln aus öffentlichen finnischen und europäischen Innovationsprogrammen sowie Sachleistungen von Partnern aus dem Ökosystem. Als gemeinnützige Organisation richtet Since AI sämtliche Aktivitäten auf seinen Zweck aus, nicht auf Gewinn."
+    },
+    {
+      "question": "Auf welche Art von KI-Projekten konzentriert sich Since AI?",
+      "answer": "Since AI konzentriert sich auf Projekte in angewandter KI und Frontier-KI, darunter agentische KI-Systeme, industrielle KI, maritime und autonome Systeme, Anwendungen generativer KI sowie KI für Fertigung und Energie. Im Mittelpunkt stehen Projekte, die den Schritt vom Prototyp in die Produktion schaffen."
+    },
+    {
+      "question": "Wie bleibe ich über Veranstaltungen und Angebote von Since AI auf dem Laufenden?",
+      "answer": "Folgen Sie Since AI über den Blog auf der Website (sinceai.ai/blog), abonnieren Sie den Substack-Newsletter oder treten Sie der Discord-Community bei. Bewerbungen für Hackathons und Neuigkeiten zum Partnerprogramm werden zuerst über diese Kanäle angekündigt."
+    }
+  ],
+  "contact": {
+    "title": "Noch Fragen?",
+    "before": "Schreiben Sie an",
+    "after": "oder treten Sie unserer Discord-Community bei.",
+    "discord": "Discord beitreten →",
+    "contactUs": "Kontakt aufnehmen"
+  },
+  "crossLinks": {
+    "/hackathon": "Hackathon 2026",
+    "/partners": "Partner werden",
+    "/for-builders": "Für Builder",
+    "/ai-hackathons": "KI-Hackathons in Europa",
+    "/about": "Über Since AI"
+  }
+}

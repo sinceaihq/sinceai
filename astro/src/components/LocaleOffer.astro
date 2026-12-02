@@ -1,0 +1,94 @@
+---
+/**
+ * The language offer (#149): "Diese Seite gibt es auch auf Deutsch." Shown only when the visitor's saved
+ * choice or browser languages (locale/negotiate.ts precedence) ask for a language this page exists in,
+ * other than the one it is in. Quiet: a small card under the header, no focus taken, no announcement,
+ * one link and a "No thanks" that is remembered (localStorage, per language). Never an automatic move,
+ * no IP or country is read. Rendered only on pages that have another language version; hidden until
+ * the script decides, so nothing shows without JavaScript.
+ */
+import { i18n, uiStrings, type Locale } from "../lib/i18n";
+
+interface Props {
+  locale: Locale;
+  /** The page's English path. */
+  path: string;
+}
+
+const { locale, path } = Astro.props;
+const others = i18n.versions(path).filter((v) => v.locale !== locale);
+---
+
+{
+  others.length > 0 && (
+    <div data-locale-offer data-current={locale} data-available={others.map((v) => v.locale).join(" ")}>
+      {others.map((v) => {
+        const t = uiStrings(v.locale);
+        return (
+          <aside
+            hidden
+            data-offer={v.locale}
+            lang={v.locale}
+            aria-labelledby={`locale-offer-${v.locale}`}
+            class="fixed inset-x-4 top-20 z-40 flex flex-col gap-3 border border-white/15 bg-black p-4 sm:inset-x-auto sm:right-6 sm:w-[24rem] md:top-24"
+          >
+            <p id={`locale-offer-${v.locale}`} class="text-sm leading-relaxed text-neutral-300">
+              {t.offer}
+            </p>
+            <div class="flex gap-3">
+              <a
+                href={v.path}
+                hreflang={v.locale}
+                data-locale-choice={v.locale}
+                class="inline-flex min-h-11 flex-1 items-center justify-center bg-white px-4 py-2 text-sm font-semibold text-black rounded-none transition-colors hover:bg-neutral-100 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              >
+                {t.offerLink}
+              </a>
+              <button
+                type="button"
+                data-offer-dismiss
+                class="inline-flex min-h-11 items-center justify-center border border-white/20 px-4 py-2 text-sm font-semibold text-white rounded-none transition-colors hover:border-white cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              >
+                {t.offerDismiss}
+              </button>
+            </div>
+          </aside>
+        );
+      })}
+    </div>
+  )
+}
+
+<script>
+  import { negotiateLocale } from "../../../locale/negotiate";
+  import { savedLocale } from "../lib/locale-client";
+
+  const DISMISSED_KEY = "sinceai_locale_offer_dismissed";
+  const root = document.querySelector<HTMLElement>("[data-locale-offer]");
+  if (root) {
+    const available = (root.dataset.available ?? "").split(" ");
+    let dismissed: string[] = [];
+    try {
+      dismissed = JSON.parse(localStorage.getItem(DISMISSED_KEY) ?? "[]");
+    } catch {
+      /* storage unavailable: the offer can still be closed for this page view */
+    }
+    // The saved choice first, then the browser's languages; a country is never consulted here.
+    const wanted = negotiateLocale({ saved: savedLocale(), browser: navigator.languages });
+    const offer =
+      wanted.source !== "default" && wanted.locale !== root.dataset.current && available.includes(wanted.locale) && !dismissed.includes(wanted.locale)
+        ? root.querySelector<HTMLElement>(`[data-offer="${wanted.locale}"]`)
+        : null;
+    if (offer) {
+      offer.hidden = false;
+      offer.querySelector("[data-offer-dismiss]")?.addEventListener("click", () => {
+        offer.hidden = true;
+        try {
+          localStorage.setItem(DISMISSED_KEY, JSON.stringify([...new Set([...dismissed, wanted.locale])]));
+        } catch {
+          /* not remembered: it closes for now */
+        }
+      });
+    }
+  }
+</script>

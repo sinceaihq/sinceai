@@ -5,6 +5,8 @@
  */
 import nextRobots from "../../../app/robots";
 import nextSitemap from "../../../app/sitemap";
+import { i18n } from "./i18n";
+import { renderSitemap, type SitemapEntry } from "./i18n-core";
 
 // The shapes of Next.js MetadataRoute.Robots / MetadataRoute.Sitemap that these files use. Declared
 // here because Next.js is not an Astro dependency (its types do not resolve from astro/).
@@ -19,12 +21,6 @@ interface Robots {
   rules: OneOrMany<RobotsRule>;
   sitemap?: OneOrMany<string>;
   host?: string;
-}
-interface SitemapEntry {
-  url: string;
-  lastModified?: string | Date;
-  changeFrequency?: string;
-  priority?: number;
 }
 const robots = nextRobots as unknown as () => Robots;
 const sitemap = nextSitemap as unknown as () => SitemapEntry[];
@@ -45,15 +41,12 @@ export function robotsTxt(): string {
   return `${lines.join("\n")}\n`;
 }
 
-const xml = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&apos;");
-
+/**
+ * The English pages from app/sitemap.ts plus their published (reviewed) translations, each with its
+ * alternates (#149, src/lib/i18n-core.ts). Draft translations are never listed. The xhtml namespace is
+ * declared only when some entry has alternates, so until a translation is reviewed the file is the one
+ * the Next.js site serves.
+ */
 export function sitemapXml(): string {
-  const urls = sitemap().map((u) => {
-    const parts = [`<loc>${xml(u.url)}</loc>`];
-    if (u.lastModified) parts.push(`<lastmod>${new Date(u.lastModified).toISOString()}</lastmod>`);
-    if (u.changeFrequency) parts.push(`<changefreq>${u.changeFrequency}</changefreq>`);
-    if (u.priority !== undefined) parts.push(`<priority>${u.priority}</priority>`);
-    return `<url>\n${parts.join("\n")}\n</url>`;
-  });
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join("\n")}\n</urlset>\n`;
+  return renderSitemap(i18n.sitemap(sitemap()));
 }

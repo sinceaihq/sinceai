@@ -47,11 +47,53 @@ The website shows event dates as **dates**, read in `Europe/Helsinki`: 15–17 O
 
 ## Order of work
 
-1. The contract and its check in this repository (this PR).
-2. After the Astro content stack (#169–#173) merges, in one PR:
+1. The contract and its check in this repository (#176).
+2. After the Astro content stack (#169–#173) merges, in one PR (done: see "How it is built" below):
    - Astro i18n config
    - `[lang]` routes for one first page
    - the `hreflang`, canonical and sitemap helpers, with tests
    - the selector
    - the noindex-while-draft rule
 3. Page by page translations, starting with the event and partner pages. Legal pages are translated only with a reviewed translation, and the English text stays binding.
+
+## How it is built (step 2)
+
+| What | Where |
+|---|---|
+| Astro i18n routing, `prefixDefaultLocale: false`, the nine locales read from `locale/contract.json` | `astro/astro.config.ts` |
+| The translation registry: which page exists in which language, `draft` or `reviewed` | `astro/src/i18n/registry.json` |
+| Translated text, one file per page and language | `astro/src/i18n/content/<page>/<code>.json` |
+| The selector's, offer's and draft notice's words | `astro/src/i18n/ui.json` |
+| Canonical, hreflang, noindex-while-draft, sitemap and selector rules (pure, unit-tested) | `astro/src/lib/i18n-core.ts`, bound in `astro/src/lib/i18n.ts`; tests in `astro/test/i18n.test.mjs` |
+| `<html lang>`, robots and hreflang per page | `astro/src/layouts/BaseLayout.astro` |
+| The selector (header globe and mobile-menu row) | `astro/src/components/LanguageSelector.astro` |
+| The offer ("Diese Seite gibt es auch auf Deutsch") | `astro/src/components/LocaleOffer.astro` |
+| Browser gates: selector keyboard and axe, offer, no redirect, drafts | `e2e-astro/i18n.spec.ts` (`npm run test:astro`) |
+
+**The first page is `/faq`**, in all eight languages, as AI drafts (`status: "draft"`): small, static (no form, no
+script), not a legal text, and its text lives in one place. `/<code>/faq` is built by `astro/src/pages/[lang]/faq.astro`
+only for the languages the registry lists. The English `/faq` page is left untouched.
+
+**The registry.** Keyed by the English path; English is the source and implicit. A translation is listed as
+`{ "status": "draft", "reviewedBy": null }` until a native speaker has reviewed the text; then
+`{ "status": "reviewed", "reviewedBy": "<name>" }`. `npm test` fails when a listed translation has no text file,
+when a text file is not listed, when a `reviewed` entry names no reviewer, or when a locale is not in the contract.
+
+**What each status does.**
+- `draft`: served at `/<code>/<page>`, linked from the selector and offered by the offer, with `noindex, follow`,
+  no `hreflang`, not in the sitemap, and a notice that it is an unreviewed draft with a link to the English text.
+- `reviewed`: indexable; the page and every other published version list each other in `hreflang` (with
+  `x-default` → English) and in the sitemap as `<xhtml:link>` alternates.
+- `hreflang` is emitted only when a page has at least two published versions. Until a translation is reviewed,
+  every English page's `<head>` and `/sitemap.xml` are byte-identical to before.
+
+**The selector** links each language to this page in that language when it exists, otherwise to that language's
+home with a "not translated yet" note in that language. While a language has no home yet (true in this step: only
+`/faq` is translated), the link stays on the current page with the note; choosing still saves the
+`sinceai_locale` cookie. The still-English header, footer, cookie banner and wrap-up card carry `lang="en"` on
+other languages' pages.
+
+**The offer** appears only on a page that exists in the language the visitor's saved choice (cookie) or browser
+asks for (`negotiateLocale`, no country, no IP), never takes focus and never moves anyone. "No thanks" is
+remembered per language in `localStorage` (`sinceai_locale_offer_dismissed`); it is not a language choice and
+writes no cookie.

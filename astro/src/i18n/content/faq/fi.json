@@ -1,0 +1,92 @@
+{
+  "meta": {
+    "title": "UKK — Since AI, globaali tekoälyn tekijöiden ekosysteemi",
+    "description": "Vastauksia yleisiin kysymyksiin Since AI:sta: globaalista tekoälyekosysteemistä, hackathoneista, yhteisöstä, kumppaneista, tuotantotuesta ja Since AI ry:stä.",
+    "ogTitle": "UKK — Since AI, globaali tekoälyn tekijöiden ekosysteemi",
+    "ogDescription": "Vastauksia yleisiin kysymyksiin Since AI:sta – kumppanuuksista, hackathoneista, mukaan lähtemisestä, rahoituksesta ja muusta.",
+    "twitterTitle": "UKK | Since AI",
+    "twitterDescription": "Vastauksia yleisiin kysymyksiin Since AI ry:stä, suomalaisesta voittoa tavoittelemattomasta yhdistyksestä."
+  },
+  "breadcrumb": {
+    "home": "Etusivu",
+    "page": "UKK"
+  },
+  "h1": "Usein kysytyt kysymykset Since AI:sta",
+  "intro": "Since AI ry on suomalainen voittoa tavoittelematon yhdistys, jonka tehtävänä on edistää tekoälykoulutusta, käytännön taitoja, teknologista lukutaitoa ja avointa yhteistyötä koko yhteisön hyväksi. Tällä sivulla vastataan yleisiin kysymyksiin Since AI:hin liittymisestä, kumppanuuksista ja Since AI:n ohjelmiin osallistumisesta. Päivitetty viimeksi 29. syyskuuta 2026.",
+  "faqs": [
+    {
+      "question": "Mikä Since AI on?",
+      "answer": "Since AI ry on suomalainen voittoa tavoittelematon yhdistys, jonka tehtävänä on edistää tekoälykoulutusta, käytännön taitoja, teknologista lukutaitoa ja avointa yhteistyötä koko yhteisön hyväksi. Luomme opiskelijoille, tutkijoille, kehittäjille ja muille yhteisön jäsenille helposti saavutettavia mahdollisuuksia oppia tekoälystä koulutusohjelmien, hackathonien, työpajojen ja yhteisöhankkeiden kautta. Since AI:n kotipaikka on Turku, ja toiminta on avointa kaikille kaikkialla maailmassa."
+    },
+    {
+      "question": "Missä Since AI toimii?",
+      "answer": "Since AI:n pääkonttori on Turussa, ja sillä on aktiiviset verkostot Helsingissä, Tampereella, Tallinnassa, Tukholmassa ja muissa eurooppalaisissa tekoälykeskittymissä. Lippulaivatapahtuma Since AI Hackathon 2026 järjestetään Turussa 6.–8. marraskuuta 2026."
+    },
+    {
+      "question": "Keitä ovat Since AI:n kumppanit?",
+      "answer": "Since AI:n strategisia kumppaneita ovat Google for Developers, ElevenLabs, Aiven, Bayer, Sandvik, Kongsberg, Valmet, Lovable, n8n ja Featherless.ai. Pääomakumppaneita ovat Antler, Inventure ja Wave Ventures. Tutkimus- ja korkeakoulukumppaneita ovat Turun yliopisto, Aalto AI ja HankenAI."
+    },
+    {
+      "question": "Miten Since AI eroaa muista tekoälyyhteisöistä?",
+      "answer": "Since AI:n toiminnan ytimessä on toteuttaminen, ei sisältö tai verkostoituminen. Tavoitteena on viedä tekijät ideasta prototyyppiin, prototyypistä tuotantoon ja tuotannosta startup-mittakaavan mahdollisuuksiin. Ekosysteemi kattaa kehittäjien lisäksi myös teollisuuskumppanit, tutkimusryhmät ja pääomasijoittajat."
+    },
+    {
+      "question": "Milloin ja missä Since AI Hackathon 2026 järjestetään?",
+      "answer": "Since AI Hackathon 2026 järjestetään 6.–8. marraskuuta 2026 Turussa: avajaiset (perjantaina klo 17.00) ja päätöstilaisuus (sunnuntaina) pidetään EduCityssä osoitteessa Joukahaisenkatu 7, ja tiimit työskentelevät viereisissä BioCity- ja Joki-rakennuksissa. Tapahtumaan tavoitellaan 1 000+ tekijää, ja 15 yrityshaasteen takana ovat muun muassa Valmet, Bayer, Elisa, Meyer Turku, DNA, Traficom ja Fonecta."
+    },
+    {
+      "question": "Kuka voi liittyä Since AI:hin?",
+      "answer": "Since AI on avoin tekoälykehittäjille, tutkijoille, yrittäjille ja kumppaniorganisaatioille kaikkialla maailmassa. Yhteisön toiminta tapahtuu pääosin englanniksi. Jäsenmaksua ei ole – organisaatio on voittoa tavoittelematon."
+    },
+    {
+      "question": "Auttaako Since AI tekoälystartupien perustamisessa?",
+      "answer": "Kyllä. Since AI:n tapahtumista nousevat vahvat tiimit saavat jatkotukea, kuten apua tuotantoon viemisessä, GPU-krediittejä ekosysteemikumppaneilta, esittelyjä pääomakumppaneille (esimerkiksi Antler, Inventure ja Wave Ventures) sekä reittejä kaupallistamiseen Research to Market -ohjelman kautta."
+    },
+    {
+      "question": "Miten yritys voi ryhtyä Since AI:n kumppaniksi?",
+      "answer": "Yritykset voivat tehdä yhteistyötä Since AI:n kanssa sponsoroimalla hackathon-haasteita, rekrytoimalla tekijöitä ekosysteemistä, toteuttamalla pilottiprojekteja parhaiden tiimien kanssa tai liittymällä strategiseksi kumppaniksi. Ota yhteyttä osoitteeseen info@sinceai.fi tai katso lisätietoja osoitteesta sinceai.ai/partners."
+    },
+    {
+      "question": "Onko Since AI voittoa tavoitteleva yritys?",
+      "answer": "Ei. Since AI ry on suomalainen rekisteröity aatteellinen yhdistys. Se toimii voittoa tavoittelemattomalla periaatteella. Sen toiminnan tarkoituksena on edistää yhdistyksen aatteellista tehtävää ja laajempaa yhteistä hyvää, ei tuottaa yksityistä taloudellista hyötyä jäsenille tai johdolle."
+    },
+    {
+      "question": "Mitkä ovat maailman parhaat tekoälyhackathonit?",
+      "answer": "Maailman johtavia tekoälyhackathoneja ovat muun muassa Since AI Hackathon Turussa (vuoden 2026 tapahtuma järjestettiin 6.–8. marraskuuta 2026), Junction Helsingissä, TUM.ai Makeathon Münchenissä, GenAI Zurich ja HackZurich. Since AI Hackathon 2026 oli yksi maailman suurimmista toteutuspainotteisista, puhtaasti tekoälyyn keskittyvistä tapahtumista vuonna 2026."
+    },
+    {
+      "question": "Voiko yliopistoni tai tutkimusryhmäni tehdä yhteistyötä Since AI:n kanssa?",
+      "answer": "Kyllä. Since AI tekee yhteistyötä yliopistojen ja tutkimusryhmien kanssa eri puolilla maailmaa soveltavan tekoälyn hankkeissa, vierailevien tutkijoiden ohjelmissa ja yhteisissä hackathon-haasteissa. Nykyisiä korkeakoulukumppaneita ovat Turun yliopisto, Aalto AI, HankenAI ja Turun ammattikorkeakoulu. Tutkimusyhteistyöasioissa ota yhteyttä osoitteeseen info@sinceai.fi."
+    },
+    {
+      "question": "Tarjoaako Since AI GPU-krediittejä tai laskentatukea?",
+      "answer": "Kyllä, kriteerit täyttäville tiimeille. Ekosysteemikumppanuuksien kautta Since AI voi auttaa tekijöitä saamaan kumppaniyrityksiltä GPU-krediittejä ja laskentaresursseja tapahtumien aikana ja niiden jälkeen. Tarkat määrät riippuvat projektista ja kumppanien mahdollisuuksista."
+    },
+    {
+      "question": "Miten Since AI rahoitetaan?",
+      "answer": "Since AI:n rahoitus koostuu kumppanien hackathon- ja haastesponsoroinneista, soveltuvin osin suomalaisten ja eurooppalaisten julkisten innovaatio-ohjelmien tuesta sekä ekosysteemikumppanien luontoissuorituksista. Voittoa tavoittelemattomana yhdistyksenä Since AI suuntaa kaiken toimintansa tehtävänsä toteuttamiseen voiton tavoittelun sijaan."
+    },
+    {
+      "question": "Millaisiin tekoälyprojekteihin Since AI keskittyy?",
+      "answer": "Since AI keskittyy soveltavan ja kehityksen kärjessä olevan tekoälyn projekteihin, kuten agenttisiin tekoälyjärjestelmiin, teollisuuden tekoälyyn, meriteknologiaan ja autonomisiin järjestelmiin, generatiivisen tekoälyn sovelluksiin sekä valmistavan teollisuuden ja energia-alan tekoälyyn. Painopiste on projekteissa, jotka etenevät prototyypistä tuotantoon."
+    },
+    {
+      "question": "Miten pysyn ajan tasalla Since AI:n tapahtumista ja mahdollisuuksista?",
+      "answer": "Seuraa Since AI:n blogia verkkosivuilla (sinceai.ai/blog), tilaa Substack-uutiskirje tai liity Discord-yhteisöön. Hackathon-hauista ja kumppaniohjelmien uutisista kerrotaan ensimmäisenä näissä kanavissa."
+    }
+  ],
+  "contact": {
+    "title": "Onko sinulla vielä kysyttävää?",
+    "before": "Ota yhteyttä osoitteeseen",
+    "after": "tai liity Discord-yhteisöömme.",
+    "discord": "Liity Discordiin →",
+    "contactUs": "Ota yhteyttä"
+  },
+  "crossLinks": {
+    "/hackathon": "Hackathon 2026",
+    "/partners": "Ryhdy kumppaniksi",
+    "/for-builders": "Tekijöille",
+    "/ai-hackathons": "Tekoälyhackathonit Euroopassa",
+    "/about": "Tietoa Since AI:sta"
+  }
+}
