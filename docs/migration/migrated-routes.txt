@@ -6,6 +6,11 @@
 /terms
 /code-of-conduct
 
+# Content pages (second slice)
+/production-support
+/research-to-market
+/finland-ai
+
 # Not found
 /this-page-does-not-exist
 

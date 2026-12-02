@@ -24,13 +24,15 @@ const SPONSOR_URLS: Record<(typeof HACKATHON_2026_PARTNERS.challengePartners)[nu
 };
 const SPONSORS = HACKATHON_2026_PARTNERS.challengePartners.map((name) => ({ name, url: SPONSOR_URLS[name] }));
 
+// The event has concluded (6–8 Nov 2026): the page is its recap. Past tense, published facts only.
+const DESCRIPTION = `Since AI Hackathon 2026 took place 6–8 November 2026 in Turku, Finland, with ${HACKATHON_2026_PARTNERS.challengeTarget} company challenges. Recap, thanks and next steps for participants.`;
+
 export const metadata: Metadata = {
-  title:
-    "Since AI Hackathon 2026 — 6–8 November, Turku, Finland",
-  description:
-    `AI hackathon in Turku, Finland, 6–8 November 2026: 1,000+ builders, €50,000+ in cash prizes and ${HACKATHON_2026_PARTNERS.challengeTarget} company challenges. MLH Member Event, open worldwide.`,
+  title: "Since AI Hackathon 2026 recap — 6–8 Nov, Turku",
+  description: DESCRIPTION,
   keywords: [
     "Since AI Hackathon 2026",
+    "Since AI Hackathon 2026 recap",
     "AI hackathon Finland",
     "AI hackathon global",
     "hackathon Turku 2026",
@@ -45,10 +47,8 @@ export const metadata: Metadata = {
     canonical: "https://sinceai.ai/hackathon",
   },
   openGraph: {
-    title:
-      "Since AI Hackathon 2026 — 6–8 November, Turku, Finland",
-    description:
-      `AI hackathon in Turku, Finland, 6–8 November 2026. 1,000+ builders targeted. 15 company challenges from ${SHORT}. Open to builders worldwide.`,
+    title: "Since AI Hackathon 2026 recap — 6–8 November, Turku, Finland",
+    description: `Since AI Hackathon 2026 took place 6–8 November 2026 in Turku, Finland, with 15 company challenges from ${SHORT}. Thank you for building with us.`,
     url: "https://sinceai.ai/hackathon",
     siteName: "Since AI",
     type: "website",
@@ -56,9 +56,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Since AI Hackathon 2026 — November 6–8, Turku",
-    description:
-      `AI hackathon, 6–8 November 2026. 1,000+ builders targeted. 15 company challenges from ${SHORT}.`,
+    title: "Since AI Hackathon 2026 recap — November 6–8, Turku",
+    description: `Since AI Hackathon 2026 took place 6–8 November 2026 in Turku, with 15 company challenges from ${SHORT}.`,
     images: ["/assets/og/hackathon-2026.png"],
   },
 };
@@ -69,9 +68,10 @@ const eventSchema = {
   "@id": "https://sinceai.ai/hackathon#event",
   name: "Since AI Hackathon 2026",
   description:
-    `A global execution-focused AI hackathon, 6–8 November 2026. 1,000+ builders targeted. €50,000+ in cash prizes. 15 company challenges from ${SHORT}. Opening Friday 17:00 at EduCity; building at BioCity and Joki; finals Sunday 14:00.`,
+    `A global execution-focused AI hackathon, held 6–8 November 2026 in Turku, Finland. €50,000+ in cash prizes. 15 company challenges from ${SHORT}. Opening and closing at EduCity; building at BioCity and Joki.`,
   startDate: UPCOMING_EVENT_2026.startDate,
   endDate: UPCOMING_EVENT_2026.endDate,
+  // schema.org has no "completed" status: a past event that took place as planned stays EventScheduled.
   eventStatus: "https://schema.org/EventScheduled",
   eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
   location: [
@@ -115,11 +115,12 @@ const eventSchema = {
   performer: { "@type": "Person", name: "Jason Mayes", jobTitle: "Web AI Lead, Google" },
   image: "https://sinceai.ai/assets/og/hackathon-2026.png",
   url: "https://sinceai.ai/hackathon",
+  // Registration has closed: no ticket is on offer any more.
   offers: {
     "@type": "Offer",
     price: "0",
     priceCurrency: "EUR",
-    availability: "https://schema.org/InStock",
+    availability: "https://schema.org/SoldOut",
     validFrom: "2025-01-01T00:00:00+02:00",
     url: "https://sinceai.ai/hackathon",
   },

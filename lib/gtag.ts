@@ -5,6 +5,10 @@ export const ANALYTICS_EVENTS = {
   DISCORD_JOIN_CLICK: "discord_join_click",
   TELEGRAM_JOIN_CLICK: "telegram_join_click",
   REGISTER_CLICK: "register_click",
+  /** A participant opens sinceai.app from the Hackathon 2026 recap (photos, feedback, next steps). */
+  PORTAL_SIGN_IN_CLICK: "portal_sign_in_click",
+  /** Pre-registration for Since AI 2027 in sinceai.app. */
+  PREREGISTER_2027_CLICK: "preregister_2027_click",
 } as const;
 
 export type AnalyticsEvent =

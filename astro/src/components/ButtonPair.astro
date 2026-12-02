@@ -1,0 +1,33 @@
+---
+/** Port of components/ui/ButtonPair.tsx: primary white + ghost border CTA pair. */
+interface Props {
+  primaryLabel: string;
+  primaryHref: string;
+  secondaryLabel: string;
+  secondaryHref: string;
+  class?: string;
+  primaryAnalyticsEvent?: string;
+  secondaryAnalyticsEvent?: string;
+}
+const { primaryLabel, primaryHref, secondaryLabel, secondaryHref, class: className, primaryAnalyticsEvent, secondaryAnalyticsEvent } = Astro.props;
+const external = (href: string) => (href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {});
+---
+
+<div class={`flex flex-col sm:flex-row gap-3 ${className ?? ""}`}>
+  <a
+    href={primaryHref}
+    {...external(primaryHref)}
+    data-analytics-event={primaryAnalyticsEvent}
+    class="inline-flex items-center justify-center px-8 py-4 text-base font-semibold text-black bg-white rounded-none transition-all duration-300 hover:bg-neutral-100"
+  >
+    {primaryLabel}
+  </a>
+  <a
+    href={secondaryHref}
+    {...external(secondaryHref)}
+    data-analytics-event={secondaryAnalyticsEvent}
+    class="inline-flex items-center justify-center px-8 py-4 text-base font-semibold text-white rounded-none transition-colors duration-300 border border-white/20 hover:border-white"
+  >
+    {secondaryLabel}
+  </a>
+</div>

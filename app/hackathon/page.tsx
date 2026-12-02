@@ -5,7 +5,6 @@ import SmoothScroll from "@/components/smoothScroll";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import StructuredData from "@/components/StructuredData";
-import { HackathonCountdown } from "@/components/HackathonCountdown";
 import { PartnerMarquee } from "@/components/PartnerMarquee";
 import { FadeIn, FadeInView } from "@/components/motion-primitives/fade-in";
 import {
@@ -14,20 +13,24 @@ import {
   StatBand,
   PartnerLogoGrid,
   FaqAccordion,
-  StickyApplyBar,
+  Recap2026,
 } from "@/components/sections/hackathon";
 import { TrackedLink } from "@/components/analytics/TrackedLink";
+import { ANALYTICS_EVENTS } from "@/lib/gtag";
 import ORG from "@/lib/org";
 import { AWARDS_HREF, COMPUTING_HREF, OVERALL_WINNER_STATEMENT } from "@/lib/hackathon-2026";
 import {
   HACKATHON_2026_CHALLENGE_LIST,
   HACKATHON_2026_PARTNERS,
+  HACKATHON_2026_RECAP,
   MLH_2027,
   UPCOMING_EVENT_2026,
-  VOLUNTEER_2026,
 } from "@/lib/sinceai";
 
-const APPLY_URL = "https://sinceai.app/sign-up";
+// The event has concluded (6–8 Nov 2026): no registration CTAs or countdown. Participants go to the
+// authenticated platform; new visitors to the 2027 pre-registration.
+const PORTAL_URL = HACKATHON_2026_RECAP.participantPortalHref;
+const PREREGISTER_URL = HACKATHON_2026_RECAP.preregistration2027Href;
 
 // ── Schemas ────────────────────────────────────────────────────────────────
 
@@ -43,11 +46,11 @@ const breadcrumbSchema = {
 const hackathonFaqs = [
   {
     q: "What is Since AI Hackathon?",
-    a: "Since AI Hackathon is the flagship annual event of Since AI — a global execution-focused AI innovation ecosystem based in Turku, Finland. The 2026 edition is a Major League Hacking (MLH) 2027 Season Member Event. Builders from across the world gather for a weekend-long AI hackathon, 6–8 November, to solve real company challenges and ship working AI products.",
+    a: "Since AI Hackathon is the flagship annual event of Since AI — a global execution-focused AI innovation ecosystem based in Turku, Finland. The 2026 edition was a Major League Hacking (MLH) 2027 Season Member Event. Builders from across the world gathered for a weekend-long AI hackathon, 6–8 November 2026, to solve real company challenges and ship working AI products.",
   },
   {
-    q: "When is Since AI Hackathon 2026?",
-    a: `Since AI Hackathon 2026 runs November 6–8, 2026 in Turku, Finland. Challenge summaries open in sinceai.app on Thursday 5 November at 15:00. Check-in, team formation and challenge selection open Friday 6 November at 15:00 at EduCity; team formation closes at 16:45, the opening ceremony starts at 17:00 and challenge selection closes at 17:30. Submissions close Sunday 8 November at 10:00, the closing ceremony starts at 13:15, each company challenge's top three teams are announced from 13:30, the finals start at 14:00 and the event ends around 15:30. Registration is open — apply at sinceai.app/sign-up.`,
+    q: "When was Since AI Hackathon 2026?",
+    a: "Since AI Hackathon 2026 took place 6–8 November 2026 in Turku, Finland, from check-in at EduCity on Friday 6 November at 15:00 to the closing on Sunday 8 November. The event has concluded. Participants: sign in to sinceai.app for your photos, feedback survey and next steps.",
   },
   {
     q: "Is Since AI Hackathon an official MLH event?",
@@ -66,8 +69,8 @@ const hackathonFaqs = [
     a: "Yes. Since AI Hackathon is free to attend for builders. Sponsorship and challenge partner opportunities are available for companies — see sinceai.ai/partners.",
   },
   {
-    q: "How do I register?",
-    a: `Registration for Since AI Hackathon 2026 is now open. Apply at sinceai.app/sign-up — free for all builders worldwide. Join our Discord (${ORG.social.discord.replace("https://", "")}) or Telegram (${ORG.social.telegram.replace("https://", "")}) to connect with other participants.`,
+    q: "Can I still register?",
+    a: `Registration for Since AI Hackathon 2026 is closed — the event has concluded. Pre-register for Since AI 2027 at ${PREREGISTER_URL.replace("https://", "")}, and join our Discord (${ORG.social.discord.replace("https://", "")}) or Telegram (${ORG.social.telegram.replace("https://", "")}) to stay in touch with the community.`,
   },
   {
     q: "What companies set challenges?",
@@ -88,12 +91,12 @@ const hackathonFaqs = [
     a: "Yes — AI-assisted development is permitted and encouraged, with any AI assistant, coding agent, model or platform. Teams stay responsible for their solution: understand and verify what you ship, be ready to explain it, disclose the main AI tools you used, and keep pre-existing work apart from what you build at the event. Licences and each challenge's rules and data restrictions still apply.",
   },
   {
-    q: "How do teams submit their projects?",
-    a: "In sinceai.app — the official submission platform, not Devpost — by Sunday 8 November 2026 at 10:00 (EET). Each team submits one entry with its project name, a one-sentence tagline, a description, the technologies it built with, a repository link, a YouTube demo video and its source code as a .zip, and accepts the challenge's IP terms in the app. A demo URL, a pitch deck and supporting documents are optional.",
+    q: "How did teams submit their projects?",
+    a: "In sinceai.app — the official submission platform, not Devpost — by Sunday 8 November 2026 at 10:00 (EET). Each team submitted one entry with its project name, a one-sentence tagline, a description, the technologies it built with, a repository link, a YouTube demo video and its source code as a .zip, and accepted the challenge's IP terms in the app. A demo URL, a pitch deck and supporting documents were optional.",
   },
   {
     q: "Which code of conduct applies?",
-    a: `Since AI's Code of Conduct (sinceai.ai/code-of-conduct) and the MLH Code of Conduct (${MLH_2027.codeOfConduct}) both apply to everyone at the event.`,
+    a: `Since AI's Code of Conduct (sinceai.ai/code-of-conduct) and the MLH Code of Conduct (${MLH_2027.codeOfConduct}) both applied to everyone at the event.`,
   },
 ];
 
@@ -110,6 +113,7 @@ const faqSchema = {
 // ── Content data ──────────────────────────────────────────────────────────
 
 const keyFacts = [
+  { label: "Status",         value: "Concluded — registration is closed" },
   { label: "Date",           value: UPCOMING_EVENT_2026.dateNote },
   { label: "Venues",         value: "EduCity (opening and closing), BioCity and Joki (building) — Turku, Finland" },
   { label: "Prize pool",     value: "€50,000+ in cash" },
@@ -117,7 +121,6 @@ const keyFacts = [
   { label: "Schedule",       value: "Fri 15:00 check-in · Fri 17:00 opening · Sun 10:00 submissions close · Sun 13:15 closing ceremony · Sun 14:00 finals · ends around 15:30" },
   { label: "Challenges",     value: `${HACKATHON_2026_PARTNERS.challengeTarget} company challenges` },
   { label: "Keynote",        value: HACKATHON_2026_PARTNERS.keynote },
-  { label: "Expected",       value: "1,000+ builders" },
   { label: "Participation",  value: "Free" },
   { label: "Open to",        value: "Builders worldwide — students and professionals" },
   { label: "MLH",            value: MLH_2027.label },
@@ -220,48 +223,44 @@ export default function HackathonPage() {
             </h1>
 
             <p className="text-2xl md:text-3xl font-bold tracking-tight text-white mb-6 leading-snug max-w-[720px]">
-              6–8 November. 1,000+ builders.{" "}
-              <span style={{ color: "var(--color-brand)" }}>€50,000+ in cash prizes.</span>
+              {HACKATHON_2026_RECAP.dateRange}, Turku.{" "}
+              <span style={{ color: "var(--color-brand)" }}>Thank you for building with us.</span>
             </p>
 
             <p className="text-sm text-white/75 mb-8 tracking-wide">
-              November 6–8, 2026 &nbsp;/&nbsp; Turku, Finland &nbsp;/&nbsp; 15 company challenges &nbsp;/&nbsp; Free to enter &nbsp;/&nbsp; Open to builders worldwide
+              November 6–8, 2026 &nbsp;/&nbsp; Turku, Finland &nbsp;/&nbsp; 15 company challenges &nbsp;/&nbsp; EduCity · BioCity · Joki
             </p>
 
-            <div className="w-full sm:w-fit mb-8">
-              <HackathonCountdown
-                startDate={UPCOMING_EVENT_2026.startDate}
-                endDate={UPCOMING_EVENT_2026.endDate}
-              />
-            </div>
-
-            <p className="text-sm text-white mb-8">
+            <p className="text-sm text-white mb-8" data-event-status>
               <span
-                className="inline-block w-1.5 h-1.5 rounded-full bg-green-500 mr-2 align-middle"
+                className="inline-block w-1.5 h-1.5 rounded-full bg-neutral-400 mr-2 align-middle"
                 aria-hidden="true"
               />
-              Registration is open — apply now
+              This event has concluded. Registration is closed.
             </p>
 
             <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3">
               <TrackedLink
-                href={APPLY_URL}
-                analyticsEvent="register_click"
-                className="inline-block bg-white text-black rounded-none px-6 py-3 font-semibold hover:bg-neutral-100 transition-colors cursor-pointer text-sm"
+                href={PORTAL_URL}
+                analyticsEvent={ANALYTICS_EVENTS.PORTAL_SIGN_IN_CLICK}
+                className="inline-flex min-h-12 items-center justify-center bg-white text-black rounded-none px-6 py-3 font-semibold hover:bg-neutral-100 transition-colors cursor-pointer text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
-                Apply now — free →
+                Participants: sign in to sinceai.app <span aria-hidden="true" className="ml-2">→</span>
+                <span className="sr-only"> (opens in a new tab)</span>
+              </TrackedLink>
+              <TrackedLink
+                href={PREREGISTER_URL}
+                analyticsEvent={ANALYTICS_EVENTS.PREREGISTER_2027_CLICK}
+                className="inline-flex min-h-12 items-center justify-center border border-white/20 text-white rounded-none px-6 py-3 font-semibold hover:border-white transition-colors cursor-pointer text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              >
+                Pre-register for Since AI 2027 <span aria-hidden="true" className="ml-2">→</span>
+                <span className="sr-only"> (opens in a new tab)</span>
               </TrackedLink>
               <Link
-                href="/hackathon-2026/guide"
-                className="inline-block border border-white/20 text-white rounded-none px-6 py-3 font-semibold hover:border-white transition-colors cursor-pointer text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                href="#recap"
+                className="inline-flex min-h-12 items-center justify-center border border-white/20 text-white rounded-none px-6 py-3 font-semibold hover:border-white transition-colors cursor-pointer text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
-                Hackathon 2026 guide <span aria-hidden="true">→</span>
-              </Link>
-              <Link
-                href="/partners"
-                className="inline-block border border-white/20 text-white rounded-none px-6 py-3 font-semibold hover:border-white transition-colors cursor-pointer text-sm"
-              >
-                Partner with us →
+                Read the recap
               </Link>
             </div>
           </FadeIn>
@@ -275,7 +274,10 @@ export default function HackathonPage() {
           </div>
         </section>
 
-        {/* ── SECTION 2: Stat band ─────────────────────────────── */}
+        {/* ── SECTION 2: Recap — what happened and where participants go next ── */}
+        <Recap2026 />
+
+        {/* ── SECTION 2b: Stat band ────────────────────────────── */}
         <FadeInView>
           <StatBand />
         </FadeInView>
@@ -322,11 +324,11 @@ export default function HackathonPage() {
               </div>
 
               <p className="text-sm text-neutral-400 leading-relaxed mt-8 max-w-2xl">
-                CSC / LUMI AI Factory gives eligible, pre-registered participants access to the LUMI
+                CSC / LUMI AI Factory gave eligible, pre-registered participants access to the LUMI
                 supercomputer and the Aitta inference service, with LUMI AI Factory experts on site. Using
-                it is optional; eligibility and the other tools are in the{" "}
+                it was optional; eligibility and the other tools are in the{" "}
                 <Link href={COMPUTING_HREF} className="text-white underline underline-offset-4 hover:text-neutral-300">
-                  Field Guide
+                  Field Guide archive
                 </Link>
                 .
               </p>
@@ -347,22 +349,6 @@ export default function HackathonPage() {
           <PartnerLogoGrid />
         </FadeInView>
 
-        {/* ── SECTION 6: Mid-page CTA ─────────────────────────── */}
-        <section className="py-16 px-6 border-t border-white/10">
-          <div className="mx-auto max-w-6xl flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
-            <p className="text-xl md:text-2xl font-bold tracking-tight text-white">
-              Free to enter. €50,000+ on the table.
-            </p>
-            <TrackedLink
-              href={APPLY_URL}
-              analyticsEvent="register_click"
-              className="shrink-0 inline-block bg-white text-black rounded-none px-6 py-3 font-semibold hover:bg-neutral-100 transition-colors cursor-pointer text-sm"
-            >
-              Apply now →
-            </TrackedLink>
-          </div>
-        </section>
-
         {/* ── SECTION 7: What is it ────────────────────────────── */}
         <FadeInView>
           <section className="py-24 px-6 border-t border-white/10">
@@ -381,11 +367,10 @@ export default function HackathonPage() {
                   by 100+ strategic, capital, and research partners.
                 </p>
                 <p>
-                  Teams form on Friday afternoon, select one of 15 company challenges in
-                  sinceai.app between 15:00 and 17:30, and ship by Sunday&apos;s 10:00 deadline.
-                  1,000+ builders are expected in 2026, with challenges set by{" "}
-                  {HACKATHON_2026_CHALLENGE_LIST}. Open to developers, researchers, and
-                  entrepreneurs worldwide.
+                  In 2026, teams formed on Friday afternoon, selected one of 15 company challenges in
+                  sinceai.app between 15:00 and 17:30, and shipped by Sunday&apos;s 10:00 deadline. The
+                  challenges were set by {HACKATHON_2026_CHALLENGE_LIST}. The event was open to
+                  developers, researchers, and entrepreneurs worldwide.
                 </p>
                 <p className="text-white font-semibold">
                   No mockups. Working demos first — a slide deck is optional, never a substitute.
@@ -442,10 +427,10 @@ export default function HackathonPage() {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
                 <div>
                   <p className="text-sm text-neutral-400 leading-relaxed mb-6">
-                    Since AI Hackathon 2026 takes place on the Turku science park campus. Friday&apos;s
-                    opening and Sunday&apos;s closing are at EduCity — the campus of Turku University of
-                    Applied Sciences (Turku AMK), Joukahaisenkatu 7, 20520 Turku. Teams build around the
-                    clock next door at BioCity and Joki. The Hackathon 2026 guide has every room, map and
+                    Since AI Hackathon 2026 took place on the Turku science park campus. Friday&apos;s
+                    opening and Sunday&apos;s closing were at EduCity — the campus of Turku University of
+                    Applied Sciences (Turku AMK), Joukahaisenkatu 7, 20520 Turku. Teams built around the
+                    clock next door at BioCity and Joki. The Field Guide archive keeps every room, map and
                     walking route.
                   </p>
                   <div className="flex flex-wrap gap-x-8 gap-y-2">
@@ -546,9 +531,11 @@ export default function HackathonPage() {
           </div>
         </section>
 
-        {/* ── SECTION 12: Registration ─────────────────────────── */}
+        {/* ── SECTION 12: Registration (closed) ──────────────────
+            id="registration" stays so existing links to /hackathon#registration still land here. */}
         <section
           id="registration"
+          aria-labelledby="registration-title"
           className="py-40 px-6 border-t border-white/10 border-b border-white/10"
           style={{ scrollMarginTop: "80px" }}
         >
@@ -556,55 +543,52 @@ export default function HackathonPage() {
             <p className="text-xs font-mono uppercase tracking-widest text-white/55 mb-3">
               {"// registrations"}
             </p>
-            <h2 className="text-4xl md:text-5xl font-bold tracking-tight text-white mb-6">
-              Registration is open.
+            <h2 id="registration-title" className="text-4xl md:text-5xl font-bold tracking-tight text-white mb-6">
+              Registration is closed.
             </h2>
             <p className="text-sm text-neutral-400 leading-relaxed max-w-[560px] mb-8">
-              Registration for Since AI Hackathon 2026 (November 6–8, Turku) is now open.
-              €50,000+ in cash prizes. Free to enter for all builders worldwide. Apply at
-              sinceai.app/sign-up and join our community channels to connect with other
-              participants before the event.
+              Since AI Hackathon 2026 has concluded. Participants find their photos, feedback survey and next
+              steps by signing in to sinceai.app. Everyone else: pre-register for Since AI 2027 and join the
+              community channels to hear what comes next.
             </p>
 
             <div className="flex flex-col sm:flex-row gap-3 mb-12">
               <TrackedLink
-                href={APPLY_URL}
-                analyticsEvent="register_click"
-                className="inline-block bg-white text-black rounded-none px-6 py-3 font-semibold hover:bg-neutral-100 transition-colors cursor-pointer text-sm"
+                href={PREREGISTER_URL}
+                analyticsEvent={ANALYTICS_EVENTS.PREREGISTER_2027_CLICK}
+                className="inline-flex min-h-12 items-center justify-center bg-white text-black rounded-none px-6 py-3 font-semibold hover:bg-neutral-100 transition-colors cursor-pointer text-sm"
               >
-                Apply now — free →
+                Pre-register for Since AI 2027 <span aria-hidden="true" className="ml-2">→</span>
+                <span className="sr-only"> (opens in a new tab)</span>
+              </TrackedLink>
+              <TrackedLink
+                href={PORTAL_URL}
+                analyticsEvent={ANALYTICS_EVENTS.PORTAL_SIGN_IN_CLICK}
+                className="inline-flex min-h-12 items-center justify-center border border-white/20 text-white rounded-none px-6 py-3 font-semibold hover:border-white transition-colors cursor-pointer text-sm"
+              >
+                Participant sign-in <span aria-hidden="true" className="ml-2">→</span>
+                <span className="sr-only"> (opens in a new tab)</span>
               </TrackedLink>
               <a
                 href={ORG.social.telegram}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-block border border-white/20 text-white rounded-none px-6 py-3 font-semibold hover:border-white transition-colors cursor-pointer text-sm"
+                className="inline-flex min-h-12 items-center justify-center border border-white/20 text-white rounded-none px-6 py-3 font-semibold hover:border-white transition-colors cursor-pointer text-sm"
               >
-                Join Telegram →
+                Join Telegram <span aria-hidden="true" className="ml-2">→</span>
+                <span className="sr-only"> (opens in a new tab)</span>
               </a>
             </div>
 
             <div className="border-t border-white/10 pt-6 space-y-3">
               <p className="text-sm text-neutral-400">
-                Setting a challenge or sponsoring?{" "}
+                Setting a challenge or sponsoring the next edition?{" "}
                 <Link
                   href="/partners"
                   className="text-neutral-400 hover:text-white transition-colors underline"
                 >
                   Partner with Since AI →
                 </Link>
-              </p>
-              <p className="text-sm text-neutral-400">
-                Want to help run the weekend in Turku?{" "}
-                <a
-                  href={VOLUNTEER_2026.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-11 items-center text-neutral-400 hover:text-white transition-colors underline sm:min-h-0"
-                  data-volunteer-cta
-                >
-                  {VOLUNTEER_2026.label} ↗<span className="sr-only"> (application form, opens in a new tab)</span>
-                </a>
               </p>
             </div>
           </div>
@@ -647,12 +631,8 @@ export default function HackathonPage() {
           </div>
         </section>
 
-        {/* Spacer so the sticky Apply bar never covers the footer's last row */}
         <Footer discordUrl={ORG.social.discord} />
-        <div aria-hidden="true" className="h-16" />
       </main>
-
-      <StickyApplyBar />
     </SmoothScroll>
   );
 }
