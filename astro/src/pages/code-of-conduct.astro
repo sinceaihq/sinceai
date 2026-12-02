@@ -7,8 +7,10 @@ const meta: PageMeta = {
   title: "Code of Conduct - Since AI Community Standards",
   description: "The Since AI Code of Conduct: our commitment to a safe, inclusive and welcoming community at hackathons, on Discord and in every Since AI space.",
   canonical: "https://sinceai.ai/code-of-conduct",
+  // The Next.js metadata sets robots { index, follow } (so no googlebot) and og locale en_US.
+  robots: "index, follow",
   keywords: ["Since AI code of conduct", "community guidelines", "AI community standards", "inclusive tech community", "harassment policy", "community safety"],
-  og: { title: "Code of Conduct — Since AI Community Standards", description: "Our commitment to a safe, inclusive, and welcoming environment for all Since AI community members." },
+  og: { locale: "en_US", title: "Code of Conduct — Since AI Community Standards", description: "Our commitment to a safe, inclusive, and welcoming environment for all Since AI community members." },
   twitter: { card: "summary", title: "Code of Conduct — Since AI Community Standards", description: "Our commitment to a safe, inclusive, and welcoming environment for all Since AI community members." },
 };
 ---

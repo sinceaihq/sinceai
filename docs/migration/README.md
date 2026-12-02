@@ -37,3 +37,5 @@ Recorded but not enforced: `Cache-Control` (the host decides), `Content-Type` ch
 the obsolete `X-XSS-Protection`. Enforced: `Content-Security-Policy`, `Strict-Transport-Security`,
 `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`,
 `Cross-Origin-Opener-Policy` and `X-Robots-Tag`.
+
+Release gates, budgets and the definition of done: [QUALITY-GATES.md](QUALITY-GATES.md) (#148).

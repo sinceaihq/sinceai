@@ -1,0 +1,309 @@
+---
+/** Port of app/about/page.tsx and its layout.tsx (text unchanged). */
+import BaseLayout from "../layouts/BaseLayout.astro";
+import FinalCta from "../components/FinalCta.astro";
+import Split from "../components/Split.astro";
+import type { PageMeta } from "../lib/meta";
+import { ORG } from "../../../lib/org";
+import { REACH, fmt, pct } from "../../../lib/reach";
+import { FIRST_EVENT, HACKATHON_2026_PARTNERS } from "../../../lib/sinceai";
+import { ANALYTICS_EVENTS } from "../../../lib/gtag";
+
+const title = "About Since AI — The Global AI Ecosystem from Finland";
+const description =
+  "Since AI ry is the Finnish nonprofit behind a global AI ecosystem, advancing AI education, practical skills and open collaboration for builders worldwide.";
+
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://sinceai.ai/" },
+    { "@type": "ListItem", position: 2, name: "About", item: "https://sinceai.ai/about" },
+  ],
+};
+
+const rikuSchema = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Riku Lauttia",
+  jobTitle: "Founder",
+  worksFor: { "@id": "https://sinceai.ai/#organization" },
+  url: "https://lauttia.ai",
+  sameAs: ["https://lauttia.ai", "https://www.linkedin.com/in/rikulauttia/", "https://github.com/rikulauttia"],
+  alumniOf: [
+    { "@type": "CollegeOrUniversity", name: "Aalto University" },
+    { "@type": "CollegeOrUniversity", name: "University of Turku" },
+  ],
+  knowsAbout: ["Artificial Intelligence", "Machine Learning", "Applied AI", "Strategic Partnerships", "Software Engineering"],
+};
+
+const inline = "text-white underline decoration-white/30 underline-offset-4 transition-colors hover:decoration-white";
+const link = "text-neutral-300 underline decoration-white/25 underline-offset-4 transition-colors hover:text-white hover:decoration-white";
+
+/**
+ * The story so far, in the order it happened. Every figure comes from the
+ * site's own sources (lib/sinceai.ts, lib/reach.ts, the /impact case studies).
+ * A body is text and links (the Next.js page holds JSX here; the words are the same).
+ */
+type Part = string | { href: string; text: string };
+const CHAPTERS: { when: string; where: string; title: string; body: Part[]; now?: boolean }[] = [
+  {
+    when: "2025",
+    where: "Finland",
+    title: "A nonprofit for learning AI by building it.",
+    body: [
+      `${ORG.legalName} is founded as a nonprofit association on a simple idea: people learn artificial intelligence fastest by building real projects, with the companies and researchers who need them.`,
+    ],
+  },
+  {
+    when: "21–23 Nov 2025",
+    where: `${FIRST_EVENT.locationName}, ${FIRST_EVENT.addressLocality}`,
+    title: `${FIRST_EVENT.attendance} builders. 72 hours. 30+ AI solutions.`,
+    body: [
+      "The first Since AI Hackathon. Teams take on challenges from partner companies — real problems with real data, not invented briefs — and present working software, not slides.",
+    ],
+  },
+  {
+    when: "After the weekend",
+    where: "In production",
+    title: "The demos kept going.",
+    body: [
+      "A maritime sound-signal detector built for Kongsberg gets eight weeks of production support and is deployed to vessel systems. A spare-part search built for Sandvik goes into production use, saving more than eight hours per search. That became the model: the strongest teams don't stop at the demo. ",
+      { href: "/impact", text: "Read the case studies" },
+    ],
+  },
+  {
+    when: "2026",
+    where: `${REACH.members.countries} countries`,
+    title: "The community goes global.",
+    body: [
+      `${fmt(REACH.members.total)} builders join the Since AI platform from ${REACH.members.countries} countries — ${pct(REACH.members.outsideFinland)} of them outside Finland. By ${REACH.asOfLabel}, ${fmt(REACH.applicants.total)} people from ${REACH.applicants.countries} countries have applied for the next hackathon.`,
+    ],
+  },
+  {
+    when: "6–8 Nov 2026",
+    where: "Turku, Finland",
+    title: "Since AI Hackathon 2026.",
+    now: true,
+    body: [
+      `6–8 November, 1,000+ builders and ${HACKATHON_2026_PARTNERS.challengeTarget} company challenges from ${HACKATHON_2026_PARTNERS.challengePartnersShort}, with €50,000+ in cash prizes, as an MLH 2027 Season Member Event. The best teams get eight weeks of production support. `,
+      { href: "/hackathon", text: "About the hackathon" },
+    ],
+  },
+  {
+    when: "Next",
+    where: "Everywhere",
+    title: "You.",
+    body: [
+      `Since AI grows the way it started: with builders who want to ship. Join ${ORG.stats.network} of them on Discord and Telegram, and on the platform where teams, challenges and events come together.`,
+    ],
+  },
+];
+
+const PRINCIPLES = [
+  {
+    title: "Learning by building.",
+    body: "Not content, networking or presentations alone. Students, researchers and developers learn AI by collaborating on real-world technology projects.",
+  },
+  {
+    title: "Open collaboration.",
+    body: "Programs run with universities, research groups, public institutions and technology partners, so people learn in contact with current practice and real problems.",
+  },
+  {
+    title: "Programs, not one-off events.",
+    body: "Hackathons, workshops and community initiatives connect. Builders keep developing through production support, community projects and research-to-practice work.",
+  },
+];
+
+const FACTS: [string, string][] = [
+  ["Legal entity", ORG.legalName],
+  ["Form", "Nonprofit association (aatteellinen yhdistys)"],
+  ["Business ID", "3593920-2"],
+  ["Founded", "2025, Finland"],
+  ["Headquarters", "Turku, Finland"],
+  ["Registered address", "Haukilahdenkatu 1 A 89, 02200 Espoo, Finland"],
+];
+
+const CONTACTS = [
+  { label: "General", email: "info@sinceai.fi" },
+  { label: "Partnerships", email: "partners@sinceai.fi" },
+  { label: "Builders", email: "builders@sinceai.fi" },
+  { label: "Press", email: "press@sinceai.fi" },
+];
+
+// From app/about/layout.tsx (rendered before the page's own blocks).
+const aboutPageSchema = {
+  "@context": "https://schema.org",
+  "@type": "AboutPage",
+  "@id": "https://sinceai.ai/about",
+  name: "About Since AI",
+  description:
+    "Since AI ry is the Finnish nonprofit behind a global AI ecosystem, advancing AI education, practical skills and open collaboration for builders worldwide.",
+  url: "https://sinceai.ai/about",
+  mainEntity: { "@id": "https://sinceai.ai/#organization" },
+};
+
+const meta: PageMeta = {
+  title,
+  description,
+  canonical: "https://sinceai.ai/about",
+  og: { title, description, url: "https://sinceai.ai/about", type: "website" },
+  twitter: { card: "summary_large_image", title, description },
+};
+---
+
+<BaseLayout meta={meta} schema={[aboutPageSchema, breadcrumbSchema, rikuSchema]}>
+  <main class="flex w-full flex-col overflow-x-clip bg-black">
+        <section aria-labelledby="about-title" class="hero-backdrop relative px-6 pt-36 pb-20 md:pt-44 md:pb-28">
+          <div class="relative mx-auto max-w-6xl">
+            <h1
+              id="about-title"
+              class="max-w-5xl font-bold tracking-tight text-white leading-[1.02] text-balance"
+              style={{ fontSize: "clamp(2.25rem, 4.6vw, 4.25rem)" }}
+            >
+              Most hackathons end with a pitch. Since AI was built for what happens next.
+            </h1>
+            <p class="mt-8 max-w-2xl text-base leading-relaxed text-neutral-300 text-pretty md:text-lg">
+              Since AI is a global AI ecosystem run by {ORG.legalName}, a Finnish nonprofit. We bring {ORG.stats.network}{" "}
+              builders in {ORG.stats.countries} countries together with leading companies, investors and researchers — and
+              stay with the strongest teams until what they build runs for real users.
+            </p>
+            <dl class="mt-12 flex flex-wrap gap-x-10 gap-y-3 border-t border-white/10 pt-6 text-sm">
+              {[
+                ["Headquarters", "Turku, Finland"],
+                ["Founded", "2025"],
+                ["Organisation", "Nonprofit association"],
+              ].map(([k, v]) => (
+                <div class="flex gap-2">
+                  <dt class="text-neutral-400">{k}</dt>
+                  <dd class="text-white">{v}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </section>
+
+        <section aria-labelledby="story-title" class="border-t border-white/10 px-6 py-24 md:py-32">
+          <div class="mx-auto max-w-6xl">
+            <h2 id="story-title" class="text-3xl font-bold tracking-tight text-white md:text-4xl">
+              The story so far
+            </h2>
+
+            <ol class="story relative mt-14 md:mt-20">
+              {CHAPTERS.map((c) => (
+                <li class="relative grid gap-x-16 pb-16 pl-10 last:pb-0 md:grid-cols-[13rem_1fr] md:pb-20 md:pl-0">
+                  <span aria-hidden="true" class={c.now ? "story-mark story-mark-now" : "story-mark"} />
+                  <p class="font-mono text-sm leading-6 md:text-right">
+                    <span class={c.now ? "text-(--color-brand)" : "text-white"}>{c.when}</span>
+                    <span class="block text-neutral-400">{c.where}</span>
+                  </p>
+                  <div class="mt-3 max-w-2xl md:mt-0">
+                    <h3 class="text-2xl font-bold tracking-tight text-white text-balance md:text-3xl">{c.title}</h3>
+                    <p class="mt-4 text-base leading-relaxed text-neutral-300 text-pretty">
+                      {c.body.map((part) => (typeof part === "string" ? part : <a href={part.href} class={inline}>{part.text}</a>))}
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+
+            <div class="mt-14 grid grid-cols-2 gap-3 pl-10 sm:flex sm:flex-wrap md:ml-[17rem] md:pl-0">
+              <a target="_blank" rel="noopener noreferrer"
+                href={ORG.social.discord}
+                data-analytics-event={ANALYTICS_EVENTS.DISCORD_JOIN_CLICK}
+                class="inline-flex min-h-12 items-center justify-center bg-white px-4 py-3 sm:px-7 text-sm font-semibold text-black transition-colors hover:bg-neutral-200"
+              >
+                Join on Discord <span aria-hidden="true" class="ml-2">→</span>
+                <span class="sr-only"> (opens in a new tab)</span>
+              </a>
+              <a target="_blank" rel="noopener noreferrer"
+                href={ORG.social.telegram}
+                data-analytics-event={ANALYTICS_EVENTS.TELEGRAM_JOIN_CLICK}
+                class="inline-flex min-h-12 items-center justify-center border border-white/20 px-4 py-3 sm:px-7 text-sm font-semibold text-white transition-colors hover:border-white"
+              >
+                Telegram
+                <span class="sr-only"> (opens in a new tab)</span>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <Split id="beliefs-title" title="How we carry out the mission">
+          <div class="divide-y divide-white/10 border-y border-white/10">
+            {PRINCIPLES.map((p) => (
+              <div class="grid gap-3 py-8 sm:grid-cols-[14rem_1fr] sm:gap-10">
+                <h3 class="text-lg font-semibold text-white">{p.title}</h3>
+                <p class="leading-relaxed text-neutral-300 text-pretty">{p.body}</p>
+              </div>
+            ))}
+          </div>
+        </Split>
+
+        <Split id="people-title" title="People">
+          <div class="max-w-2xl space-y-6 leading-relaxed text-neutral-300 text-pretty">
+            <p>
+              Since AI was founded by <strong class="font-semibold text-white">Riku Lauttia</strong>, an AI engineer and
+              entrepreneur, and is run by a team across partnerships, community, technology, production and finance.{" "}
+              <a href="/contact" class={link}>
+                Meet the team
+              </a>
+            </p>
+            <p>
+              It works with ecosystem partners worldwide, including Google for Developers, Antler, the University of Turku,
+              Aalto AI, Boost Turku and HankenAI — {ORG.stats.partners} partners and supporters in all. A formal advisory
+              board will be announced as Since AI expands.{" "}
+              <a href="/partners" class={link}>
+                All partners
+              </a>
+            </p>
+          </div>
+        </Split>
+
+        <Split id="nonprofit-mission-heading" sectionId="nonprofit-mission" title={ORG.mission.heading}>
+          <div class="max-w-2xl space-y-6 leading-relaxed text-neutral-300 text-pretty">
+            <p class="text-lg text-neutral-100">{ORG.mission.purpose}</p>
+            <p>{ORG.mission.programs}</p>
+            <p>{ORG.mission.notForProfit}</p>
+          </div>
+          <dl class="mt-12 grid gap-x-10 border-t border-white/10 sm:grid-cols-2">
+            {FACTS.map(([k, v]) => (
+              <div class="border-b border-white/10 py-4">
+                <dt class="text-sm text-neutral-400">{k}</dt>
+                <dd class="mt-1 text-white">{v}</dd>
+              </div>
+            ))}
+          </dl>
+          <p class="mt-6 flex flex-wrap gap-x-6 gap-y-3 text-sm">
+            <a href="/impact" class={link}>
+              Our numbers, with methodology
+            </a>
+            <a href="/code-of-conduct" class={link}>
+              Code of Conduct
+            </a>
+            <a href="/privacy" class={link}>
+              Privacy Policy
+            </a>
+            <a href="/terms" class={link}>
+              Terms of Service
+            </a>
+          </p>
+        </Split>
+
+        <Split id="contact-title" title="Contact">
+          <ul class="grid gap-x-10 border-t border-white/10 sm:grid-cols-2">
+            {CONTACTS.map((c) => (
+              <li class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b border-white/10 py-4">
+                <span class="text-sm text-neutral-400">{c.label}</span>
+                <a href={`mailto:${c.email}`} class={link}>
+                  {c.email}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </Split>
+
+        <FinalCta />
+      </main>
+
+</BaseLayout>
