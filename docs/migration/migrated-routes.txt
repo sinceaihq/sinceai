@@ -26,6 +26,9 @@
 /projects
 /turku
 
+# Hackathon 2026 recap (static; FAQ is native <details>, marquee and motion are CSS)
+/hackathon
+
 # Blog (posts: MDX rendered at build time with the site's own components)
 /blog
 /blog/feed.xml

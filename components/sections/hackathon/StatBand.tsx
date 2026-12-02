@@ -1,18 +1,11 @@
 import React from "react";
+import { HACKATHON_STATS as stats } from "@/lib/hackathon-page";
 
 /**
  * High-contrast stat band on the hackathon page, under the recap: the money, the
  * challenges, the price and the weekend. The prize numeral is the single
- * brand-pink moment on the page.
+ * brand-pink moment on the page. The figures live in lib/hackathon-page.ts.
  */
-
-// The event has concluded: only published facts, never an unconfirmed attendance figure.
-const stats = [
-  { value: "€50,000+", label: "// prize pool", desc: "In cash, across the company challenges and the overall win", brand: true },
-  { value: "15",      label: "// challenges", desc: "Company challenges from 15 named partners" },
-  { value: "Free",    label: "// entry",      desc: "No fee for any participant" },
-  { value: "6–8 Nov", label: "// 2026",       desc: "Friday to Sunday in Turku, Finland" },
-];
 
 export function StatBand() {
   return (

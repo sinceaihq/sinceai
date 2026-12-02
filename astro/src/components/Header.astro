@@ -26,7 +26,8 @@ const MORE_LINKS = [
   { label: "FAQ", href: "/faq" },
 ] as const;
 
-const pathname = Astro.url.pathname.replace(/\/$/, "") || "/";
+// Prerendered with build.format "file", a page's URL is /partners.html (or /index.html): compare the route.
+const pathname = Astro.url.pathname.replace(/(\/index)?\.html$/, "").replace(/\/$/, "") || "/";
 const isActive = (href: string) => pathname === href || (href !== "/" && pathname.startsWith(href + "/"));
 const focus = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-white";
 ---

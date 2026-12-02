@@ -1,0 +1,154 @@
+---
+/**
+ * Port of components/sections/hackathon/Recap2026.tsx (text unchanged): what happened, thanks, and
+ * where participants go next. Facts only from lib/sinceai.ts; participant workflows (photos, the
+ * feedback survey, next steps) stay in the authenticated platform, so this links to sinceai.app and
+ * never to a private album, storage folder or survey.
+ */
+import { ANALYTICS_EVENTS } from "../../../../lib/gtag";
+import { ORG } from "../../../../lib/org";
+import {
+  HACKATHON_2026_CHALLENGE_LIST,
+  HACKATHON_2026_HIGHLIGHT_PHOTOS,
+  HACKATHON_2026_PARTNERS,
+  HACKATHON_2026_RECAP,
+} from "../../../../lib/sinceai";
+
+const primaryButton =
+  "inline-flex min-h-12 items-center justify-center bg-white text-black rounded-none px-6 py-3 text-sm font-semibold hover:bg-neutral-100 transition-colors cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
+const ghostButton =
+  "inline-flex min-h-12 items-center justify-center border border-white/20 text-white rounded-none px-6 py-3 text-sm font-semibold hover:border-white transition-colors cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
+
+const photos = HACKATHON_2026_HIGHLIGHT_PHOTOS;
+const builders = ORG.contact.buildersEmail;
+---
+
+<section id="recap" aria-labelledby="recap-title" class="py-24 px-6 border-t border-white/10" style="scroll-margin-top:80px">
+  <div class="mx-auto max-w-6xl">
+    <p class="text-xs font-mono uppercase tracking-widest text-white/55 mb-3">
+      {`// recap · ${HACKATHON_2026_RECAP.dateRange}`}
+    </p>
+    <h2 id="recap-title" class="text-4xl md:text-5xl font-bold tracking-tight text-white mb-8 text-balance">
+      Thank you for building with us.
+    </h2>
+
+    <div class="text-sm md:text-base text-neutral-300 leading-relaxed max-w-[720px] space-y-4">
+      <p>
+        Since AI Hackathon 2026 took place on {HACKATHON_2026_RECAP.dateRange} in {HACKATHON_2026_RECAP.place}.
+        Builders came together on the Turku science park campus — EduCity, BioCity and Joki — to work on{" "}
+        {HACKATHON_2026_PARTNERS.challengeTarget} company challenges set by {HACKATHON_2026_CHALLENGE_LIST}.
+      </p>
+      <p>
+        Thank you to every builder, challenge partner, partner, judge, speaker and volunteer who made the
+        weekend happen.
+      </p>
+    </div>
+
+    {/*
+      PLACEHOLDER — approved highlight photos (pending media owner sign-off). The gallery renders only
+      once HACKATHON_2026_HIGHLIGHT_PHOTOS in lib/sinceai.ts has entries. Never link the private media
+      bank or a full album here: participants get their photos by signing in to sinceai.app.
+    */}
+    {
+      photos.length > 0 && (
+        <ul aria-label="Highlights from Since AI Hackathon 2026" class="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {photos.map((photo) => (
+            <li>
+              <figure class="m-0 border border-white/10">
+                <img
+                  src={photo.src}
+                  width={photo.width}
+                  height={photo.height}
+                  alt={photo.alt}
+                  loading="lazy"
+                  decoding="async"
+                  class="block h-auto w-full"
+                />
+                <figcaption class="px-4 py-3 text-xs text-neutral-400">Photo: {photo.credit}</figcaption>
+              </figure>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+
+    <ul class="mt-12 grid grid-cols-1 gap-4 md:grid-cols-2">
+      <li class="flex flex-col border border-white/10 p-6 sm:p-8" data-recap="participants">
+        <h3 class="text-2xl font-bold tracking-tight text-white mb-3">Participants</h3>
+        <p class="text-sm text-neutral-400 leading-relaxed mb-6">
+          Sign in to sinceai.app for your photos, feedback survey and next steps.
+        </p>
+        <div class="mt-auto">
+          <a
+            href={HACKATHON_2026_RECAP.participantPortalHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-analytics-event={ANALYTICS_EVENTS.PORTAL_SIGN_IN_CLICK}
+            class={primaryButton}
+          >
+            Sign in to sinceai.app <span aria-hidden="true" class="ml-2">→</span>
+            <span class="sr-only"> (opens in a new tab)</span>
+          </a>
+        </div>
+      </li>
+
+      <li class="flex flex-col border border-white/10 p-6 sm:p-8" data-recap="project-support">
+        <h3 class="text-2xl font-bold tracking-tight text-white mb-3">Project support</h3>
+        <p class="text-sm text-neutral-400 leading-relaxed mb-6">{HACKATHON_2026_RECAP.projectSupport}</p>
+        <div class="mt-auto">
+          <a href={`mailto:${builders}`} class={ghostButton}>{builders}</a>
+        </div>
+      </li>
+
+      <li class="flex flex-col border border-white/10 p-6 sm:p-8" data-recap="2027">
+        <h3 class="text-2xl font-bold tracking-tight text-white mb-3">Since AI 2027</h3>
+        <p class="text-sm text-neutral-400 leading-relaxed mb-6">
+          Missed this one, or ready for the next? Pre-register for Since AI 2027 in sinceai.app.
+        </p>
+        <div class="mt-auto">
+          <a
+            href={HACKATHON_2026_RECAP.preregistration2027Href}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-analytics-event={ANALYTICS_EVENTS.PREREGISTER_2027_CLICK}
+            class={ghostButton}
+          >
+            Pre-register for Since AI 2027 <span aria-hidden="true" class="ml-2">→</span>
+            <span class="sr-only"> (opens in a new tab)</span>
+          </a>
+        </div>
+      </li>
+
+      <li class="flex flex-col border border-white/10 p-6 sm:p-8" data-recap="community">
+        <h3 class="text-2xl font-bold tracking-tight text-white mb-3">Community</h3>
+        <p class="text-sm text-neutral-400 leading-relaxed mb-6">
+          Discord stays the home of the Since AI community: keep building, find teammates and hear what comes
+          next.
+        </p>
+        <div class="mt-auto">
+          <a
+            href={ORG.social.discord}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-analytics-event={ANALYTICS_EVENTS.DISCORD_JOIN_CLICK}
+            class={ghostButton}
+          >
+            Join Discord
+            <span class="sr-only"> (opens in a new tab)</span>
+          </a>
+        </div>
+      </li>
+    </ul>
+
+    <p class="mt-8 text-sm text-neutral-400 leading-relaxed">
+      The Hackathon 2026 Field Guide stays online as an archive of the weekend's schedule, venues and
+      resources.{" "}
+      <a
+        href="/hackathon-2026/guide"
+        class="inline-flex min-h-11 items-center text-white underline underline-offset-4 hover:text-neutral-300 sm:min-h-0"
+      >
+        Field Guide archive <span aria-hidden="true" class="ml-1">→</span>
+      </a>
+    </p>
+  </div>
+</section>

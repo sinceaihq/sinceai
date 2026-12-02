@@ -2,11 +2,8 @@ import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { PARTNERS, type Partner } from "@/lib/partners";
-import { HACKATHON_2026_PARTNERS } from "@/lib/sinceai";
-import { CHALLENGE_COMPANIES, NDA_LABEL, NDA_NOTE } from "@/lib/hackathon-2026";
-
-/** Challenge partners that run their own NDA process — labelled before builders choose (Tech guide v1.2 §3). */
-const NDA_COMPANIES = new Set(CHALLENGE_COMPANIES.filter((c) => c.ndaRequired).map((c) => c.name));
+import { NDA_LABEL, NDA_NOTE } from "@/lib/hackathon-2026";
+import { HACKATHON_NDA_COMPANIES as NDA_COMPANIES, HACKATHON_PARTNER_GROUPS as groups } from "@/lib/hackathon-page";
 
 /**
  * Partner logo grid for /hackathon.
@@ -16,7 +13,8 @@ const NDA_COMPANIES = new Set(CHALLENGE_COMPANIES.filter((c) => c.ndaRequired).m
  * the pitch on the page paid traffic lands on.
  *
  * Groups are curated by hand rather than reused from the tier fields, because
- * the hackathon story is "who sets the challenges" rather than "who backs us".
+ * the hackathon story is "who sets the challenges" rather than "who backs us"
+ * (lib/hackathon-page.ts).
  */
 
 function byName(name: string): Partner {
@@ -24,47 +22,6 @@ function byName(name: string): Partner {
   if (!partner) throw new Error(`PartnerLogoGrid: unknown partner "${name}"`);
   return partner;
 }
-
-const groups: {
-  label: string;
-  names: readonly string[];
-  boxClass: string;
-  sizes: string;
-  note?: string;
-}[] = [
-  {
-    label: `Challenge partners · ${HACKATHON_2026_PARTNERS.challengeTarget} company challenges`,
-    names: HACKATHON_2026_PARTNERS.challengePartners,
-    boxClass: "w-32 h-12 sm:w-36 sm:h-14 lg:w-40 lg:h-16",
-    sizes: "(max-width: 640px) 128px, (max-width: 1024px) 144px, 160px",
-    note: HACKATHON_2026_PARTNERS.prizes,
-  },
-  {
-    // Solita and BearingPoint also mentor builders. Not a stand list — see the Field Guide's stand plan.
-    label: "Visibility & technology partners",
-    names: ["Red Hat", "Solita", "BearingPoint", "Pruna AI", "LUMI AI Factory", "Major League Hacking"],
-    boxClass: "w-28 h-10 sm:w-32 sm:h-11 lg:w-36 lg:h-12",
-    sizes: "(max-width: 640px) 112px, (max-width: 1024px) 128px, 144px",
-  },
-  {
-    label: "Tech partners",
-    names: ["ElevenLabs", "Lovable", "n8n", "Featherless.ai"],
-    boxClass: "w-28 h-10 sm:w-32 sm:h-11 lg:w-36 lg:h-12",
-    sizes: "(max-width: 640px) 112px, (max-width: 1024px) 128px, 144px",
-  },
-  {
-    label: "Funding partners",
-    names: ["Antler", "Tesi", "Icebreaker VC", "Inventure", "Wave Ventures", "Redstone VC", "MAKI VC"],
-    boxClass: "w-24 h-9 sm:w-28 sm:h-10 lg:w-32 lg:h-11",
-    sizes: "(max-width: 640px) 96px, (max-width: 1024px) 112px, 128px",
-  },
-  {
-    label: "Venue & ecosystem",
-    names: ["Turun Teknologiakiinteistöt", "University of Turku", "AI Finland", "Maria 01", "City of Turku", "Turku AMK"],
-    boxClass: "w-24 h-9 sm:w-28 sm:h-10 lg:w-32 lg:h-11",
-    sizes: "(max-width: 640px) 96px, (max-width: 1024px) 112px, 128px",
-  },
-];
 
 function LogoItem({
   partner,

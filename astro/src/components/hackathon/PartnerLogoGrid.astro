@@ -1,0 +1,73 @@
+---
+/**
+ * Port of components/sections/hackathon/PartnerLogoGrid.tsx: the partner logo grid at full colour,
+ * grouped as in the shared lib/hackathon-page.ts, with the NDA label on challenges that need one.
+ */
+import FillImage from "../FillImage.astro";
+import { PARTNERS, type Partner } from "../../../../lib/partners";
+import { NDA_LABEL, NDA_NOTE } from "../../../../lib/hackathon-2026/selection";
+import { HACKATHON_NDA_COMPANIES, HACKATHON_PARTNER_GROUPS as groups } from "../../../../lib/hackathon-page";
+
+function byName(name: string): Partner {
+  const partner = PARTNERS.find((p) => p.name === name);
+  if (!partner) throw new Error(`PartnerLogoGrid: unknown partner "${name}"`);
+  return partner;
+}
+---
+
+<section class="py-24 px-6 border-t border-white/10">
+  <div class="mx-auto max-w-6xl">
+    <p class="text-xs font-mono uppercase tracking-widest text-white/55 mb-3">{"// challenge partners"}</p>
+    <h2 class="text-4xl md:text-5xl font-bold tracking-tight text-white mb-4">Real problems from real companies.</h2>
+    <p class="text-sm text-neutral-400 leading-relaxed max-w-[640px] mb-14">
+      Since AI Hackathon 2026 is built for 15 company challenges, each set by a
+      company that actually needs it solved. Build something they can use — and
+      get in front of the people who do the hiring.
+    </p>
+
+    {
+      groups.map((group, i) => (
+        <div class={i > 0 ? "mt-14 pt-14 border-t border-white/5" : ""}>
+          <p class="text-xs font-mono uppercase tracking-widest text-white/55 mb-8">{group.label}</p>
+          <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-y-2 gap-x-2">
+            {group.names.map((name) => {
+              const partner = byName(name);
+              const nda = i === 0 && HACKATHON_NDA_COMPANIES.has(name);
+              return (
+                <a
+                  href={partner.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="group flex flex-col items-center justify-center gap-2 w-full py-3 sm:py-4"
+                  aria-label={`${partner.name} — Since AI Hackathon 2026 partner website${nda ? ` (${NDA_LABEL})` : ""}`}
+                  title={nda ? NDA_NOTE : undefined}
+                >
+                  {/* Fixed-size bounding box — every logo renders inside the same rectangle */}
+                  <div class={`relative flex-shrink-0 ${group.boxClass}`}>
+                    <FillImage
+                      src={partner.logo}
+                      alt={`${partner.name} logo — Since AI Hackathon 2026 partner`}
+                      class="object-contain object-center transition-transform duration-300"
+                    />
+                  </div>
+                  {nda && (
+                    <span class="border border-white/30 px-1.5 py-0.5 font-mono text-[11px] uppercase tracking-widest text-white/80">
+                      {NDA_LABEL}
+                    </span>
+                  )}
+                </a>
+              );
+            })}
+          </div>
+          {group.note && <p class="mt-4 text-sm text-neutral-400">{group.note}</p>}
+        </div>
+      ))
+    }
+
+    <div class="border-t border-white/10 pt-6 mt-14">
+      <a href="/partners" class="text-sm text-neutral-400 hover:text-white transition-colors">
+        Interested in setting a challenge or sponsoring? → sinceai.ai/partners
+      </a>
+    </div>
+  </div>
+</section>

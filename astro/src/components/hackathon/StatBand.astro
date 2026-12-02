@@ -1,0 +1,33 @@
+---
+/**
+ * Port of components/sections/hackathon/StatBand.tsx: the high-contrast stat band under the recap.
+ * The figures come from the shared lib/hackathon-page.ts.
+ */
+import { HACKATHON_STATS as stats } from "../../../../lib/hackathon-page";
+---
+
+<section class="py-16 px-6 border-t border-white/10">
+  <div class="mx-auto max-w-6xl">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
+      {
+        stats.map((stat) => (
+          <div class="border-l border-white/10 pl-6">
+            <p class="text-xs font-mono uppercase tracking-widest text-white/55 mb-2">{stat.label}</p>
+            <p
+              class="text-4xl md:text-5xl font-bold tracking-tight leading-none"
+              style={stat.brand ? "color:var(--color-brand)" : undefined}
+            >
+              <span class={stat.brand ? "" : "text-white"}>{stat.value}</span>
+            </p>
+            <p class="text-sm text-neutral-400 leading-relaxed mt-2 max-w-[180px]">{stat.desc}</p>
+          </div>
+        ))
+      }
+    </div>
+
+    <p class="text-xs font-mono uppercase tracking-widest text-white/55 mt-12 pt-6 border-t border-white/10">
+      MLH 2027 Season Member Event &nbsp;·&nbsp; EduCity · BioCity · Joki, Turku, Finland
+      &nbsp;·&nbsp; Open to builders worldwide
+    </p>
+  </div>
+</section>
