@@ -102,7 +102,7 @@ export default function EventsPage() {
                         rel="noopener noreferrer"
                         className="inline-flex items-center justify-center px-6 py-3 text-base font-semibold text-white border border-white/20 rounded-none hover:bg-white/5 transition-all duration-300 group"
                       >
-                        Pre-register for Since AI 2027 · {NEXT_EVENT_2027.dateRange}
+                        Pre-register for Since AI 2027 · <span className="whitespace-nowrap">{NEXT_EVENT_2027.dateRange}</span>
                         <ExternalLink className="w-4 h-4 ml-2" aria-hidden="true" />
                         <span className="sr-only"> (opens in a new tab)</span>
                       </a>

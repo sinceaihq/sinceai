@@ -103,7 +103,7 @@ export const HACKATHON_2026_RECAP = {
 /**
  * Since AI Hackathon 2027 (#134): the dates are confirmed by the organiser (29 Nov 2026) — Friday
  * 15 to Sunday 17 October 2027, Turku, Finland. Venue, opening and closing times, schedule, partners,
- * prizes and capacity are NOT confirmed: never add them here until they are. Dates are local calendar
+ * and capacity are NOT confirmed: never add them here until they are. The cash prize minimum is (2 Dec 2026). Dates are local calendar
  * dates in Europe/Helsinki, kept as dates (no clock time, no UTC conversion).
  */
 export const NEXT_EVENT_2027 = {
@@ -119,6 +119,13 @@ export const NEXT_EVENT_2027 = {
   /** The existing platform event; pre-registration, not a ticket or an accepted application. */
   preregistrationHref: "https://sinceai.app/events/since-ai-2027",
   dateStatus: "confirmed" as const,
+  /**
+   * Organiser decision of 2 Dec 2026 (#575): at least EUR 50,000 in cash prizes. This is the
+   * organiser's commitment, which may be raised later; it is not a statement about funds received
+   * or about any one sponsor's payment. Public copy says "€50,000 in cash prizes".
+   */
+  cashPrizeMinimumEur: 50_000,
+  cashPrizes: "€50,000 in cash prizes",
 } as const;
 
 /** All-day calendar boundaries for NEXT_EVENT_2027: DTEND is exclusive (the day after the last day). */

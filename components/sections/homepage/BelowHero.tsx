@@ -78,7 +78,7 @@ function HackathonFeature() {
             </TrackedLink>
           </div>
           <p className="mt-4 text-sm text-neutral-400" data-next-event>
-            Next: {NEXT_EVENT_2027.name}, {NEXT_EVENT_2027.dateRange}, {NEXT_EVENT_2027.place}.
+            Next: {NEXT_EVENT_2027.name}, <span className="whitespace-nowrap">{NEXT_EVENT_2027.dateRange}</span>, {NEXT_EVENT_2027.place}. {NEXT_EVENT_2027.cashPrizes}.
           </p>
         </div>
         <figure className="relative m-0 aspect-[4/3] overflow-hidden border border-white/10">

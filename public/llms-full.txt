@@ -118,7 +118,7 @@ Since AI's flagship launch event brought together 260 AI builders to collaborate
 - **Finalists**: participant vote Sun 10:00–12:00 (20 comparisons per builder); the five highest-ranked projects from five different company challenges present in the finals
 - **Participants**: sign in to https://sinceai.app/dashboard for photos, the feedback survey and next steps
 - **Project support**: selected top teams get two months of development and commercialisation mentoring, counted from their first kickoff meeting; every participant may ask for project support at builders@sinceai.fi
-- **Next edition**: Since AI Hackathon 2027, 15–17 October 2027 in Turku, Finland (venue, schedule, partners and prizes not yet announced). Pre-register at https://sinceai.app/events/since-ai-2027
+- **Next edition**: Since AI Hackathon 2027, 15–17 October 2027 in Turku, Finland, with €50,000 in cash prizes (venue, schedule and partners not yet announced). Pre-register at https://sinceai.app/events/since-ai-2027
 - **Updates**: https://luma.com/sinceai
 
 ## Production Deployment Examples
@@ -260,7 +260,7 @@ A: Winning projects receive 8+ weeks of production support including architectur
 A: Join our Discord at https://discord.gg/vMWdrVUPws. Membership is free and open to anyone interested in AI.
 
 **Q: When is the next hackathon?**
-A: Since AI Hackathon 2026 took place November 6–8, 2026 in Turku, Finland and has concluded. The next edition, Since AI Hackathon 2027, is on 15–17 October 2027 in Turku, Finland; pre-register at https://sinceai.app/events/since-ai-2027.
+A: Since AI Hackathon 2026 took place November 6–8, 2026 in Turku, Finland and has concluded. The next edition, Since AI Hackathon 2027, is on 15–17 October 2027 in Turku, Finland, with €50,000 in cash prizes; pre-register at https://sinceai.app/events/since-ai-2027.
 
 **Q: How can companies partner with Since AI?**
 A: Contact aarne.ollila@sinceai.fi for end-to-end innovation partnerships including challenge ideation, hackathon sponsorship, and production support.
