@@ -1,21 +1,71 @@
 ---
 /**
- * A lucide icon with exactly the markup the Next.js site renders (lucide-react), produced at build
- * time on the server: no React reaches the browser. Add an icon to ICONS before using it.
+ * An icon with exactly the markup the Next.js site renders (lucide-react, and the two react-icons
+ * brand marks the homepage uses), produced at build time on the server: no React reaches the
+ * browser. Add an icon to ICONS before using it.
  */
-import { createElement } from "react";
+import { createElement, type ComponentType } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Calendar, ChevronRight, Clock, Download, ExternalLink, Mail, MapPin, Search } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  ArrowUpRight,
+  Calendar,
+  ChevronRight,
+  Clock,
+  Download,
+  ExternalLink,
+  Github,
+  GraduationCap,
+  Landmark,
+  Linkedin,
+  Mail,
+  MapPin,
+  Search,
+  Twitter,
+  Youtube,
+} from "lucide-react";
+import { FaDiscord, FaTelegramPlane } from "react-icons/fa";
 
-const ICONS = { ArrowLeft, ArrowRight, ArrowUpRight, Calendar, ChevronRight, Clock, Download, ExternalLink, Mail, MapPin, Search } as const;
+const ICONS = {
+  ArrowLeft,
+  ArrowRight,
+  ArrowUpRight,
+  Calendar,
+  ChevronRight,
+  Clock,
+  Download,
+  ExternalLink,
+  FaDiscord,
+  FaTelegramPlane,
+  Github,
+  GraduationCap,
+  Landmark,
+  Linkedin,
+  Mail,
+  MapPin,
+  Search,
+  Twitter,
+  Youtube,
+} as const;
 export type IconName = keyof typeof ICONS;
 
 interface Props {
   name: IconName;
   class?: string;
+  /** lucide `size` (width and height). */
+  size?: number;
+  /** lucide `strokeWidth`. */
+  strokeWidth?: number;
+  "aria-hidden"?: "true";
 }
-const { name, class: className } = Astro.props;
-const svg = renderToStaticMarkup(createElement(ICONS[name], { className }));
+const { name, class: className, size, strokeWidth, "aria-hidden": ariaHidden } = Astro.props;
+// Only the props the Next.js call site passes, so the attributes come out the same.
+const props: Record<string, unknown> = { className };
+if (size !== undefined) props.size = size;
+if (strokeWidth !== undefined) props.strokeWidth = strokeWidth;
+if (ariaHidden) props["aria-hidden"] = ariaHidden;
+const svg = renderToStaticMarkup(createElement(ICONS[name] as ComponentType<Record<string, unknown>>, props));
 ---
 
 <Fragment set:html={svg} />

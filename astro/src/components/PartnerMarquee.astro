@@ -1,0 +1,210 @@
+---
+/**
+ * Port of components/PartnerMarquee.tsx (+ PartnerMarquee.module.css): the infinite partner logo
+ * scroll. Pure CSS animation, no JavaScript; under reduced motion it is a static, scrollable row.
+ * Roster: every Strategic Partner (tier 1) plus selected capital partners, from lib/partners.ts.
+ */
+import { PARTNERS, tier1Partners, type Partner } from "../../../lib/partners";
+
+interface Props {
+  colorful?: boolean;
+  label?: string;
+}
+const { colorful = false, label = "// backed by" } = Astro.props;
+
+/** Capital partners that must appear in the homepage marquee in addition to Strategic Partners. */
+const extraMarqueeNames = ["Antler", "Tesi", "Icebreaker VC", "Inventure", "Wave Ventures", "Redstone VC", "MAKI VC"] as const;
+const excludedFromMarquee = new Set(["AI Finland", "Shift"]);
+
+function byName(name: string): Partner {
+  const partner = PARTNERS.find((p) => p.name === name);
+  if (!partner) throw new Error(`PartnerMarquee: unknown partner "${name}"`);
+  return partner;
+}
+
+const logos: { name: string; src: string; href: string; loading: "lazy" | "eager" }[] = [];
+const seen = new Set<string>();
+for (const partner of [...tier1Partners, ...extraMarqueeNames.map(byName)]) {
+  if (excludedFromMarquee.has(partner.name) || seen.has(partner.name)) continue;
+  seen.add(partner.name);
+  logos.push({ name: partner.name, src: partner.logo, href: partner.url, loading: logos.length < 3 ? "eager" : "lazy" });
+}
+---
+
+<div class:list={["marqueeContainer", { colorful }]}>
+  <span class="marqueeLabel">{label}</span>
+
+  <div class="marqueeTrackWrapper">
+    <div class="marqueeTrack">
+      {/* Set A — accessible, read by screen readers */}
+      <div class="logoSet">
+        {
+          logos.map((logo) => (
+            <a href={logo.href} target="_blank" rel="noopener noreferrer" class="logoItem" aria-label={`${logo.name} — Since AI partner`}>
+              <img src={logo.src} alt={`${logo.name} logo — Since AI partner`} loading={logo.loading} width="120" height="40" />
+            </a>
+          ))
+        }
+      </div>
+      {/* Set B — visual duplicate for seamless loop, hidden from AT */}
+      <div class="logoSet" aria-hidden="true">
+        {
+          logos.map((logo) => (
+            <a href={logo.href} target="_blank" rel="noopener noreferrer" class="logoItem" aria-label={`${logo.name} — Since AI partner`} tabindex="-1">
+              <img src={logo.src} alt={`${logo.name} logo — Since AI partner`} loading={logo.loading} width="120" height="40" />
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  /* Same rules as components/PartnerMarquee.module.css (see there for the seam and GPU-layer notes). */
+  .marqueeContainer {
+    position: relative;
+    isolation: isolate;
+    contain: paint layout;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    border-top: 0.5px solid var(--color-border);
+    padding: 1.25rem 0;
+    overflow: hidden;
+    width: 100%;
+  }
+  .marqueeLabel {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--color-fg-subtle);
+    letter-spacing: 0.05em;
+    text-transform: lowercase;
+    flex-shrink: 0;
+    padding-left: max(1.25rem, env(safe-area-inset-left));
+    white-space: nowrap;
+  }
+  @media (max-width: 480px) {
+    .marqueeLabel {
+      display: none;
+    }
+    .marqueeContainer {
+      padding-left: 0;
+    }
+  }
+  .marqueeTrackWrapper {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    mask-image: linear-gradient(to right, transparent 0%, #000 6%, #000 94%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 6%, #000 94%, transparent 100%);
+  }
+  .marqueeTrack {
+    display: inline-flex;
+    align-items: center;
+    will-change: transform;
+    transform: translateZ(0);
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    animation: marqueeScroll 40s linear infinite;
+  }
+  .marqueeTrack:hover {
+    animation-play-state: paused;
+  }
+  @keyframes marqueeScroll {
+    from {
+      transform: translate3d(0, 0, 0);
+    }
+    to {
+      transform: translate3d(-50%, 0, 0);
+    }
+  }
+  .logoSet {
+    display: flex;
+    align-items: center;
+    gap: 2.5rem;
+    padding-right: 2.5rem;
+    flex-shrink: 0;
+  }
+  @media (min-width: 768px) {
+    .logoSet {
+      gap: 3.5rem;
+      padding-right: 3.5rem;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .marqueeTrack {
+      animation: none;
+      transform: none;
+      will-change: auto;
+    }
+    .marqueeTrackWrapper {
+      overflow-x: auto;
+      mask-image: none;
+      -webkit-mask-image: none;
+      scrollbar-width: none;
+    }
+    .marqueeTrackWrapper::-webkit-scrollbar {
+      display: none;
+    }
+  }
+  .logoItem {
+    width: 80px;
+    height: 32px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0.45;
+    transition: opacity 0.25s ease;
+  }
+  @media (min-width: 640px) {
+    .logoItem {
+      width: 100px;
+      height: 36px;
+    }
+  }
+  @media (min-width: 1024px) {
+    .logoItem {
+      width: 120px;
+      height: 40px;
+    }
+  }
+  .logoItem:hover {
+    opacity: 1;
+  }
+  .logoItem img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    filter: grayscale(100%);
+    transition: filter 0.25s ease;
+  }
+  .logoItem:hover img {
+    filter: grayscale(0%);
+  }
+  .colorful .logoItem {
+    width: 100px;
+    height: 36px;
+    opacity: 1;
+  }
+  @media (min-width: 640px) {
+    .colorful .logoItem {
+      width: 120px;
+      height: 42px;
+    }
+  }
+  @media (min-width: 1024px) {
+    .colorful .logoItem {
+      width: 140px;
+      height: 48px;
+    }
+  }
+  .colorful .logoItem img {
+    filter: none;
+  }
+  .colorful .logoItem:hover img {
+    filter: brightness(1.15);
+  }
+</style>

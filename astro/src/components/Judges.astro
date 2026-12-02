@@ -1,0 +1,134 @@
+---
+/**
+ * Port of components/sections/hackathon/Judges.tsx: "Meet the judges", the six-judge panel of the
+ * Sunday finals, from the shared lib/judges.ts.
+ */
+import FillImage from "./FillImage.astro";
+import Icon, { type IconName } from "./Icon.astro";
+import { initials, JUDGE_PANEL_SIZE, judges, profileLabel, type Judge, type JudgeProfileKind } from "../../../lib/judges";
+
+const focusRing = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
+
+const PROFILE_ICON: Record<JudgeProfileKind, IconName> = {
+  linkedin: "Linkedin",
+  university: "Landmark",
+  scholar: "GraduationCap",
+};
+
+/**
+ * Grid placement that never leaves a lone card at the left of a row: two per row on tablets
+ * (a 4-column grid) and three per row from laptops up (a 6-column grid), each card spanning
+ * two columns, with a short last row centred.
+ */
+function cellClass(index: number, total: number): string {
+  const classes = ["sm:col-span-2"];
+  const centredOnTablet = total % 2 === 1 && index === total - 1;
+  if (centredOnTablet) classes.push("sm:col-start-2");
+  if (total % 3 === 2 && index === total - 2) classes.push("lg:col-start-2");
+  else if (total % 3 === 1 && index === total - 1) classes.push("lg:col-start-3");
+  else if (centredOnTablet) classes.push("lg:col-start-auto");
+  return classes.join(" ");
+}
+
+const open = Math.max(0, JUDGE_PANEL_SIZE - judges.length);
+const total = judges.length + open;
+const cards: { judge?: Judge; className: string }[] = [
+  ...judges.map((judge, i) => ({ judge, className: cellClass(i, total) })),
+  ...Array.from({ length: open }, (_, i) => ({ className: cellClass(judges.length + i, total) })),
+];
+const gridBg =
+  "absolute inset-0 bg-[linear-gradient(color-mix(in_srgb,var(--color-fg)_4%,transparent)_1px,transparent_1px),linear-gradient(90deg,color-mix(in_srgb,var(--color-fg)_4%,transparent)_1px,transparent_1px)] bg-[size:24px_24px]";
+const placeholder = (judge?: Judge) =>
+  `relative flex items-center justify-center overflow-hidden border-b border-white/10 bg-[radial-gradient(circle_at_50%_35%,var(--color-event-glow),transparent_70%)] ${judge ? "aspect-square" : "aspect-[5/2] sm:aspect-square"}`;
+---
+
+{
+  judges.length > 0 && (
+    <section aria-labelledby="judges-title" class="py-24 px-6 border-t border-white/10">
+      <div class="mx-auto max-w-6xl">
+        <p class="text-xs font-mono uppercase tracking-widest text-white/55 mb-3">{"// judging panel"}</p>
+        <h2 id="judges-title" class="text-3xl font-bold tracking-tight text-white">
+          Meet the judges.
+        </h2>
+        <p class="mt-4 mb-10 max-w-2xl text-sm text-neutral-400 leading-relaxed">
+          The judging panel selects the overall winner of Since AI Hackathon 2026 at the finals in Turku on Sunday 8 November.
+          Company challenges are evaluated separately, by each challenge company.
+        </p>
+
+        <ul class="grid grid-cols-1 gap-4 sm:grid-cols-4 lg:grid-cols-6">
+          {cards.map(({ judge, className }) =>
+            judge ? (
+              <li class={`group flex flex-col border border-white/10 transition-colors hover:border-white/20 ${className}`}>
+                {judge.portrait ? (
+                  <figure class="relative m-0 aspect-square overflow-hidden border-b border-white/10 bg-neutral-950">
+                    <FillImage
+                      src={judge.portrait.src}
+                      alt={judge.portrait.alt}
+                      class="object-cover grayscale transition-[filter] duration-500 group-hover:grayscale-0"
+                    />
+                    {judge.portrait.credit && (
+                      <figcaption class="absolute bottom-0 right-0 bg-black/70 px-2 py-1 text-[10px] leading-none text-white/80">
+                        {judge.portrait.credit}
+                      </figcaption>
+                    )}
+                  </figure>
+                ) : (
+                  <div aria-hidden="true" class={placeholder(judge)}>
+                    <div class={gridBg} />
+                    <span class="relative font-mono text-5xl font-bold tracking-tight text-white/80">{initials(judge.name)}</span>
+                  </div>
+                )}
+                <div class="flex flex-1 flex-col p-5">
+                  <h3 class="text-xl font-bold tracking-tight text-white">{judge.name}</h3>
+                  <p class="mt-1 text-sm text-neutral-300">{judge.title}</p>
+                  <a
+                    href={judge.organizationUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class={`mt-0.5 inline-flex min-h-8 items-center self-start text-sm text-neutral-400 underline decoration-white/25 underline-offset-4 transition-colors hover:text-white hover:decoration-white ${focusRing}`}
+                  >
+                    {judge.organization}<span aria-hidden="true" class="ml-1">↗</span><span class="sr-only"> (opens in a new tab)</span>
+                  </a>
+                  <p class="mt-4 text-sm text-neutral-400 leading-relaxed">{judge.bio}</p>
+                  <div class="mt-auto flex gap-2 pt-5">
+                    {judge.profiles.map((profile) => (
+                      <a
+                        href={profile.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`${profileLabel(judge, profile)} (opens in a new tab)`}
+                        title={profileLabel(judge, profile)}
+                        class={`inline-flex h-11 w-11 items-center justify-center border border-white/15 text-neutral-400 transition-colors hover:border-white hover:text-white ${focusRing}`}
+                      >
+                        <Icon name={PROFILE_ICON[profile.kind]} size={18} strokeWidth={1.5} aria-hidden="true" />
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              </li>
+            ) : (
+              <li class={`flex flex-col border border-dashed border-white/15 ${className}`}>
+                <div aria-hidden="true" class={placeholder()}>
+                  <div class={gridBg} />
+                  <span class="relative flex h-20 w-20 items-center justify-center rounded-full border border-dashed border-white/25 font-mono text-2xl text-white/55">
+                    ?
+                  </span>
+                </div>
+                <div class="flex flex-1 flex-col p-5">
+                  <h3 class="text-xl font-bold tracking-tight text-white">Judge to be announced</h3>
+                  <p class="mt-1 text-sm text-neutral-400 leading-relaxed">More judges will be announced soon.</p>
+                  <p class="mt-auto pt-5">
+                    <span class="inline-flex items-center gap-1.5 border border-white/15 px-2 py-0.5 font-mono text-[11px] uppercase tracking-widest text-neutral-400">
+                      <span aria-hidden="true" class="h-1.5 w-1.5 rounded-full bg-neutral-500" />
+                      Coming soon
+                    </span>
+                  </p>
+                </div>
+              </li>
+            ),
+          )}
+        </ul>
+      </div>
+    </section>
+  )
+}

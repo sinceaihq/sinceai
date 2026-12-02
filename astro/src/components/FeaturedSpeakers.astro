@@ -1,0 +1,140 @@
+---
+/**
+ * Port of components/sections/hackathon/FeaturedSpeakers.tsx (text unchanged). The speaker data lives
+ * in that component on the Next.js site (not in lib/), so it is ported with it: change both.
+ */
+import FillImage from "./FillImage.astro";
+import Icon, { type IconName } from "./Icon.astro";
+
+interface Talk {
+  type: "Keynote" | "Tech Talk";
+  title: string;
+  description: string;
+}
+
+interface Speaker {
+  name: string;
+  title: string;
+  company: string;
+  companyLogo?: string;
+  bio: string;
+  image: string;
+  talks: Talk[];
+  socials: { linkedin?: string; twitter?: string; github?: string; youtube?: string };
+}
+
+const speakers: Speaker[] = [
+  {
+    name: "Jason Mayes",
+    title: "Web AI Lead",
+    company: "Google",
+    companyLogo: "/assets/speakers/GoogleLogo.png",
+    bio: "Google's Web AI lead for client side AI with 15+ years at the company. Creator of the world's first Web AI Summit and author of Google's Web AI course enabling 100K+ developers. Represents teams including LiteRT.js, DeepMind (Gemma web models), Chrome, and TensorFlow.js.",
+    image: "/assets/speakers/JasonMayes.png",
+    talks: [
+      {
+        type: "Keynote",
+        title: "Client side Web AI Agents for the agentic internet of the future",
+        description:
+          "See how to use the latest generative AI models from Google that run entirely client side (no cloud) to perform agentic behaviors on any website — bringing privacy, low latency, offline capability, and zero inference costs.",
+      },
+      {
+        type: "Tech Talk",
+        title: "Vibing with Antigravity as a Senior Engineer for custom solutions",
+        description:
+          "Learn how seasoned engineers can use Antigravity and Gemini 3 to reach 100x productivity. Jason demonstrates Web AI solutions using LiteRT.js to create RAG systems with minimal effort while maintaining control.",
+      },
+    ],
+    socials: {
+      linkedin: "https://www.linkedin.com/in/WebAI/",
+      twitter: "https://twitter.com/jason_mayes",
+      github: "https://github.com/jasonmayes",
+      youtube: "https://www.youtube.com/jasonmayes",
+    },
+  },
+];
+
+const socialLinks = (s: Speaker["socials"]) =>
+  (
+    [
+      [s.linkedin, "Linkedin", "LinkedIn"],
+      [s.twitter, "Twitter", "X (Twitter)"],
+      [s.github, "Github", "GitHub"],
+      [s.youtube, "Youtube", "YouTube"],
+    ] as [string | undefined, IconName, string][]
+  ).filter(([href]) => href) as [string, IconName, string][];
+---
+
+<section class="py-24 px-6 border-t border-white/10">
+  <div class="mx-auto max-w-6xl">
+    <p class="text-xs font-mono uppercase tracking-widest text-white/55 mb-3">{"// featured speakers"}</p>
+    <h2 class="text-3xl font-bold tracking-tight text-white mb-10">Learn from the best in AI.</h2>
+
+    <div class="space-y-16">
+      {
+        speakers.map((speaker) => (
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+            {/* Image Column */}
+            <div class="lg:col-span-4 flex flex-col items-center lg:items-start">
+              <div class="relative w-48 h-48 sm:w-56 sm:h-56 lg:w-full lg:h-auto lg:aspect-square max-w-[280px]">
+                <FillImage src={speaker.image} alt={`${speaker.name} headshot`} class="object-cover grayscale" />
+              </div>
+
+              <div class="mt-4 flex items-center gap-1 lg:-ml-3">
+                {socialLinks(speaker.socials).map(([href, icon, label]) => (
+                  <a
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={label}
+                    class="inline-flex h-11 w-11 items-center justify-center text-white/55 hover:text-white transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
+                  >
+                    <Icon name={icon} size={18} strokeWidth={1.5} />
+                  </a>
+                ))}
+              </div>
+            </div>
+
+            {/* Content Column */}
+            <div class="lg:col-span-8">
+              <div class="mb-6">
+                <h3 class="text-3xl font-bold tracking-tight text-white">{speaker.name}</h3>
+                <div class="flex items-center gap-2 mt-2">
+                  <p class="text-sm text-neutral-400">{speaker.title}</p>
+
+                  {speaker.companyLogo && (
+                    <img
+                      alt={`${speaker.company} logo`}
+                      loading="lazy"
+                      width="45"
+                      height="18"
+                      decoding="async"
+                      data-nimg="1"
+                      class="object-contain"
+                      style="color:transparent"
+                      src={speaker.companyLogo}
+                    />
+                  )}
+                </div>
+              </div>
+
+              <p class="text-sm text-neutral-400 leading-relaxed mb-8">{speaker.bio}</p>
+
+              <div class="space-y-6">
+                {speaker.talks.map((talk) => (
+                  <div class="border-l border-white/10 pl-6">
+                    <p class="text-xs font-mono uppercase tracking-widest text-white/55 mb-2">
+                      {"// "}{talk.type}
+                    </p>
+                    <h4 class="text-base font-bold text-white mb-2 leading-snug">{talk.title}</h4>
+                    <p class="text-sm text-neutral-400 leading-relaxed">{talk.description}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

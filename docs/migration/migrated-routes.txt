@@ -1,6 +1,9 @@
 # Routes the Astro site already serves, checked by `npm run parity` (astro/scripts/parity.mjs)
 # against docs/migration/baseline/. Add a route here in the same PR that migrates it.
 
+# Home (static; the ecosystem map's hover labels and city tour are a small script)
+/
+
 # Legal pages (first slice)
 /privacy
 /terms

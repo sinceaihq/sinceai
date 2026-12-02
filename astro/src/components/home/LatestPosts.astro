@@ -1,0 +1,51 @@
+---
+/** Port of components/sections/homepage/LatestPosts.tsx: the three latest posts from the shared lib/blog.ts. */
+import SectionIntro from "./SectionIntro.astro";
+import { getLatestPosts } from "../../../../lib/blog";
+
+const latestPosts = getLatestPosts(3);
+
+const formatDate = (iso: string) =>
+  new Date(iso).toLocaleDateString("en-GB", { year: "numeric", month: "short", day: "numeric", timeZone: "UTC" });
+---
+
+<section aria-labelledby="home-blog-title" class="py-24 md:py-32 px-6 border-t border-white/10">
+  <div class="fade-in-view mx-auto max-w-6xl">
+    <SectionIntro
+      id="home-blog-title"
+      eyebrow="// from the blog"
+      title="Playbooks for builders."
+      lede="How to win an AI hackathon, form a team and ship a demo that works — from the Since AI community."
+    />
+    <ul class="mt-14 grid grid-cols-1 gap-4 md:grid-cols-3">
+      {
+        latestPosts.map((post) => (
+          <li>
+            <a
+              href={`/blog/${post.slug}`}
+              class="group flex h-full flex-col border border-white/10 p-7 transition-colors hover:border-white/25 hover:bg-white/[0.02] focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
+            >
+              <p class="text-xs font-mono uppercase tracking-widest text-white/55">{post.tags.slice(0, 2).join(" · ")}</p>
+              <h3 class="mt-4 text-xl font-bold tracking-tight text-white text-balance">{post.title}</h3>
+              <p class="mt-3 text-sm text-neutral-400 leading-relaxed">{post.excerpt}</p>
+              <p class="mt-auto flex items-center justify-between gap-4 pt-6 text-xs text-white/55">
+                <span>
+                  <time datetime={post.datePublished}>{formatDate(post.datePublished)}</time> · {post.readingTime} min read
+                </span>
+                <span aria-hidden="true" class="text-white transition-transform group-hover:translate-x-1">→</span>
+              </p>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="mt-8">
+      <a
+        href="/blog"
+        class="inline-flex min-h-11 items-center text-sm text-neutral-300 underline decoration-white/25 underline-offset-4 hover:text-white hover:decoration-white transition-colors"
+      >
+        All articles <span aria-hidden="true" class="ml-1">→</span>
+      </a>
+    </p>
+  </div>
+</section>
