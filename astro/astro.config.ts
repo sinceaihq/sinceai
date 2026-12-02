@@ -6,6 +6,8 @@ import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "astro/config";
 import { compile } from "@mdx-js/mdx";
 import { cloudflareHeadersFile, httpContract, REDIRECTS } from "./src/lib/http";
+import { OG_BLOG_HEIGHT, OG_BLOG_WIDTH, ogBlogCards } from "./src/lib/og-blog";
+import { writeOgBlogImages } from "./scripts/og-blog-images.mjs";
 import { DEFAULT_LOCALE, LOCALES } from "../locale/negotiate";
 
 /**
@@ -58,7 +60,12 @@ export default defineConfig({
     // dedupe: these always resolve from astro/node_modules, also when imported from repo-root files,
     // so the build does not depend on the root install and there is one React.
     resolve: {
-      alias: { "next/link": fileURLToPath(new URL("./src/lib/next-link-shim.ts", import.meta.url)) },
+      alias: {
+        "next/link": fileURLToPath(new URL("./src/lib/next-link-shim.ts", import.meta.url)),
+        // A file the build wrote to dist/client, read on the server: from disk (Node) or through the
+        // ASSETS binding (Cloudflare). Used by /api/og/blog.
+        "sinceai:static-asset": fileURLToPath(new URL(`./src/lib/static-asset.${target}.ts`, import.meta.url)),
+      },
       // clsx and tailwind-merge: imported by lib/utils.ts, which mdx-components.tsx uses (slugify).
       dedupe: ["react", "react-dom", "clsx", "tailwind-merge"],
     },
@@ -69,7 +76,7 @@ export default defineConfig({
     {
       name: "sinceai-host-files",
       hooks: {
-        "astro:build:done": ({ dir }) => {
+        "astro:build:done": async ({ dir, logger }) => {
           // Next.js serves app/favicon.ico at /favicon.ico; keep the URL.
           writeFileSync(new URL("favicon.ico", dir), readFileSync(new URL("../app/favicon.ico", import.meta.url)));
           // The Next.js public/_headers is copied in with publicDir: Cloudflare gets ours instead; the
@@ -79,6 +86,10 @@ export default defineConfig({
             rmSync(new URL("_headers", dir), { force: true });
             writeFileSync(new URL("../server/http-contract.json", dir), JSON.stringify(httpContract(), null, 2));
           }
+          // Blog share images (/api/og/blog?slug=…): every card rendered once, here, with build-only
+          // dependencies (satori, resvg); the endpoint serves the files (src/pages/api/og/blog.ts).
+          const n = await writeOgBlogImages(dir, ogBlogCards(), { width: OG_BLOG_WIDTH, height: OG_BLOG_HEIGHT });
+          logger.info(`${n} blog share images (_og/)`);
         },
       },
     },

@@ -42,4 +42,10 @@ npm test               # Node server and language unit tests (after a Node build
 - `src/lib/i18n-core.ts`, `src/lib/i18n.ts`, `src/i18n/` — languages (#149): registry (`draft`/`reviewed`), translated
   text, canonical/hreflang/sitemap rules. Read `../docs/migration/I18N-ROUTING.md` first.
 - `server/node.mjs` — Node server: exact redirects, static files, Astro handler, 404, headers.
+- `src/pages/api/og/blog.ts`, `src/lib/og-blog.ts`, `scripts/og-blog-images.mjs` — blog share images at
+  `/api/og/blog?slug=…` (port of `app/api/og/blog/route.tsx`). Every card (one per post in `lib/blog.ts`
+  plus the generic one) is rendered at build time with satori + resvg (devDependencies only) in Inter
+  from `app/fonts/` into `dist/client/_og/`; the endpoint maps the slug through an allowlist to one of
+  those files (unknown → generic) and reads it from disk (Node) or the ASSETS binding (Cloudflare),
+  via the `sinceai:static-asset` alias. `astro dev` has no `_og/` files: check the cards on a build.
 - `wrangler.jsonc` — candidate Worker name and 404 handling; no KV, no Images.
