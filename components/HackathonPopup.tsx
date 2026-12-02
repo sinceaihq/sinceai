@@ -6,8 +6,11 @@ import { useCallback, useEffect, useId, useState } from "react";
 import { X } from "lucide-react";
 import { trackEvent, ANALYTICS_EVENTS } from "@/lib/gtag";
 import { GUIDE_BASE_PATH } from "@/lib/hackathon-2026/route";
+import { HACKATHON_2026_RECAP } from "@/lib/sinceai";
 
-const STORAGE_KEY = "hackathon2026_popup_v1";
+/** v2: the post-event card. A new key, so visitors who closed the "Apply" card still see it once. */
+export const POPUP_STORAGE_KEY = "hackathon2026_popup_v2";
+const STORAGE_KEY = POPUP_STORAGE_KEY;
 const SNOOZE_MS = 7 * 24 * 60 * 60 * 1000;
 /** Show once the visitor has read this share of the page — or after a while on it. */
 const SCROLL_SHARE = 0.35;
@@ -31,8 +34,10 @@ function snooze() {
 }
 
 /**
- * The Hackathon 2026 announcement: a small card at the edge of the screen,
- * never a modal. It appears only after the visitor has engaged with the page
+ * The Hackathon 2026 wrap-up: the event has concluded, so the card thanks
+ * everyone and sends participants to sinceai.app (photos, feedback survey,
+ * next steps) and everyone else to the recap. A small card at the edge of the
+ * screen, never a modal. It appears only after the visitor has engaged with the page
  * (scrolled a third of it, or stayed a while), never blocks scrolling or
  * steals focus, closes with Escape, and stays away for a week once closed —
  * no intrusive interstitial on arrival (Google's page-experience guidance),
@@ -42,7 +47,7 @@ export function HackathonPopup() {
   const pathname = usePathname() ?? "";
   const titleId = useId();
   const [open, setOpen] = useState(false);
-  // The Field Guide is an operational tool, and /hackathon has its own Apply bar.
+  // The Field Guide has its own archive notice, and /hackathon is the recap itself.
   const suppressed = pathname.startsWith(GUIDE_BASE_PATH) || pathname === "/hackathon";
 
   const dismiss = useCallback(() => {
@@ -91,36 +96,38 @@ export function HackathonPopup() {
       <button
         type="button"
         onClick={dismiss}
-        aria-label="Close the Since AI Hackathon 2026 announcement"
+        aria-label="Close the Since AI Hackathon 2026 wrap-up"
         className="absolute top-2 right-2 inline-flex h-11 w-11 items-center justify-center text-neutral-400 transition-colors hover:text-white cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
       >
         <X size={18} strokeWidth={2} aria-hidden="true" />
       </button>
-      <p className="text-xs font-mono uppercase tracking-widest text-(--color-brand)">6–8 Nov 2026 · Turku, Finland</p>
+      <p className="text-xs font-mono uppercase tracking-widest text-(--color-brand)">Concluded · 6–8 Nov 2026 · Turku</p>
       <h2 id={titleId} className="mt-2 pr-8 text-xl font-bold tracking-tight text-white">
         Since AI Hackathon 2026
       </h2>
       <p className="mt-2 text-sm text-neutral-300 leading-relaxed">
-        1,000+ builders, real company challenges and €50,000+ in cash prizes — with 8 weeks of production support for the
-        strongest teams.
+        Thank you for building with us. Participants: sign in to sinceai.app for your photos, feedback survey and next
+        steps.
       </p>
       <div className="mt-4 flex gap-3">
-        <Link
-          href="https://sinceai.app/sign-up"
+        <a
+          href={HACKATHON_2026_RECAP.participantPortalHref}
+          target="_blank"
+          rel="noopener noreferrer"
           onClick={() => {
-            trackEvent(ANALYTICS_EVENTS.REGISTER_CLICK);
+            trackEvent(ANALYTICS_EVENTS.PORTAL_SIGN_IN_CLICK);
             dismiss();
           }}
-          className="inline-flex flex-1 items-center justify-center bg-white text-black rounded-none px-4 py-2.5 text-sm font-semibold hover:bg-neutral-100 transition-colors cursor-pointer"
+          className="inline-flex min-h-11 flex-1 items-center justify-center bg-white text-black rounded-none px-4 py-2.5 text-sm font-semibold hover:bg-neutral-100 transition-colors cursor-pointer"
         >
-          Apply →
-        </Link>
+          Sign in →<span className="sr-only"> to sinceai.app (opens in a new tab)</span>
+        </a>
         <Link
-          href="/hackathon"
+          href="/hackathon#recap"
           onClick={snooze}
-          className="inline-flex flex-1 items-center justify-center border border-white/20 text-white rounded-none px-4 py-2.5 text-sm font-semibold hover:border-white transition-colors cursor-pointer"
+          className="inline-flex min-h-11 flex-1 items-center justify-center border border-white/20 text-white rounded-none px-4 py-2.5 text-sm font-semibold hover:border-white transition-colors cursor-pointer"
         >
-          Learn more
+          Read the recap
         </Link>
       </div>
     </aside>

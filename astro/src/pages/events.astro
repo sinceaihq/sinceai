@@ -1,0 +1,266 @@
+---
+/** Port of app/events/page.tsx and its layout.tsx (text unchanged). */
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ButtonPair from "../components/ButtonPair.astro";
+import Icon from "../components/Icon.astro";
+import type { PageMeta } from "../lib/meta";
+import { ORG } from "../../../lib/org";
+import { COPY, FIRST_EVENT, LINKS } from "../../../lib/sinceai";
+import { getBreadcrumbSchema, getFirstEventSchema, getUpcoming2026EventSchema } from "../../../lib/schema";
+
+const meta: PageMeta = {
+  title: "Events — Since AI Hackathons & AI Builder Meetups",
+  description: `Hackathons and meetups for builders who ship. ${COPY.firstEventLineShort}. Next: Since AI Hackathon 2026, 6–8 November.`,
+  canonical: "https://sinceai.ai/events",
+  // The Next.js metadata sets robots { index, follow } (so no googlebot) and og locale en_US.
+  robots: "index, follow",
+  keywords: [
+    "Since AI hackathon",
+    "AI hackathon Turku",
+    "AI hackathon Finland",
+    "AI hackathon 2026",
+    "machine learning hackathon",
+    "AI events Finland",
+    "Turku tech events",
+    "Global AI events",
+  ],
+  og: { locale: "en_US",
+    title: "Events — Since AI Hackathons & AI Builder Meetups",
+    description: `Global execution-focused AI hackathons. ${FIRST_EVENT.attendance} builders at the inaugural event, 30+ projects shipped. Since AI Hackathon 2026: November 6–8, Turku.`,
+    url: "https://sinceai.ai/events",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Events — Since AI Hackathons & AI Builder Meetups",
+    description: `Global execution-focused AI hackathons. ${FIRST_EVENT.attendance} builders at the inaugural event, 30+ projects shipped. Since AI Hackathon 2026: November 6–8, Turku.`,
+  },
+};
+
+// From app/events/layout.tsx, in the same order.
+const firstEventSchema = getFirstEventSchema();
+const upcoming2026Schema = getUpcoming2026EventSchema();
+const breadcrumbSchema = getBreadcrumbSchema([
+  { name: "Home", url: ORG.baseUrl },
+  { name: "Events", url: `${ORG.baseUrl}/events` },
+]);
+const itemListSchema = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  name: "Since AI Hackathons",
+  description: "Past and upcoming AI hackathons organized by Since AI in Turku, Finland",
+  numberOfItems: 2,
+  itemListElement: [
+    { "@type": "ListItem", position: 1, item: upcoming2026Schema },
+    { "@type": "ListItem", position: 2, item: firstEventSchema },
+  ],
+};
+
+// From the page component.
+const config = {
+  discordUrl: "https://discord.gg/vMWdrVUPws",
+  lumaOrgUrl: LINKS.lumaOrg,
+  lumaHackathon2025Url: LINKS.lumaHackathon2025,
+};
+---
+
+<BaseLayout meta={meta} schema={[firstEventSchema, upcoming2026Schema, itemListSchema, breadcrumbSchema]}>
+  <main class="flex flex-col w-full bg-black min-h-screen">
+        <section class="relative w-full px-6 py-24 md:py-32">
+          <div class="max-w-5xl mx-auto">
+            <div class="fade-in text-center">
+              <h1 class="text-5xl md:text-6xl lg:text-7xl font-bold text-white mb-6 tracking-tight">
+                Events
+              </h1>
+              
+              <p class="text-xl md:text-2xl text-neutral-400 max-w-2xl mx-auto">
+                High-signal hackathons and meetups for builders who ship.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section class="relative w-full px-6 py-24 border-t border-white/5">
+          <div class="max-w-5xl mx-auto">
+            <div class="fade-in-view">
+              <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 mb-8">
+                <div class="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
+                <span class="text-sm font-semibold text-white">Upcoming</span>
+              </div>
+
+              <div class="border border-white/10 p-8 md:p-12 bg-white/[0.02] hover:border-white/20 transition-all duration-300">
+                <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-8">
+                  <div class="flex-1">
+                    <h2 class="text-4xl md:text-5xl font-bold text-white mb-4 tracking-tight">
+                      Since AI Hackathon 2026
+                    </h2>
+                    
+                    <div class="flex flex-wrap items-center gap-4 mb-6 text-neutral-400">
+                      <div class="flex items-center gap-2">
+                        <Icon name="Calendar" class="w-4 h-4" />
+                        <span class="text-sm font-medium">November 6-8, 2026</span>
+                      </div>
+                      <div class="flex items-center gap-2">
+                        <Icon name="MapPin" class="w-4 h-4" />
+                        <span class="text-sm font-medium">EduCity, Turku, Finland</span>
+                      </div>
+                    </div>
+
+                    <p class="text-lg text-neutral-300 mb-8 max-w-2xl">
+                      Our flagship build weekend for real partner challenges.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row gap-4">
+                      <a
+                        href="/hackathon"
+                        class="inline-flex items-center justify-center px-6 py-3 text-base font-semibold text-black bg-white rounded-none hover:bg-neutral-100 transition-all duration-300 group"
+                      >
+                        Since AI Hackathon 2026
+                        <Icon name="ArrowRight" class="w-4 h-4 ml-2 group-hover:translate-x-0.5 transition-transform" />
+                      </a>
+
+                      <a
+                        href="/partners"
+                        class="inline-flex items-center justify-center px-6 py-3 text-base font-semibold text-white border border-white/20 rounded-none hover:bg-white/5 transition-all duration-300 group"
+                      >
+                        Partner for Hackathon 2026
+                        <Icon name="ArrowRight" class="w-4 h-4 ml-2 group-hover:translate-x-0.5 transition-transform" />
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="relative w-full px-6 py-24 border-t border-white/5">
+          <div class="max-w-5xl mx-auto">
+            <div class="fade-in-view">
+              <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 mb-8">
+                <span class="text-sm font-semibold text-neutral-400">Past Events</span>
+              </div>
+
+              <div class="border border-white/10 p-8 md:p-12 bg-white/[0.02] hover:border-white/20 transition-all duration-300">
+                <div class="flex flex-col gap-6">
+                  <div>
+                    <h3 class="text-3xl md:text-4xl font-bold text-white mb-4 tracking-tight">
+                      Since AI Hackathon 2025
+                    </h3>
+                    
+                    <div class="flex flex-wrap items-center gap-4 mb-4 text-neutral-400">
+                      <div class="flex items-center gap-2">
+                        <Icon name="Calendar" class="w-4 h-4" />
+                        <span class="text-sm font-medium">{COPY.eventDateRange}</span>
+                      </div>
+                      <div class="flex items-center gap-2">
+                        <Icon name="MapPin" class="w-4 h-4" />
+                        <span class="text-sm font-medium">{FIRST_EVENT.locationName}, {FIRST_EVENT.addressLocality}</span>
+                      </div>
+                    </div>
+
+                    <p class="text-lg text-neutral-300 mb-6">
+                      260+ builders • 30+ AI projects • 6 partner companies
+                    </p>
+                  </div>
+
+                  <div class="relative w-full h-64 md:h-80 overflow-hidden bg-neutral-900/50">
+                    <img
+                      alt="Since AI Hackathon 2025 — 260+ AI builders collaborating at EduCity campus in Turku, Finland"
+                      loading="lazy"
+                      decoding="async"
+                      data-nimg="fill"
+                      class="object-cover"
+                      style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent"
+                      src="/assets/images/educity-card.webp"
+                    />
+                  </div>
+
+                  <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-4">
+                    <div class="text-center sm:text-left">
+                      <div class="text-3xl font-bold text-white mb-1">260+</div>
+                      <div class="text-sm text-white/55">Builders</div>
+                    </div>
+                    <div class="text-center sm:text-left">
+                      <div class="text-3xl font-bold text-white mb-1">30+</div>
+                      <div class="text-sm text-white/55">Projects Shipped</div>
+                    </div>
+                    <div class="text-center sm:text-left">
+                      <div class="text-3xl font-bold text-white mb-1">€10K+</div>
+                      <div class="text-sm text-white/55">In Awards</div>
+                    </div>
+                  </div>
+
+                  <div class="pt-6 border-t border-white/5">
+                    <p class="text-sm text-white/55 mb-3">Partner Companies</p>
+                    <div class="flex flex-wrap gap-3">
+                      {["Valmet", "Sandvik", "Kongsberg", "ElevenLabs", "Featherless.ai", "Antler"].map((partner) => (
+                        <span
+                          class="px-3 py-1.5 text-xs font-medium text-neutral-300 bg-white/5 border border-white/10 rounded-full"
+                        >
+                          {partner}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div class="pt-4 flex flex-wrap gap-4">
+                    <a
+                      href="/projects"
+                      class="inline-flex items-center gap-2 text-white hover:text-neutral-300 transition-colors group"
+                    >
+                      <span class="text-base font-medium">View projects</span>
+                      <Icon name="ArrowRight" class="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+                    </a>
+                    
+                    <a
+                      href={config.lumaHackathon2025Url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="inline-flex items-center gap-2 text-neutral-400 hover:text-white transition-colors group"
+                    >
+                      <span class="text-base font-medium">View on Luma</span>
+                      <Icon name="ExternalLink" class="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="relative w-full px-6 py-24 border-t border-white/5">
+          <div class="max-w-3xl mx-auto text-center">
+            <div class="fade-in-view">
+              <h3 class="text-3xl md:text-4xl font-bold text-white mb-4 tracking-tight">
+                Stay Updated
+              </h3>
+              <p class="text-lg text-neutral-400 mb-4 max-w-xl mx-auto">
+                Join our Discord or Telegram to get notified about upcoming events, meetups, and hackathons.
+              </p>
+              <p class="text-sm text-white/55 mb-8 max-w-xl mx-auto">
+                New to hackathons? Read our{" "}
+                <a href="/blog" class="text-neutral-300 hover:text-white underline">
+                  AI hackathon guides
+                </a>{" "}
+                or explore{" "}
+                <a href="/projects" class="text-neutral-300 hover:text-white underline">
+                  past projects
+                </a>{" "}
+                for inspiration.
+              </p>
+              
+              <ButtonPair
+                primaryLabel="Join Discord"
+                primaryHref={config.discordUrl}
+                primaryAnalyticsEvent="discord_join_click"
+                secondaryLabel="Join Telegram"
+                secondaryHref="https://t.me/sinceaihq"
+                class="justify-center"
+              />
+            </div>
+          </div>
+        </section>
+      </main>
+
+</BaseLayout>

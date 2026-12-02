@@ -7,7 +7,9 @@ const meta: PageMeta = {
   title: "Terms of Service - Since AI",
   description: "Review the terms and conditions for participating in the Since AI community, events, and services.",
   canonical: "https://sinceai.ai/terms",
-  og: { title: "Terms of Service — Since AI", description: "Review the terms and conditions for participating in the Since AI community and services." },
+  // The Next.js metadata sets robots { index, follow } (so no googlebot) and og locale en_US.
+  robots: "index, follow",
+  og: { locale: "en_US", title: "Terms of Service — Since AI", description: "Review the terms and conditions for participating in the Since AI community and services." },
   twitter: { card: "summary", title: "Terms of Service — Since AI", description: "Review the terms and conditions for participating in the Since AI community and services." },
 };
 ---

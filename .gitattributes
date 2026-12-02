@@ -1,0 +1,5 @@
+# The brand contract: build.mjs hashes brand/tokens.json into its output and `npm run brand:check`
+# compares the generated files byte for byte, so keep LF on every platform (a Windows checkout
+# with core.autocrlf=true otherwise reads as stale).
+brand/*.json text eol=lf
+brand/dist/** text eol=lf

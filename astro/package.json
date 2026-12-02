@@ -2,7 +2,7 @@
   "name": "sinceai-astro",
   "private": true,
   "type": "module",
-  "description": "sinceai.ai on Astro (#142) \u2014 built side by side with the Next.js site until the cutover.",
+  "description": "sinceai.ai on Astro (#142) — built side by side with the Next.js site until the cutover.",
   "engines": {
     "node": ">=22.23.4"
   },
@@ -21,7 +21,14 @@
     "@astrojs/node": "11.1.14",
     "@tailwindcss/vite": "4.3.5",
     "astro": "7.4.13",
+    "lucide-react": "0.562.0",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
     "tailwindcss": "4.3.5",
     "typescript": "5.9.3"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.7",
+    "@types/react-dom": "19.2.3"
   }
 }

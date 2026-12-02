@@ -3,4 +3,4 @@ export { FeaturedSpeakers } from "./FeaturedSpeakers";
 export { StatBand } from "./StatBand";
 export { PartnerLogoGrid } from "./PartnerLogoGrid";
 export { FaqAccordion } from "./FaqAccordion";
-export { StickyApplyBar } from "./StickyApplyBar";
+export { Recap2026 } from "./Recap2026";
