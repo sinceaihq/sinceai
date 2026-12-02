@@ -36,10 +36,10 @@ test.describe("public site", () => {
   for (const route of SITE_ROUTES) {
     test(`${route} — 200, indexable, no console errors, no overflow, no 3D`, async ({ page }) => {
       await acceptNoCookies(page);
-      // The "Apply" popup opens after 2 s once a day; it is covered by its own test below.
+      // The Hackathon 2026 wrap-up card waits for engagement; it is covered by its own test below.
       await page.addInitScript(() => {
         try {
-          localStorage.setItem("hackathon2026_popup_v1", String(Date.now()));
+          localStorage.setItem("hackathon2026_popup_v2", String(Date.now()));
         } catch {}
       });
       const problems = watchConsole(page);
@@ -91,7 +91,7 @@ test.describe("public site", () => {
     await acceptNoCookies(page);
     await page.addInitScript(() => {
       try {
-        localStorage.setItem("hackathon2026_popup_v1", String(Date.now()));
+        localStorage.setItem("hackathon2026_popup_v2", String(Date.now()));
       } catch {}
     });
     await page.goto("/impact");
@@ -108,7 +108,7 @@ test.describe("public site", () => {
     await acceptNoCookies(page);
     await page.addInitScript(() => {
       try {
-        localStorage.setItem("hackathon2026_popup_v1", String(Date.now()));
+        localStorage.setItem("hackathon2026_popup_v2", String(Date.now()));
       } catch {}
     });
     await page.goto("/hackathon", { waitUntil: "networkidle" });
@@ -189,7 +189,7 @@ test.describe("public site", () => {
     await expect(main).not.toContainText("No slide decks");
     await expect(main).toContainText("a slide deck is optional, never a substitute");
     // Selection is in the app, 15:00–17:30 (guide v1.2), and every challenge partner is named.
-    await expect(main).toContainText("select one of 15 company challenges in sinceai.app between 15:00 and 17:30");
+    await expect(main).toContainText("selected one of 15 company challenges in sinceai.app between 15:00 and 17:30");
     await expect(main).not.toContainText("at the 17:00 opening");
     await expect(main).toContainText("Fonecta, Europress and TrustED");
     await expect(main).not.toContainText(/to be announced/i);
@@ -198,7 +198,7 @@ test.describe("public site", () => {
     // Google is not a 2026 compute partner (its event credits were revoked); LUMI is for eligible participants.
     await expect(main).not.toContainText("Google and LUMI provide");
     await expect(main.getByRole("link", { name: /Google — Since AI Hackathon 2026 infrastructure partner/ })).toHaveCount(0);
-    await expect(main).toContainText("gives eligible, pre-registered participants access to the LUMI");
+    await expect(main).toContainText("gave eligible, pre-registered participants access to the LUMI");
     await expect(main).toContainText("the official submission platform, not Devpost");
     await expect(main).toContainText("AI-assisted development is permitted and encouraged");
   });
@@ -227,7 +227,7 @@ test.describe("public site", () => {
     expect(jsonLd).toContain("https://huggingface.co/sinceaihq");
   });
 
-  test("the Hackathon announcement waits for engagement, never blocks the page, and stays closed", async ({ page }) => {
+  test("the Hackathon 2026 wrap-up waits for engagement, never blocks the page, and stays closed", async ({ page }) => {
     await acceptNoCookies(page);
     await page.goto("/");
     const card = page.getByRole("complementary", { name: "Since AI Hackathon 2026" });
@@ -241,7 +241,10 @@ test.describe("public site", () => {
     const before = await page.evaluate(() => window.scrollY);
     await page.mouse.wheel(0, 300);
     await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(before);
-    await expect(card.getByRole("link", { name: "Apply →" })).toHaveAttribute("href", "https://sinceai.app/sign-up");
+    // The event has concluded: the card sends participants to the platform, never to sign-up or a private album.
+    await expect(card.getByRole("link", { name: /^Sign in/ })).toHaveAttribute("href", "https://sinceai.app/dashboard");
+    await expect(card.getByRole("link", { name: "Read the recap" })).toHaveAttribute("href", "/hackathon#recap");
+    await expect(card.getByRole("link", { name: /Apply/ })).toHaveCount(0);
     await page.keyboard.press("Escape");
     await expect(card).toHaveCount(0);
     await page.reload();
@@ -340,11 +343,65 @@ test.describe("public site", () => {
 });
 
 test.describe("hackathon 2026 page", () => {
+  test("shows the concluded event: no countdown or Apply CTA, a recap and the participant portal", async ({ page }) => {
+    await acceptNoCookies(page);
+    await page.goto("/hackathon", { waitUntil: "networkidle" });
+    const main = page.locator("main");
+    await expect(page.locator("[data-event-status]")).toHaveText(/This event has concluded\. Registration is closed\./);
+    await expect(main).not.toContainText(/Registration is open|Apply now|until Since AI Hackathon 2026 begins|1,000\+ builders/);
+    await expect(main.locator('a[href="https://sinceai.app/sign-up"]')).toHaveCount(0);
+    await expect(main).not.toContainText(/drive\.google|docs\.google/);
+    expect(await main.locator('a[href*="drive.google"], a[href*="docs.google"]').count()).toBe(0);
+
+    const recap = page.getByRole("region", { name: "Thank you for building with us." });
+    await expect(recap).toContainText("6–8 November 2026");
+    await expect(recap).toContainText("Sign in to sinceai.app for your photos, feedback survey and next steps.");
+    await expect(recap.getByRole("link", { name: /Sign in to sinceai\.app/ })).toHaveAttribute("href", "https://sinceai.app/dashboard");
+    await expect(recap.getByRole("link", { name: /Pre-register for Since AI 2027/ })).toHaveAttribute(
+      "href",
+      "https://sinceai.app/events/since-ai-2027",
+    );
+    await expect(recap.getByRole("link", { name: "builders@sinceai.fi" })).toHaveAttribute("href", "mailto:builders@sinceai.fi");
+    await expect(recap.getByRole("link", { name: /Join Discord/ })).toHaveAttribute("href", "https://discord.gg/vMWdrVUPws");
+    await expect(recap.getByRole("link", { name: /Field Guide archive/ })).toHaveAttribute("href", "/hackathon-2026/guide");
+    // Mentoring for selected top teams only — never a promise of funding or investment.
+    await expect(recap).toContainText("two months of development and commercialisation mentoring");
+    await expect(recap).not.toContainText(/funding|investment/i);
+    // No highlight photos until the media owner has approved them.
+    await expect(recap.getByRole("list", { name: /Highlights/ })).toHaveCount(0);
+
+    // Old links to the registration anchor still land on the page.
+    await expect(page.locator("#registration")).toContainText("Registration is closed.");
+    await page.goto("/hackathon#recap");
+    await expect(recap).toBeInViewport();
+  });
+
+  test("the navbar and the homepage send visitors to 2027 pre-registration, not the closed 2026 sign-up", async ({ page }) => {
+    await acceptNoCookies(page);
+    await page.addInitScript(() => {
+      try {
+        localStorage.setItem("hackathon2026_popup_v2", String(Date.now()));
+      } catch {}
+    });
+    await page.goto("/");
+    await expect(page.locator("body")).not.toContainText(/Apply for Hackathon 2026|Apply now/);
+    const feature = page.locator("section[aria-labelledby=home-hackathon-title]");
+    await expect(feature.getByRole("link", { name: "Read the recap" })).toHaveAttribute("href", "/hackathon#recap");
+    await expect(feature.getByRole("link", { name: /Participants: sign in/ })).toHaveAttribute("href", "https://sinceai.app/dashboard");
+    await expect(page.locator("section[aria-labelledby=home-cta-title]").getByRole("link", { name: /Pre-register for Since AI 2027/ })).toHaveAttribute(
+      "href",
+      "https://sinceai.app/events/since-ai-2027",
+    );
+    await page.goto("/events");
+    await expect(page.locator("main")).toContainText("Concluded");
+    await expect(page.locator("main")).not.toContainText("Upcoming");
+  });
+
   test("carries the MLH 2027 Trust Badge, both codes of conduct and the 26 Oct 2026 roster", async ({ page }) => {
     await acceptNoCookies(page);
     await page.addInitScript(() => {
       try {
-        localStorage.setItem("hackathon2026_popup_v1", String(Date.now()));
+        localStorage.setItem("hackathon2026_popup_v2", String(Date.now()));
       } catch {}
     });
     await page.goto("/hackathon");
@@ -375,8 +432,8 @@ test.describe("hackathon 2026 page", () => {
     expect(main).not.toMatch(/MLH 2026 season|2026 Season Member Event/i);
     for (const name of ["Fonecta", "Lindström", "Business Turku", "FORCIT Group", "€5,000 prize pot"]) expect(main).toContain(name);
     expect(main).not.toContain("same cash prize");
-    await expect(page.locator("[data-volunteer-cta]")).toHaveAttribute("href", /^https:\/\/docs\.google\.com\/forms\/d\/e\/1FAIpQLSdro-RK8jjZ8BVLXq4ij8m4FcBUOl7Z3QycKwFCFj-xub7dqQ\/viewform/);
-    await expect(page.locator("[data-volunteer-cta]")).toHaveCount(1);
+    // Volunteer applications closed with the event.
+    await expect(page.locator("[data-volunteer-cta]")).toHaveCount(0);
     // Former 2026 names appear only in the 2025 edition paragraph.
     const without2025 = main.replace(/The inaugural Since AI Hackathon[\s\S]*?72 hours\./, "");
     for (const name of ["Revvity", "Bo LKV", "Saarioinen", "Sandvik", "Kongsberg"]) expect(without2025).not.toContain(name);
