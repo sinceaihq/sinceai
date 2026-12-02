@@ -141,6 +141,16 @@ test.describe("the language offer", () => {
     await expect(page.locator("[data-locale-offer] aside:visible")).toHaveCount(0);
   });
 
+  test("is not shown on a draft translation, whose own notice already links the English text", async ({ page }) => {
+    // An English-preferring browser on a draft German page: the draft notice says it and links /faq;
+    // a floating offer on top of it would only repeat it.
+    await page.goto("/de/faq");
+    await page.waitForLoadState("load");
+    await expect(page.locator("[data-draft-notice]")).toBeVisible();
+    await expect(page.locator("[data-draft-notice] a")).toHaveAttribute("href", "/faq");
+    await expect(page.locator("[data-locale-offer]")).toHaveCount(0);
+  });
+
   test("is not shown where the page has no version in that language", async ({ page }) => {
     await page.goto("/about");
     await page.waitForLoadState("load");

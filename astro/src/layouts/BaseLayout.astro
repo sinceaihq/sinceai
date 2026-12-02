@@ -121,7 +121,11 @@ const gaLoader = `(function () {
   </head>
   <body class="antialiased bg-black">
     <Header locale={route.locale} path={route.path} />
-    {i18n.versions(route.path).length > 1 && <LocaleOffer locale={route.locale} path={route.path} />}
+    {/* A draft translation already says the English version is there (its draft notice links to it), so the
+        offer would only repeat it, on top of the page. */}
+    {i18n.versions(route.path).length > 1 && i18n.version(route.path, route.locale)?.status !== "draft" && (
+      <LocaleOffer locale={route.locale} path={route.path} />
+    )}
     <slot />
     <Footer locale={route.locale} />
     <CookieConsent locale={route.locale} />
