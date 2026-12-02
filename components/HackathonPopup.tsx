@@ -8,8 +8,9 @@ import { trackEvent, ANALYTICS_EVENTS } from "@/lib/gtag";
 import { GUIDE_BASE_PATH } from "@/lib/hackathon-2026/route";
 import { HACKATHON_2026_RECAP } from "@/lib/sinceai";
 
-/** v2: the post-event card. A new key, so visitors who closed the "Apply" card still see it once. */
-export const POPUP_STORAGE_KEY = "hackathon2026_popup_v2";
+import { POPUP_STORAGE_KEY } from "@/lib/hackathon-popup";
+
+export { POPUP_STORAGE_KEY };
 const STORAGE_KEY = POPUP_STORAGE_KEY;
 const SNOOZE_MS = 7 * 24 * 60 * 60 * 1000;
 /** Show once the visitor has read this share of the page — or after a while on it. */
