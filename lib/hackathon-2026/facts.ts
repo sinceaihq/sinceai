@@ -1,4 +1,5 @@
-import { ORG } from "@/lib/org";
+// Relative, not "@/lib/org": the Astro site (astro/) imports this module and has no "@/" alias.
+import { ORG } from "../org";
 import { GUIDE_BASE_PATH } from "./route";
 
 /**

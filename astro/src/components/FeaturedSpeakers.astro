@@ -1,58 +1,11 @@
 ---
 /**
- * Port of components/sections/hackathon/FeaturedSpeakers.tsx (text unchanged). The speaker data lives
- * in that component on the Next.js site (not in lib/), so it is ported with it: change both.
+ * Port of components/sections/hackathon/FeaturedSpeakers.tsx (text unchanged). The speakers come from
+ * the shared lib/speakers.ts, as on the Next.js site.
  */
 import FillImage from "./FillImage.astro";
 import Icon, { type IconName } from "./Icon.astro";
-
-interface Talk {
-  type: "Keynote" | "Tech Talk";
-  title: string;
-  description: string;
-}
-
-interface Speaker {
-  name: string;
-  title: string;
-  company: string;
-  companyLogo?: string;
-  bio: string;
-  image: string;
-  talks: Talk[];
-  socials: { linkedin?: string; twitter?: string; github?: string; youtube?: string };
-}
-
-const speakers: Speaker[] = [
-  {
-    name: "Jason Mayes",
-    title: "Web AI Lead",
-    company: "Google",
-    companyLogo: "/assets/speakers/GoogleLogo.png",
-    bio: "Google's Web AI lead for client side AI with 15+ years at the company. Creator of the world's first Web AI Summit and author of Google's Web AI course enabling 100K+ developers. Represents teams including LiteRT.js, DeepMind (Gemma web models), Chrome, and TensorFlow.js.",
-    image: "/assets/speakers/JasonMayes.png",
-    talks: [
-      {
-        type: "Keynote",
-        title: "Client side Web AI Agents for the agentic internet of the future",
-        description:
-          "See how to use the latest generative AI models from Google that run entirely client side (no cloud) to perform agentic behaviors on any website — bringing privacy, low latency, offline capability, and zero inference costs.",
-      },
-      {
-        type: "Tech Talk",
-        title: "Vibing with Antigravity as a Senior Engineer for custom solutions",
-        description:
-          "Learn how seasoned engineers can use Antigravity and Gemini 3 to reach 100x productivity. Jason demonstrates Web AI solutions using LiteRT.js to create RAG systems with minimal effort while maintaining control.",
-      },
-    ],
-    socials: {
-      linkedin: "https://www.linkedin.com/in/WebAI/",
-      twitter: "https://twitter.com/jason_mayes",
-      github: "https://github.com/jasonmayes",
-      youtube: "https://www.youtube.com/jasonmayes",
-    },
-  },
-];
+import { speakers, type Speaker } from "../../../lib/speakers";
 
 const socialLinks = (s: Speaker["socials"]) =>
   (
@@ -124,7 +77,8 @@ const socialLinks = (s: Speaker["socials"]) =>
                 {speaker.talks.map((talk) => (
                   <div class="border-l border-white/10 pl-6">
                     <p class="text-xs font-mono uppercase tracking-widest text-white/55 mb-2">
-                      {"// "}{talk.type}
+                      {/* Two text nodes, as React renders them: the split decides how the label is shaped. */}
+                      {"// "}<Fragment set:html="<!-- -->" />{talk.type}
                     </p>
                     <h4 class="text-base font-bold text-white mb-2 leading-snug">{talk.title}</h4>
                     <p class="text-sm text-neutral-400 leading-relaxed">{talk.description}</p>

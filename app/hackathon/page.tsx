@@ -18,147 +18,22 @@ import {
 import { TrackedLink } from "@/components/analytics/TrackedLink";
 import { ANALYTICS_EVENTS } from "@/lib/gtag";
 import ORG from "@/lib/org";
-import { AWARDS_HREF, COMPUTING_HREF, OVERALL_WINNER_STATEMENT } from "@/lib/hackathon-2026";
+import { COMPUTING_HREF } from "@/lib/hackathon-2026";
+import { HACKATHON_2026_CHALLENGE_LIST, HACKATHON_2026_RECAP, MLH_2027 } from "@/lib/sinceai";
+// The page's copy and structured data, shared with the Astro port (astro/src/pages/hackathon.astro).
 import {
-  HACKATHON_2026_CHALLENGE_LIST,
-  HACKATHON_2026_PARTNERS,
-  HACKATHON_2026_RECAP,
-  MLH_2027,
-  UPCOMING_EVENT_2026,
-} from "@/lib/sinceai";
+  HACKATHON_BREADCRUMB_SCHEMA as breadcrumbSchema,
+  HACKATHON_FAQ_SCHEMA as faqSchema,
+  HACKATHON_FAQS as hackathonFaqs,
+  HACKATHON_HEADLINE_PARTNERS as headlinePartners,
+  HACKATHON_KEY_FACTS as keyFacts,
+  HACKATHON_WHY_ITEMS as whyItems,
+} from "@/lib/hackathon-page";
 
 // The event has concluded (6–8 Nov 2026): no registration CTAs or countdown. Participants go to the
 // authenticated platform; new visitors to the 2027 pre-registration.
 const PORTAL_URL = HACKATHON_2026_RECAP.participantPortalHref;
 const PREREGISTER_URL = HACKATHON_2026_RECAP.preregistration2027Href;
-
-// ── Schemas ────────────────────────────────────────────────────────────────
-
-const breadcrumbSchema = {
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  itemListElement: [
-    { "@type": "ListItem", position: 1, name: "Home",              item: "https://sinceai.ai" },
-    { "@type": "ListItem", position: 2, name: "Since AI Hackathon 2026", item: "https://sinceai.ai/hackathon" },
-  ],
-};
-
-const hackathonFaqs = [
-  {
-    q: "What is Since AI Hackathon?",
-    a: "Since AI Hackathon is the flagship annual event of Since AI — a global execution-focused AI innovation ecosystem based in Turku, Finland. The 2026 edition was a Major League Hacking (MLH) 2027 Season Member Event. Builders from across the world gathered for a weekend-long AI hackathon, 6–8 November 2026, to solve real company challenges and ship working AI products.",
-  },
-  {
-    q: "When was Since AI Hackathon 2026?",
-    a: "Since AI Hackathon 2026 took place 6–8 November 2026 in Turku, Finland, from check-in at EduCity on Friday 6 November at 15:00 to the closing on Sunday 8 November. The event has concluded. Participants: sign in to sinceai.app for your photos, feedback survey and next steps.",
-  },
-  {
-    q: "Is Since AI Hackathon an official MLH event?",
-    a: "Yes. Since AI Hackathon 2026 is a Major League Hacking (MLH) Member Event of the 2027 MLH season, which covers the 2026–27 hackathon year. MLH is the world's largest hackathon league. The MLH Code of Conduct applies at the event alongside Since AI's own Code of Conduct.",
-  },
-  {
-    q: "Who can participate?",
-    a: "Since AI Hackathon is open to builders worldwide — developers, researchers, designers, and entrepreneurs. Students and professionals both welcome. The event is held in English.",
-  },
-  {
-    q: "Where is the event held?",
-    a: "On the Turku science park campus in Turku, Finland. The opening on Friday and the closing on Sunday are at EduCity (Joukahaisenkatu 7), the campus of Turku University of Applied Sciences; teams build around the clock next door at BioCity (Tykistökatu 6) and Joki (Lemminkäisenkatu 12b).",
-  },
-  {
-    q: "Is registration free?",
-    a: "Yes. Since AI Hackathon is free to attend for builders. Sponsorship and challenge partner opportunities are available for companies — see sinceai.ai/partners.",
-  },
-  {
-    q: "Can I still register?",
-    a: `Registration for Since AI Hackathon 2026 is closed — the event has concluded. Pre-register for Since AI 2027 at ${PREREGISTER_URL.replace("https://", "")}, and join our Discord (${ORG.social.discord.replace("https://", "")}) or Telegram (${ORG.social.telegram.replace("https://", "")}) to stay in touch with the community.`,
-  },
-  {
-    q: "What companies set challenges?",
-    a: `Since AI Hackathon 2026 has 15 company challenges. ${HACKATHON_2026_PARTNERS.prizes} ${OVERALL_WINNER_STATEMENT} The challenge partners are ${HACKATHON_2026_CHALLENGE_LIST}. Every team chooses one company challenge.`,
-  },
-  {
-    q: "What happens over the weekend?",
-    a: "Teams of up to five form in sinceai.app — ideally before the event. On Friday at EduCity every member checks in, the team lead marks the team as ready and selects one of the 15 company challenges in the app between 15:00 and 17:30; the choice is final. Major League Hacking introduces its tools and awards on stage at 16:45; after the 17:00 opening and Jason Mayes' keynote and tech talk, each company briefs its teams. Teams then build at BioCity and Joki, which stay open around the clock, with company Q&A on Saturday. Submissions close Sunday at 10:00, and every eligible builder completes 20 comparisons in the participant vote by 12:00. Each company picks the top three teams of its challenge, and in the 14:00 finals five finalist teams — the highest-ranked projects from five different company challenges — present live on stage to the jury, which selects the overall winner.",
-  },
-  {
-    q: "Are there prizes besides the company challenges?",
-    a: "Yes — optional awards a team can enter with the same project in sinceai.app: eight Major League Hacking prize categories, the Red Hat OpenShift AI Technology Award and the non-cash FIWARE Open Innovation Award. They never replace the company challenge. Details and how to enter are in the Field Guide's AI Tools & Resources, under Optional awards.",
-    href: AWARDS_HREF,
-    linkLabel: "Optional awards in the Field Guide",
-  },
-  {
-    q: "Can we use AI tools like ChatGPT, Claude, Cursor or GitHub Copilot?",
-    a: "Yes — AI-assisted development is permitted and encouraged, with any AI assistant, coding agent, model or platform. Teams stay responsible for their solution: understand and verify what you ship, be ready to explain it, disclose the main AI tools you used, and keep pre-existing work apart from what you build at the event. Licences and each challenge's rules and data restrictions still apply.",
-  },
-  {
-    q: "How did teams submit their projects?",
-    a: "In sinceai.app — the official submission platform, not Devpost — by Sunday 8 November 2026 at 10:00 (EET). Each team submitted one entry with its project name, a one-sentence tagline, a description, the technologies it built with, a repository link, a YouTube demo video and its source code as a .zip, and accepted the challenge's IP terms in the app. A demo URL, a pitch deck and supporting documents were optional.",
-  },
-  {
-    q: "Which code of conduct applies?",
-    a: `Since AI's Code of Conduct (sinceai.ai/code-of-conduct) and the MLH Code of Conduct (${MLH_2027.codeOfConduct}) both applied to everyone at the event.`,
-  },
-];
-
-const faqSchema = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: hackathonFaqs.map((faq) => ({
-    "@type": "Question",
-    name: faq.q,
-    acceptedAnswer: { "@type": "Answer", text: faq.a },
-  })),
-};
-
-// ── Content data ──────────────────────────────────────────────────────────
-
-const keyFacts = [
-  { label: "Status",         value: "Concluded — registration is closed" },
-  { label: "Date",           value: UPCOMING_EVENT_2026.dateNote },
-  { label: "Venues",         value: "EduCity (opening and closing), BioCity and Joki (building) — Turku, Finland" },
-  { label: "Prize pool",     value: "€50,000+ in cash" },
-  { label: "Format",         value: "AI hackathon, Friday 6 to Sunday 8 November" },
-  { label: "Schedule",       value: "Fri 15:00 check-in · Fri 17:00 opening · Sun 10:00 submissions close · Sun 13:15 closing ceremony · Sun 14:00 finals · ends around 15:30" },
-  { label: "Challenges",     value: `${HACKATHON_2026_PARTNERS.challengeTarget} company challenges` },
-  { label: "Keynote",        value: HACKATHON_2026_PARTNERS.keynote },
-  { label: "Participation",  value: "Free" },
-  { label: "Open to",        value: "Builders worldwide — students and professionals" },
-  { label: "MLH",            value: MLH_2027.label },
-  { label: "Organised by",   value: "Since AI (sinceai.ai)" },
-];
-
-const whyItems = [
-  {
-    num: "01",
-    title: "Real industry challenges",
-    body: `Solve actual problems set by ${HACKATHON_2026_PARTNERS.challengePartnersShort} — 15 company challenges. The best solutions get noticed — and hired.`,
-  },
-  {
-    num: "02",
-    title: "MLH Member Event",
-    body: "Since AI Hackathon 2026 is a Major League Hacking (MLH) 2027 Season Member Event — part of the world's largest hackathon league and its global builder community.",
-  },
-  {
-    num: "03",
-    title: "Global builder network",
-    body: "Join 10,000+ Since AI community members globally. Past participants have been hired, founded startups, and built lasting professional connections.",
-  },
-  {
-    num: "04",
-    title: "Working demos only",
-    body: "No mockups. Since AI Hackathon rewards teams that build and demo working AI products — and the five finalist teams present theirs live on stage.",
-  },
-];
-
-// Google is not a 2026 compute partner: its event credits were revoked (lib/hackathon-2026/resources.ts).
-const headlinePartners = [
-  {
-    name: "LUMI",
-    label: "Compute partner · CSC / LUMI AI Factory",
-    logo: "/assets/sponsors/Lumi.svg",
-    href: "https://lumi-ai-factory.eu/",
-  },
-];
 
 // ── Page ──────────────────────────────────────────────────────────────────
 

@@ -6,6 +6,8 @@
 @import "tailwindcss";
 /* Blog bodies are rendered with the site's own mdx-components.tsx (src/lib/blog-body.ts): scan it too. */
 @source "../../../mdx-components.tsx";
+/* The /hackathon partner logo boxes are sized by classes in the shared lib/hackathon-page.ts. */
+@source "../../../lib/hackathon-page.ts";
 
 /* Same files as app/fonts (brand/manifest.json pins their bytes). */
 @font-face {
