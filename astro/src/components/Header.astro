@@ -8,6 +8,17 @@
 import { ORG } from "../../../lib/org";
 import { ANALYTICS_EVENTS } from "../../../lib/gtag";
 import { HACKATHON_2026_RECAP } from "../../../lib/sinceai";
+import LanguageSelector from "./LanguageSelector.astro";
+import { DEFAULT_LOCALE, type Locale } from "../lib/i18n";
+
+interface Props {
+  /** The page's language and English path (BaseLayout, from the URL). */
+  locale: Locale;
+  path: string;
+}
+const { locale, path } = Astro.props;
+// The navigation is English until it is translated: marked so on other languages' pages (#149).
+const chromeLang = locale === DEFAULT_LOCALE ? undefined : DEFAULT_LOCALE;
 
 const NAV_LINKS = [
   { label: "Hackathon", href: "/hackathon" },
@@ -34,6 +45,7 @@ const focus = "focus-visible:outline focus-visible:outline-2 focus-visible:outli
 
 <header
   data-site-header
+  lang={chromeLang}
   class="fixed top-0 left-0 right-0 z-50 w-full px-6 py-4 md:py-5 transition-[background-color,backdrop-filter,border-color] duration-300 border-b bg-transparent border-transparent data-[scrolled]:bg-black/75 data-[scrolled]:backdrop-blur-md data-[scrolled]:border-white/10"
 >
   <div class="flex items-center justify-between mx-auto w-full max-w-6xl">
@@ -58,16 +70,19 @@ const focus = "focus-visible:outline focus-visible:outline-2 focus-visible:outli
       }
     </nav>
 
-    {/* Hackathon 2026 has concluded: the header sends people to the 2027 pre-registration. */}
-    <a
-      href={HACKATHON_2026_RECAP.preregistration2027Href}
-      target="_blank"
-      rel="noopener noreferrer"
-      data-analytics-event={ANALYTICS_EVENTS.PREREGISTER_2027_CLICK}
-      class="hidden md:inline-block text-[13px] font-bold text-black bg-white rounded-none px-4 py-2 border border-white whitespace-nowrap transition-colors duration-300 hover:bg-neutral-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-    >
-      Pre-register 2027 →<span class="sr-only"> (Since AI 2027, opens in a new tab)</span>
-    </a>
+    <div class="hidden md:flex items-center gap-3">
+      <LanguageSelector variant="header" locale={locale} path={path} />
+      {/* Hackathon 2026 has concluded: the header sends people to the 2027 pre-registration. */}
+      <a
+        href={HACKATHON_2026_RECAP.preregistration2027Href}
+        target="_blank"
+        rel="noopener noreferrer"
+        data-analytics-event={ANALYTICS_EVENTS.PREREGISTER_2027_CLICK}
+        class="hidden md:inline-block text-[13px] font-bold text-black bg-white rounded-none px-4 py-2 border border-white whitespace-nowrap transition-colors duration-300 hover:bg-neutral-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+      >
+        Pre-register 2027 →<span class="sr-only"> (Since AI 2027, opens in a new tab)</span>
+      </a>
+    </div>
 
     <button
       type="button"
@@ -86,7 +101,7 @@ const focus = "focus-visible:outline focus-visible:outline-2 focus-visible:outli
   </div>
 </header>
 
-<dialog id="mobile-menu" class="site-menu" aria-label="Navigation menu">
+<dialog id="mobile-menu" class="site-menu" aria-label="Navigation menu" lang={chromeLang}>
   <div class="flex min-h-full flex-col overflow-y-auto px-6 pt-4 pb-10">
     <div class="flex items-center justify-between">
       <a href="/" aria-label="Since AI — home" class="-ml-2 inline-flex min-h-11 items-center px-2">
@@ -137,6 +152,8 @@ const focus = "focus-visible:outline focus-visible:outline-2 focus-visible:outli
         }
       </ul>
     </nav>
+
+    <LanguageSelector variant="menu" locale={locale} path={path} />
 
     <div class="mt-auto flex flex-col gap-3 pt-10">
       <a

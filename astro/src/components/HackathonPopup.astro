@@ -12,10 +12,17 @@ import { ANALYTICS_EVENTS } from "../../../lib/gtag";
 import { GUIDE_BASE_PATH } from "../../../lib/hackathon-2026/route";
 import { HACKATHON_2026_RECAP } from "../../../lib/sinceai";
 import { POPUP_STORAGE_KEY } from "../../../lib/hackathon-popup";
+
+interface Props {
+  /** "en" on another language's page while this part is still English (#149); unset on English pages. */
+  lang?: string;
+}
+const { lang } = Astro.props;
 ---
 
 <template id="hackathon-popup" data-storage-key={POPUP_STORAGE_KEY} data-guide={GUIDE_BASE_PATH}>
   <aside
+    lang={lang}
     aria-labelledby="hackathon-popup-title"
     class="announce-in fixed inset-x-4 bottom-4 z-50 border border-(--color-brand)/60 bg-black p-5 sm:inset-x-auto sm:right-6 sm:bottom-6 sm:w-[22rem]"
   >

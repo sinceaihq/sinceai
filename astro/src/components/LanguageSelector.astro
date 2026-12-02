@@ -1,0 +1,129 @@
+---
+/**
+ * Language selector (#149), as on the platform (#608): a globe button in the header ("header") and a
+ * row in the mobile menu ("menu"). The nine languages by their own names, no flags (a flag is a
+ * country, not a language), each link marked with its `lang` so a screen reader pronounces it in that
+ * language; the current one is aria-current. 44 px targets. A native <details> disclosure: it opens
+ * with Enter or Space and works without JavaScript; the script closes the header one on Escape or a
+ * click elsewhere and remembers an explicit choice in the sinceai_locale cookie.
+ *
+ * Each link goes to this page in that language when the translation exists; otherwise to that
+ * language's home with a "not translated yet" note (or, while a language has no home yet, stays on
+ * this page with the note). Never a redirect: the visitor clicks.
+ */
+import { i18n, localeInfo, uiStrings, type Locale } from "../lib/i18n";
+
+interface Props {
+  variant: "header" | "menu";
+  locale: Locale;
+  /** The page's English path. */
+  path: string;
+}
+
+const { variant, locale, path } = Astro.props;
+const t = uiStrings(locale);
+const current = localeInfo(locale);
+const label = t.button.replace("{language}", current.nativeName);
+const options = i18n.selectorOptions(path, locale).map((o) => ({ ...o, info: localeInfo(o.locale as Locale), note: uiStrings(o.locale).notTranslated }));
+const focus = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-white";
+const listId = `language-list-${variant}`;
+---
+
+<details data-language-selector={variant} lang={locale} class:list={["group", variant === "header" ? "relative" : "mt-8 border-y border-white/10"]}>
+  {
+    variant === "header" ? (
+      <summary
+        class={`flex h-11 min-w-11 cursor-pointer list-none items-center justify-center gap-1.5 px-2 text-[13px] uppercase text-neutral-400 transition-colors duration-300 hover:text-white group-open:text-white [&::-webkit-details-marker]:hidden ${focus} focus-visible:outline-offset-2`}
+      >
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"></circle>
+          <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path>
+          <path d="M2 12h20"></path>
+        </svg>
+        <span class="sr-only">{label}</span>
+        <span aria-hidden="true">{locale}</span>
+      </summary>
+    ) : (
+      <summary class={`flex min-h-11 cursor-pointer list-none items-center gap-2 py-3 text-base text-neutral-300 hover:text-white [&::-webkit-details-marker]:hidden ${focus}`}>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"></circle>
+          <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path>
+          <path d="M2 12h20"></path>
+        </svg>
+        <span class="flex-1">{t.heading}</span>
+        <span lang={locale} class="text-neutral-400">{current.nativeName}</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="text-neutral-500 transition-transform group-open:rotate-90">
+          <path d="m9 18 6-6-6-6"></path>
+        </svg>
+      </summary>
+    )
+  }
+  <div class:list={[variant === "header" ? "absolute right-0 top-full z-50 mt-2 w-72 border border-white/15 bg-black p-2" : "pb-4"]}>
+    {variant === "header" && <p aria-hidden="true" class="px-3 pt-1 pb-1 text-[11px] font-semibold uppercase tracking-[0.1em] text-neutral-400">{t.heading}</p>}
+    <ul id={listId} aria-label={t.heading} class="flex flex-col">
+      {
+        options.map((o) => (
+          <li>
+            <a
+              href={o.href}
+              lang={o.locale}
+              hreflang={o.translated ? o.locale : undefined}
+              aria-current={o.current ? "true" : undefined}
+              data-locale-choice={o.locale}
+              class:list={[
+                "flex min-h-11 items-center justify-between gap-3 px-3 py-1.5 no-underline transition-colors hover:bg-white/[0.06]",
+                variant === "header" ? "text-sm" : "text-base",
+                o.current ? "font-semibold text-white" : "text-neutral-300 hover:text-white",
+                focus,
+                "focus-visible:-outline-offset-2",
+              ]}
+            >
+              <span class="flex flex-col">
+                <span>{o.info.nativeName}</span>
+                {!o.translated && <span class="text-xs font-normal text-neutral-400">{o.note}</span>}
+              </span>
+              {
+                o.current && (
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="shrink-0">
+                    <path d="M20 6 9 17l-5-5" />
+                  </svg>
+                )
+              }
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="mt-1 border-t border-white/10 px-3 pt-2 pb-1 text-xs leading-relaxed text-neutral-400">{t.inProgress}</p>
+  </div>
+</details>
+
+<script>
+  import { rememberChoices } from "../lib/locale-client";
+
+  const header = document.querySelector<HTMLDetailsElement>('details[data-language-selector="header"]');
+  const close = (focusSummary: boolean) => {
+    if (!header?.open) return;
+    header.open = false;
+    if (focusSummary) header.querySelector("summary")?.focus();
+  };
+  // Escape closes the header list and returns focus to its button (the mobile one lives in the menu
+  // dialog, which Escape closes as a whole); a click or focus elsewhere closes it too.
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && header?.open) {
+      e.preventDefault();
+      close(header.contains(document.activeElement));
+    }
+  });
+  document.addEventListener("click", (e) => {
+    if (header?.open && e.target instanceof Node && !header.contains(e.target)) close(false);
+  });
+  header?.addEventListener("focusout", (e) => {
+    if (e.relatedTarget instanceof Node && !header.contains(e.relatedTarget)) close(false);
+  });
+  rememberChoices((link) => {
+    const details = link.closest("details");
+    if (details) details.open = false;
+    if (details === header) header?.querySelector("summary")?.focus();
+  });
+</script>

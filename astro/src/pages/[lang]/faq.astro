@@ -1,0 +1,154 @@
+---
+/**
+ * /faq in another language (#149): /de/faq, /fi/faq … The first page with translations, built only for
+ * the languages src/i18n/registry.json lists, from src/i18n/content/faq/<code>.json. The markup follows
+ * src/pages/faq.astro (the English page, left as it is so its output does not change): keep the two in
+ * step. While a translation is `draft`, BaseLayout serves it with noindex and without hreflang, and the
+ * page says it is an unreviewed draft with a link to the English text.
+ */
+import type { GetStaticPaths } from "astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import type { PageMeta } from "../../lib/meta";
+import { ORG } from "../../../../lib/org";
+import { i18n, localeInfo, uiStrings, type Locale } from "../../lib/i18n";
+
+const PATH = "/faq";
+
+interface FaqContent {
+  meta: { title: string; description: string; ogTitle: string; ogDescription: string; twitterTitle: string; twitterDescription: string };
+  breadcrumb: { home: string; page: string };
+  h1: string;
+  intro: string;
+  faqs: { question: string; answer: string }[];
+  contact: { title: string; before: string; after: string; discord: string; contactUs: string };
+  crossLinks: Record<string, string>;
+}
+
+const CONTENT = import.meta.glob<FaqContent>("../../i18n/content/faq/*.json", { eager: true, import: "default" });
+
+// getStaticPaths runs on its own (Astro hoists it): it cannot use PATH, hence the literal.
+export const getStaticPaths = (() => i18n.translatedLocales("/faq").map((lang) => ({ params: { lang } }))) satisfies GetStaticPaths;
+
+const lang = Astro.params.lang as Locale;
+const c = CONTENT[`../../i18n/content/faq/${lang}.json`];
+if (!c) throw new Error(`src/i18n/registry.json lists /faq in ${lang}, but src/i18n/content/faq/${lang}.json is missing`);
+const version = i18n.version(PATH, lang)!;
+const t = uiStrings(lang);
+const url = i18n.canonical(PATH, lang);
+
+const meta: PageMeta = {
+  title: c.meta.title,
+  description: c.meta.description,
+  canonical: url,
+  og: { title: c.meta.ogTitle, description: c.meta.ogDescription, url, type: "website", locale: localeInfo(lang).ogLocale },
+  twitter: { card: "summary_large_image", title: c.meta.twitterTitle, description: c.meta.twitterDescription },
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  inLanguage: lang,
+  mainEntity: c.faqs.map((f) => ({
+    "@type": "Question",
+    name: f.question,
+    acceptedAnswer: { "@type": "Answer", text: f.answer },
+  })),
+};
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: c.breadcrumb.home, item: "https://sinceai.ai/" },
+    { "@type": "ListItem", position: 2, name: c.breadcrumb.page, item: url },
+  ],
+};
+
+// Cross-links go to the page in this language where it exists, else to the English page.
+const crossLinks = Object.entries(c.crossLinks).map(([href, label]) => {
+  const translated = i18n.version(href, lang);
+  return { href: translated ? translated.path : href, label, hreflang: translated ? undefined : "en" };
+});
+const button = "inline-flex items-center justify-center px-8 py-4 text-base font-semibold rounded-none";
+---
+
+<BaseLayout meta={meta} schema={[faqSchema, breadcrumbSchema]}>
+  <main class="flex flex-col w-full bg-black min-h-screen">
+    <div class="w-full max-w-4xl mx-auto px-6 py-24 md:py-32">
+      <div class="fade-in">
+        <div class="prose prose-invert prose-neutral max-w-none">
+          {
+            version.status === "draft" && (
+              <p data-draft-notice class="mb-10 border border-white/10 bg-white/[0.02] px-4 py-3 text-sm text-neutral-400 leading-relaxed">
+                {t.draftNotice}{" "}
+                <a href={PATH} hreflang="en" class="text-white underline hover:text-neutral-300">
+                  {t.draftEnglish}
+                </a>
+              </p>
+            )
+          }
+          <h1 class="text-5xl md:text-6xl lg:text-7xl font-bold text-white mb-8 tracking-tight leading-tight [overflow-wrap:anywhere] hyphens-auto">
+            {c.h1}
+          </h1>
+
+          <p class="text-xl md:text-2xl text-neutral-300 leading-relaxed mb-16">{c.intro}</p>
+
+          <div class="space-y-10">
+            {
+              c.faqs.map((faq) => (
+                <div class="pb-10 border-b border-white/5 last:border-b-0 last:pb-0">
+                  <h2 class="text-xl font-bold text-white mb-3 tracking-tight">{faq.question}</h2>
+                  <p class="text-neutral-400 leading-relaxed">{faq.answer}</p>
+                </div>
+              ))
+            }
+          </div>
+
+          <div class="mt-16 p-8 border border-white/10 bg-white/[0.02]">
+            <h2 class="text-xl font-bold text-white mb-4 tracking-tight">{c.contact.title}</h2>
+            <p class="text-neutral-300 mb-6">
+              {c.contact.before}{" "}
+              <a href={`mailto:${ORG.contact.infoEmail}`} class="text-white underline hover:text-neutral-300">
+                {ORG.contact.infoEmail}
+              </a>{" "}
+              {c.contact.after}
+            </p>
+            <div class="flex flex-col sm:flex-row gap-3">
+              <a
+                href={ORG.social.discord}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-analytics-event="discord_join_click"
+                class={`${button} text-black bg-white transition-all duration-300 hover:bg-neutral-100`}
+              >
+                {c.contact.discord}
+              </a>
+              <a href="/contact" hreflang="en" class={`${button} text-white transition-colors duration-300 border border-white/20 hover:border-white`}>
+                {c.contact.contactUs}
+              </a>
+            </div>
+          </div>
+
+          <div class="mt-12 pt-6 border-t border-white/5">
+            <div class="flex flex-wrap gap-3 text-sm">
+              {
+                crossLinks.map((l, i) => (
+                  <>
+                    {i > 0 && (
+                      <span class="text-neutral-700" aria-hidden="true">
+                        &bull;
+                      </span>
+                    )}
+                    <a href={l.href} hreflang={l.hreflang} class="text-neutral-400 hover:text-white underline">
+                      {l.label}
+                    </a>
+                  </>
+                ))
+              }
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</BaseLayout>

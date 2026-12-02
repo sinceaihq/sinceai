@@ -43,3 +43,12 @@ test("the blog feed keeps the type the live site sends (PATH_HEADERS), matched o
   assert.equal(headersFor("/blog/feed.xml")["X-Frame-Options"], "DENY");
   assert.equal(headersFor("/blog/feed.xml")["Cache-Control"], "public, max-age=0, must-revalidate");
 });
+
+test("languages (#149): a translation is served under its prefix, and only where it exists", () => {
+  assert.match(resolveFile("/de/faq") ?? "", /dist\/client\/de\/faq\.html$/);
+  assert.match(resolveFile("/sv/faq") ?? "", /dist\/client\/sv\/faq\.html$/);
+  // No placeholder pages: no German /about and no language homes yet; English is never prefixed.
+  for (const p of ["/de/about", "/de", "/en/faq", "/en"]) assert.equal(resolveFile(p), undefined, p);
+  assert.equal(headersFor("/de/faq")["X-Robots-Tag"], undefined);
+  assert.equal(headersFor("/de/faq")["X-Frame-Options"], "DENY");
+});

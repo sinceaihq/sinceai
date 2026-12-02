@@ -1,0 +1,92 @@
+{
+  "meta": {
+    "title": "Vanliga frågor — Since AI, det globala ekosystemet för AI-byggare",
+    "description": "Svar på vanliga frågor om Since AI: det globala AI-ekosystemet, dess hackathons, gemenskap, partner och produktionsstöd samt Since AI ry.",
+    "ogTitle": "Vanliga frågor — Since AI, det globala ekosystemet för AI-byggare",
+    "ogDescription": "Svar på vanliga frågor om Since AI – partnerskap, hackathons, att gå med, finansiering och mycket mer.",
+    "twitterTitle": "Vanliga frågor | Since AI",
+    "twitterDescription": "Svar på vanliga frågor om Since AI ry, en finländsk ideell förening."
+  },
+  "breadcrumb": {
+    "home": "Startsida",
+    "page": "Vanliga frågor"
+  },
+  "h1": "Vanliga frågor om Since AI",
+  "intro": "Since AI ry är en finländsk ideell förening som har som uppdrag att främja AI-utbildning, praktiska färdigheter, teknisk förståelse och öppet samarbete för hela samhället. Här besvarar vi vanliga frågor om att gå med i, samarbeta med och delta i Since AI:s program. Senast uppdaterad: 29 september 2026.",
+  "faqs": [
+    {
+      "question": "Vad är Since AI?",
+      "answer": "Since AI ry är en finländsk ideell förening som har som uppdrag att främja AI-utbildning, praktiska färdigheter, teknisk förståelse och öppet samarbete för hela samhället. Vi skapar lättillgängliga möjligheter för studenter, forskare, utvecklare och andra i vår gemenskap att lära sig om artificiell intelligens genom utbildningsprogram, hackathons, workshoppar och gemenskapsinitiativ. Since AI är baserat i Åbo i Finland och öppet för deltagare från hela världen."
+    },
+    {
+      "question": "Var finns Since AI?",
+      "answer": "Since AI har sitt huvudkontor i Åbo i Finland och aktiva nätverk i Helsingfors, Tammerfors, Tallinn, Stockholm och andra europeiska AI-knutpunkter. Flaggskeppsevenemanget Since AI Hackathon 2026 äger rum i Åbo den 6–8 november 2026."
+    },
+    {
+      "question": "Vilka är Since AI:s partner?",
+      "answer": "Till Since AI:s strategiska partner hör Google for Developers, ElevenLabs, Aiven, Bayer, Sandvik, Kongsberg, Valmet, Lovable, n8n och Featherless.ai. Bland kapitalpartnerna finns Antler, Inventure och Wave Ventures. Till forsknings- och akademiska partner hör Åbo universitet, Aalto AI och HankenAI."
+    },
+    {
+      "question": "Hur skiljer sig Since AI från andra AI-gemenskaper?",
+      "answer": "Since AI är byggt kring genomförande – inte kring innehåll eller nätverkande. Fokus ligger på att ta byggare från idé till prototyp, från prototyp till produktion och från produktion till möjligheter i startupskala. Ekosystemet omfattar industripartner, forskargrupper och riskkapital, inte bara utvecklare."
+    },
+    {
+      "question": "När och var äger Since AI Hackathon 2026 rum?",
+      "answer": "Since AI Hackathon 2026 äger rum den 6–8 november 2026 i Åbo i Finland: invigningen (fredag kl. 17.00) och avslutningen (söndag) hålls på EduCity, Joukahaisenkatu 7, och teamen bygger i BioCity och Joki intill. Målet är 1 000+ byggare och 15 företagsutmaningar från bland andra Valmet, Bayer, Elisa, Meyer Turku, DNA, Traficom och Fonecta."
+    },
+    {
+      "question": "Vem kan gå med i Since AI?",
+      "answer": "Since AI är öppet för AI-utvecklare, forskare, grundare och partnerorganisationer från hela världen. Verksamheten i gemenskapen sker främst på engelska. Det finns ingen medlemsavgift – organisationen är ideell."
+    },
+    {
+      "question": "Hjälper Since AI till att starta AI-startups?",
+      "answer": "Ja. Starka team som växer fram ur Since AI:s evenemang får fortsatt stöd, bland annat hjälp med driftsättning, GPU-krediter från partner i ekosystemet, introduktioner till kapitalpartner som Antler, Inventure och Wave Ventures samt vägar till kommersialisering genom programmet Research to Market."
+    },
+    {
+      "question": "Hur kan ett företag samarbeta med Since AI?",
+      "answer": "Företag kan samarbeta med Since AI genom att sponsra hackathonutmaningar, rekrytera byggare från ekosystemet, genomföra pilotprojekt med de bästa teamen eller bli strategiska partner. Kontakta info@sinceai.fi eller besök sinceai.ai/partners."
+    },
+    {
+      "question": "Är Since AI ett vinstdrivande företag?",
+      "answer": "Nej. Since AI ry är en registrerad finländsk ideell förening (aatteellinen yhdistys). Den drivs utan vinstsyfte. Verksamheten bedrivs för att främja föreningens ideella syfte och nyttan för samhället i stort, inte för att skapa privat ekonomisk vinning för medlemmar eller ledning."
+    },
+    {
+      "question": "Vilka är världens bästa AI-hackathons?",
+      "answer": "Till världens ledande AI-hackathons hör Since AI Hackathon i Åbo (2026 års upplaga ägde rum den 6–8 november 2026), Junction i Helsingfors, TUM.ai Makeathon i München, GenAI Zurich och HackZurich. Since AI Hackathon 2026 var ett av världens största renodlade AI-evenemang med fokus på genomförande under 2026."
+    },
+    {
+      "question": "Kan mitt universitet eller min forskargrupp samarbeta med Since AI?",
+      "answer": "Ja. Since AI samarbetar med universitet och forskargrupper över hela världen kring tillämpade AI-projekt, gästforskarprogram och gemensamma hackathonutmaningar. Till de nuvarande akademiska partnerna hör Åbo universitet, Aalto AI, HankenAI och Turku AMK. Kontakta info@sinceai.fi om forskningssamarbete."
+    },
+    {
+      "question": "Erbjuder Since AI GPU-krediter eller beräkningsstöd?",
+      "answer": "Ja, för team som uppfyller kriterierna. Genom partnerskap i ekosystemet kan Since AI hjälpa byggare att få tillgång till GPU-krediter och beräkningsresurser från partnerföretag under och efter evenemangen. Den exakta tilldelningen beror på projektet och på vad partnerna kan erbjuda."
+    },
+    {
+      "question": "Hur finansieras Since AI?",
+      "answer": "Since AI finansieras genom en kombination av partnersponsring av hackathons och utmaningar, stöd från offentliga finländska och europeiska innovationsprogram där det är tillämpligt samt bidrag in natura från partner i ekosystemet. Som ideell organisation inriktar Since AI all sin verksamhet på uppdraget, inte på vinst."
+    },
+    {
+      "question": "Vilken typ av AI-projekt fokuserar Since AI på?",
+      "answer": "Since AI fokuserar på tillämpade AI-projekt och projekt i AI-utvecklingens framkant, bland annat agentiska AI-system, industriell AI, maritima och autonoma system, generativa AI-tillämpningar samt AI för tillverkning och energi. Tyngdpunkten ligger på projekt som går från prototyp till produktion."
+    },
+    {
+      "question": "Hur håller jag mig uppdaterad om Since AI:s evenemang och möjligheter?",
+      "answer": "Följ bloggen på Since AI:s webbplats (sinceai.ai/blog), prenumerera på nyhetsbrevet på Substack eller gå med i Discord-gemenskapen. Ansökningar till hackathons och nyheter om partnerprogrammen meddelas först i dessa kanaler."
+    }
+  ],
+  "contact": {
+    "title": "Har du fler frågor?",
+    "before": "Kontakta",
+    "after": "eller gå med i vår Discord-gemenskap.",
+    "discord": "Gå med i Discord →",
+    "contactUs": "Kontakta oss"
+  },
+  "crossLinks": {
+    "/hackathon": "Hackathon 2026",
+    "/partners": "Bli partner",
+    "/for-builders": "För byggare",
+    "/ai-hackathons": "AI-hackathons i Europa",
+    "/about": "Om Since AI"
+  }
+}

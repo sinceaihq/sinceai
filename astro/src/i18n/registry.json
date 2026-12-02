@@ -1,0 +1,39 @@
+{
+  "$comment": "Which page exists in which language (#149, docs/migration/I18N-ROUTING.md). Keyed by the English path; English is the source and is implicit. A page exists in a language only when it is listed here AND its text is in src/i18n/content/<page>/<code>.json (npm test checks both ways). 'draft' = AI-drafted, not yet reviewed by a native speaker: served with noindex, left out of hreflang and the sitemap. Change it to 'reviewed' only when a native speaker has reviewed it, and name them in reviewedBy. The same vocabulary as the platform's messages/status.json.",
+  "pages": {
+    "/faq": {
+      "de": {
+        "status": "draft",
+        "reviewedBy": null
+      },
+      "fr": {
+        "status": "draft",
+        "reviewedBy": null
+      },
+      "nl": {
+        "status": "draft",
+        "reviewedBy": null
+      },
+      "pl": {
+        "status": "draft",
+        "reviewedBy": null
+      },
+      "it": {
+        "status": "draft",
+        "reviewedBy": null
+      },
+      "es": {
+        "status": "draft",
+        "reviewedBy": null
+      },
+      "fi": {
+        "status": "draft",
+        "reviewedBy": null
+      },
+      "sv": {
+        "status": "draft",
+        "reviewedBy": null
+      }
+    }
+  }
+}
