@@ -41,9 +41,15 @@ describe("Since AI Hackathon 2027 (#134)", () => {
     expect(allDayCalendarDates("2027-12-30", "2027-12-31").dtend).toBe("20280101");
   });
 
-  it("states no unconfirmed facts: no venue, clock time, prize, capacity or partner", () => {
+  it("states the confirmed cash prize minimum as a commitment, not a target", () => {
+    expect(NEXT_EVENT_2027.cashPrizeMinimumEur).toBe(50_000);
+    expect(NEXT_EVENT_2027.cashPrizes).toBe("€50,000 in cash prizes");
+    expect(JSON.stringify(NEXT_EVENT_2027)).not.toMatch(/target|up to|expected|estimated/i);
+  });
+
+  it("states no unconfirmed facts: no venue, clock time, capacity or partner", () => {
     const text = JSON.stringify(NEXT_EVENT_2027);
-    expect(text).not.toMatch(/EduCity|BioCity|Joki|€|prize|capacity|\d{1,2}:\d{2}/i);
+    expect(text).not.toMatch(/EduCity|BioCity|Joki|capacity|partner|\d{1,2}:\d{2}/i);
   });
 
   it("has date-only structured data, the city as its place, and the pre-registration page as its URL", () => {
@@ -52,7 +58,8 @@ describe("Since AI Hackathon 2027 (#134)", () => {
     expect(s.endDate).toBe("2027-10-17");
     expect(s.url).toBe("https://sinceai.app/events/since-ai-2027");
     expect(s.eventStatus).toBe("https://schema.org/EventScheduled");
-    expect(JSON.stringify(s)).not.toMatch(/offers|performer|EduCity|€/);
+    expect(JSON.stringify(s)).not.toMatch(/offers|performer|EduCity/);
+    expect(String(s.description)).toContain("€50,000 in cash prizes");
   });
 
   it("is the date every 2027 call to action and AI summary carries; 2026 stays history", () => {
@@ -60,6 +67,8 @@ describe("Since AI Hackathon 2027 (#134)", () => {
     for (const file of ["public/llms.txt", "public/llms-full.txt"]) {
       const t = read(file);
       expect(t).toContain("15–17 October 2027");
+      expect(t).toMatch(/2027[^\n]{0,80}€50,000 in cash prizes/);
+      expect(t).not.toMatch(/2027[^\n]{0,120}prizes not yet announced/i);
       expect(t).not.toMatch(/2027[^\n]{0,80}(proposed|TBC|to be confirmed)/i);
       expect(t).toMatch(/November 6–8, 2026/);
     }

@@ -93,14 +93,15 @@ export function getEventSchema(event: {
  */
 /**
  * Since AI Hackathon 2027 (#134): date-only start and end (no clock times until they are confirmed),
- * the city only (no venue yet), and the pre-registration page as its URL. No offers, prizes or performers.
+ * the city only (no venue yet), and the pre-registration page as its URL. No offers or performers; the
+ * confirmed cash prize minimum is in the description only (schema.org has no prize property).
  */
 export function getNext2027EventSchema(): WithContext<Event> {
   return {
     '@context': 'https://schema.org',
     '@type': 'Event',
     name: NEXT_EVENT_2027.name,
-    description: `Since AI's flagship AI hackathon in ${NEXT_EVENT_2027.place}, ${NEXT_EVENT_2027.dateRange}. Builders work on real company challenges and ship working AI products. Pre-registration is open.`,
+    description: `Since AI's flagship AI hackathon in ${NEXT_EVENT_2027.place}, ${NEXT_EVENT_2027.dateRange}. Builders work on real company challenges and ship working AI products, with ${NEXT_EVENT_2027.cashPrizes}. Pre-registration is open.`,
     url: NEXT_EVENT_2027.preregistrationHref,
     startDate: NEXT_EVENT_2027.startDate,
     endDate: NEXT_EVENT_2027.endDate,
