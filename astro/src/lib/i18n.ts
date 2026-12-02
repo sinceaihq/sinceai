@@ -3,13 +3,13 @@
  * languages are read from there, never listed twice) and the translation registry
  * (src/i18n/registry.json). The rules live in src/lib/i18n-core.ts and docs/migration/I18N-ROUTING.md.
  */
-import { DEFAULT_LOCALE, LOCALES, LOCALE_INFO, localeInfo, isLocale, type Locale, type LocaleInfo } from "../../../locale/negotiate";
+import { DEFAULT_LOCALE, EVENT_TIME_ZONE, LOCALES, LOCALE_INFO, localeInfo, isLocale, type Locale, type LocaleInfo } from "../../../locale/negotiate";
 import registry from "../i18n/registry.json";
 import ui from "../i18n/ui.json";
 import shell from "../i18n/shell.json";
 import { createI18n, type TranslationRegistry } from "./i18n-core";
 
-export { DEFAULT_LOCALE, LOCALES, LOCALE_INFO, localeInfo, isLocale, type Locale, type LocaleInfo };
+export { DEFAULT_LOCALE, EVENT_TIME_ZONE, LOCALES, LOCALE_INFO, localeInfo, isLocale, type Locale, type LocaleInfo };
 
 export const SITE = "https://sinceai.ai";
 

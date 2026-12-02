@@ -1,0 +1,186 @@
+{
+  "meta": {
+    "title": "Diventa partner di Since AI — talenti IA, sfide e progetti pilota",
+    "description": "Raggiungi {network} builder di IA in tutto il mondo: sponsorizza le sfide del Since AI Hackathon 2026, recluta i migliori talenti dell’IA e realizza progetti pilota di IA applicata con builder affermati.",
+    "ogTitle": "Diventa partner di Since AI — recluta talenti IA, sponsorizza le sfide dell’hackathon",
+    "ogDescription": "Accedi a {network} builder di IA in tutto il mondo. Sponsorizza le sfide del Since AI Hackathon 2026, recluta i migliori talenti dell’IA e realizza progetti pilota di IA applicata.",
+    "twitterTitle": "Diventa partner di Since AI",
+    "twitterDescription": "Accedi a {network} builder di IA. Sponsorizza l’Hackathon 2026, recluta talenti, realizza progetti pilota di IA."
+  },
+  "breadcrumb": {
+    "home": "Pagina iniziale",
+    "page": "Partner"
+  },
+  "eyebrow": "Per le organizzazioni",
+  "h1": [
+    "Diventa partner",
+    "di Since AI"
+  ],
+  "intro": "Un ecosistema non profit che mette in contatto {network} builder di IA con aziende leader dell’IA, gruppi di ricerca e investitori. Sponsorizzate sfide, reclutate talenti già messi alla prova o realizzate progetti pilota di IA applicata.",
+  "start": "Parliamo di partnership →",
+  "hackathon": "Hackathon 2026",
+  "partnersSection": {
+    "heading": "Sostenuti da leader globali dell’IA, fondi di venture capital e gruppi di ricerca di livello mondiale.",
+    "tiers": {
+      "1": "Partner strategici",
+      "2": "Partner finanziari e di ricerca",
+      "3": "Sostenitori della community"
+    },
+    "linkLabel": "{name} — sito web del partner di Since AI",
+    "logoAlt": "Logo di {name} — partner di Since AI"
+  },
+  "stats": {
+    "network": "builder di IA nella nostra rete",
+    "target": "builder attesi all’Hackathon 2026",
+    "partners": "partner e sostenitori",
+    "countries": "paesi rappresentati"
+  },
+  "ways": {
+    "title": "Tre modi per diventare partner",
+    "sponsor": {
+      "title": "Sponsorizza una sfida dell’hackathon",
+      "body": "Portate un vero problema di IA al Since AI Hackathon 2026. {target} builder ci lavorano per un weekend. I team migliori proseguono nel vostro progetto pilota.",
+      "points": [
+        "Un percorso dedicato alla vostra sfida durante l’hackathon",
+        "Accesso ai partecipanti migliori per selezione e progetti pilota"
+      ],
+      "cta": "Sponsorizza una sfida → {email}"
+    },
+    "recruit": {
+      "title": "Recluta talenti dell’IA",
+      "body": "La rete di Since AI comprende {network} builder di IA in tutto il mondo. Raggiungete i migliori attraverso hackathon, progetti applicati e presentazioni dirette.",
+      "points": [
+        "Preselezionati in base ai risultati all’hackathon",
+        "Non profit — nessuna commissione di selezione"
+      ],
+      "cta": "Recluta dalla nostra rete → {email}"
+    },
+    "pilot": {
+      "title": "Realizza un progetto pilota di IA applicata",
+      "body": "Trasformate un problema di ricerca in un prototipo funzionante con un team di punta della rete Since AI. I progetti pilota si svolgono dopo l’hackathon o con tempi propri.",
+      "points": [
+        "Un team scelto in base all’ambito del problema",
+        "Un percorso verso la commercializzazione tramite il {programme}"
+      ],
+      "programme": "programma Research to Market",
+      "cta": "Parliamo di un progetto pilota → {email}"
+    }
+  },
+  "challenges": {
+    "title": "Temi delle sfide dei partner passati",
+    "note": "Solo sintesi pubbliche. I materiali completi delle sfide e le soluzioni non vengono pubblicati.",
+    "seeAll": "Guarda tutti i progetti →",
+    "items": {
+      "Kongsberg": {
+        "sector": "Marittimo",
+        "title": "Rilevamento dei segnali sonori marittimi",
+        "body": "ML audio per rilevare e classificare in tempo reale i segnali sonori marittimi, per la sicurezza delle navi autonome. I team hanno esplorato modelli basati su CNN per i segnali di fischio previsti dal COLREG in ambienti rumorosi. I team migliori sono passati a un’ulteriore collaborazione.",
+        "tags": [
+          "Audio",
+          "CNN",
+          "ML in tempo reale",
+          "Sicurezza"
+        ]
+      },
+      "Sandvik": {
+        "sector": "Manifattura",
+        "title": "Ricerca intelligente dei ricambi",
+        "body": "Un sistema basato su agenti che riconosce e risolve le richieste di ricambi con ricerca per SKU e abbinamento dei prodotti. I team hanno costruito pipeline RAG sui cataloghi prodotti per ridurre i tempi di risposta dell’assistenza. I risultati sono avanzati verso una valutazione in produzione.",
+        "tags": [
+          "Agenti",
+          "RAG",
+          "NLP",
+          "Ricerca"
+        ]
+      },
+      "Valmet": {
+        "sector": "Manifattura",
+        "title": "Rilevamento visivo di dispositivi industriali sul campo",
+        "body": "Rilevamento 3D e basato sulla visione di apparecchiature industriali in condizioni difficili sul campo. I team hanno esplorato modelli di CV robusti a variazioni di luce, occlusioni e angolazioni complesse, da integrare nei processi di manutenzione.",
+        "tags": [
+          "Visione",
+          "Rilevamento di oggetti",
+          "3D",
+          "CV"
+        ]
+      },
+      "ElevenLabs": {
+        "sector": "Strumenti per sviluppatori",
+        "title": "Percorso libero: applicazioni di IA vocale",
+        "body": "Esplorazione libera dell’IA vocale con l’API di ElevenLabs. I team hanno realizzato applicazioni vocali creative, dalla sintesi vocale alla clonazione della voce fino agli agenti conversazionali, mostrando nuovi casi d’uso commerciali.",
+        "tags": [
+          "Voce",
+          "Audio",
+          "Agenti",
+          "TTS"
+        ]
+      }
+    }
+  },
+  "steps": {
+    "title": "Come funzionano le partnership",
+    "items": {
+      "01": {
+        "title": "Primo incontro",
+        "body": "Capiamo i vostri obiettivi — selezione del personale, sfida per l’hackathon, progetto pilota o partnership strategica. 30 minuti."
+      },
+      "02": {
+        "title": "Definizione del perimetro",
+        "body": "Definiamo sfida, tempistiche, risultati attesi e condizioni sulla proprietà intellettuale. Progettiamo le sfide insieme, perché siano fattibili sul piano tecnico e significative su quello commerciale."
+      },
+      "03": {
+        "title": "Realizzazione",
+        "body": "Hackathon, progetto autonomo o collaborazione continuativa. {target} builder sulla vostra sfida in un weekend, oppure un team scelto per un problema ben definito."
+      },
+      "04": {
+        "title": "Collaborazione continua",
+        "body": "I team migliori proseguono con progetti pilota, assunzioni o investimenti. Since AI resta coinvolta con il supporto verso la produzione e, quando opportuno, con presentazioni a fondi di venture capital."
+      }
+    }
+  },
+  "faq": {
+    "title": "Domande frequenti sulle partnership",
+    "items": [
+      {
+        "question": "Quanto costa sponsorizzare una sfida del Since AI Hackathon 2026?",
+        "answer": "I pacchetti di partnership sono articolati per ampiezza — sponsorizzazione di una sfida, accesso alla selezione, workshop o partnership strategica completa. Scrivete a {email} per una proposta su misura."
+      },
+      {
+        "question": "A chi appartiene la proprietà intellettuale dei progetti dell’hackathon?",
+        "answer": "La proprietà intellettuale è definita per ogni partnership. Di norma i builder restano titolari del proprio lavoro e i partner ricevono una licenza non esclusiva per valutarlo. Per progetti pilota e accordi commerciali sono possibili intese specifiche."
+      },
+      {
+        "question": "Possiamo assumere persone specifiche conosciute all’hackathon?",
+        "answer": "Sì. I partner vengono presentati ai partecipanti migliori durante e dopo l’evento. La selezione avviene sempre direttamente tra partner e builder — Since AI facilita il contatto, senza fare da intermediario."
+      },
+      {
+        "question": "Dobbiamo avere sede in Finlandia per diventare partner?",
+        "answer": "No. Tra i partner di Since AI ci sono organizzazioni internazionali. Google for Developers, per esempio, opera a livello globale. I partner possono avere sede ovunque."
+      },
+      {
+        "question": "In quanto tempo può partire una partnership?",
+        "answer": "La maggior parte delle partnership si formalizza entro 2–4 settimane dal primo incontro, a seconda dell’ampiezza. Le sponsorizzazioni dell’hackathon si accettano fino a 6 settimane prima dell’evento."
+      },
+      {
+        "question": "Quali risultati possiamo aspettarci?",
+        "answer": "I risultati realistici di una sponsorizzazione dell’hackathon sono 3–8 prototipi solidi sulla vostra sfida, 2–5 colloqui di selezione molto promettenti e 1–2 candidati per progetti pilota o collaborazioni più approfondite."
+      }
+    ]
+  },
+  "ready": {
+    "title": "Pronti a diventare partner?",
+    "body": "Unitevi a Google for Developers, Bayer, Sandvik, ElevenLabs e ad altre {supporters} organizzazioni che costruiscono all’avanguardia dell’IA applicata.",
+    "cta": "Avvia una partnership →"
+  },
+  "related": {
+    "label": "Pagine correlate",
+    "links": {
+      "/hackathon": "Hackathon 2026",
+      "/projects": "Progetti passati",
+      "/for-builders": "Per chi sviluppa",
+      "/research-to-market": "Research to Market",
+      "/faq": "FAQ",
+      "/about": "Chi è Since AI"
+    }
+  }
+}

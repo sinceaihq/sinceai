@@ -1,0 +1,186 @@
+{
+  "meta": {
+    "title": "Partner worden van Since AI — AI-talent, challenges en pilots",
+    "description": "Bereik {network} AI-builders wereldwijd: sponsor challenges van Since AI Hackathon 2026, werf top-AI-talent en voer toegepaste AI-pilots uit met bewezen builders.",
+    "ogTitle": "Partner worden van Since AI — werf AI-talent, sponsor hackathon-challenges",
+    "ogDescription": "Toegang tot {network} AI-builders wereldwijd. Sponsor challenges van Since AI Hackathon 2026, werf top-AI-talent en voer toegepaste AI-pilots uit.",
+    "twitterTitle": "Partner worden van Since AI",
+    "twitterDescription": "Toegang tot {network} AI-builders. Sponsor Hackathon 2026, werf talent, voer AI-pilots uit."
+  },
+  "breadcrumb": {
+    "home": "Home",
+    "page": "Partners"
+  },
+  "eyebrow": "Voor organisaties",
+  "h1": [
+    "Word partner",
+    "van Since AI"
+  ],
+  "intro": "Een non-profit ecosysteem dat {network} AI-builders verbindt met toonaangevende AI-bedrijven, onderzoeksgroepen en investeerders. Sponsor challenges, werf getest talent of voer toegepaste AI-pilots uit.",
+  "start": "Start een partnergesprek →",
+  "hackathon": "Hackathon 2026",
+  "partnersSection": {
+    "heading": "Gesteund door wereldwijde AI-koplopers, durfkapitalisten en onderzoeksgroepen van wereldklasse.",
+    "tiers": {
+      "1": "Strategische partners",
+      "2": "Kapitaal- en onderzoekspartners",
+      "3": "Supporters uit de community"
+    },
+    "linkLabel": "{name} — website van Since AI-partner",
+    "logoAlt": "Logo van {name} — partner van Since AI"
+  },
+  "stats": {
+    "network": "AI-builders in ons netwerk",
+    "target": "builders beoogd op Hackathon 2026",
+    "partners": "partners en supporters",
+    "countries": "vertegenwoordigde landen"
+  },
+  "ways": {
+    "title": "Drie manieren om partner te worden",
+    "sponsor": {
+      "title": "Sponsor een hackathon-challenge",
+      "body": "Breng een echt AI-probleem naar Since AI Hackathon 2026. {target} builders werken er een weekend lang aan. De beste teams gaan verder in jouw pilot.",
+      "points": [
+        "Een eigen challenge-track op de hackathon",
+        "Toegang tot de beste deelnemers voor werving en pilots"
+      ],
+      "cta": "Sponsor een challenge → {email}"
+    },
+    "recruit": {
+      "title": "Werf AI-talent",
+      "body": "Het netwerk van Since AI telt {network} AI-builders wereldwijd. Bereik de besten via hackathons, toegepaste projecten en directe introducties.",
+      "points": [
+        "Vooraf geselecteerd op prestaties tijdens de hackathon",
+        "Non-profit — geen wervingskosten"
+      ],
+      "cta": "Werf uit ons netwerk → {email}"
+    },
+    "pilot": {
+      "title": "Voer een toegepaste AI-pilot uit",
+      "body": "Maak van een onderzoeksvraag een werkend prototype met een topteam uit het Since AI-netwerk. Pilots lopen na de hackathon of volgens een eigen planning.",
+      "points": [
+        "Een team dat past bij het probleemdomein",
+        "Een route naar commercialisering via het {programme}"
+      ],
+      "programme": "Research to Market-programma",
+      "cta": "Start een gesprek over een pilot → {email}"
+    }
+  },
+  "challenges": {
+    "title": "Challenge-thema’s van eerdere partners",
+    "note": "Alleen openbare samenvattingen. Volledige challenge-materialen en oplossingen worden niet gepubliceerd.",
+    "seeAll": "Bekijk alle projecten →",
+    "items": {
+      "Kongsberg": {
+        "sector": "Maritiem",
+        "title": "Detectie van maritieme geluidssignalen",
+        "body": "Audio-ML om maritieme geluidssignalen in realtime te detecteren en te classificeren, voor de veiligheid van autonome schepen. Teams verkenden CNN-modellen voor fluitsignalen volgens de COLREG in rumoerige omgevingen. De beste teams gingen door in verdere samenwerking.",
+        "tags": [
+          "Audio",
+          "CNN",
+          "Realtime ML",
+          "Veiligheid"
+        ]
+      },
+      "Sandvik": {
+        "sector": "Maakindustrie",
+        "title": "Slim zoeken naar reserveonderdelen",
+        "body": "Een systeem met agents dat vragen over reserveonderdelen herkent en afhandelt met SKU-zoekopdrachten en productmatching. Teams bouwden RAG-pipelines over productcatalogi om de reactietijd van de support te verkorten. De resultaten gingen verder richting evaluatie in productie.",
+        "tags": [
+          "Agents",
+          "RAG",
+          "NLP",
+          "Zoeken"
+        ]
+      },
+      "Valmet": {
+        "sector": "Maakindustrie",
+        "title": "Visuele objectdetectie voor industriële veldapparatuur",
+        "body": "3D- en beeldgebaseerde detectie van industriële apparatuur onder moeilijke omstandigheden in het veld. Teams verkenden CV-modellen die bestand zijn tegen wisselend licht, gedeeltelijke afdekking en lastige hoeken, voor integratie in onderhoudsprocessen.",
+        "tags": [
+          "Vision",
+          "Objectdetectie",
+          "3D",
+          "CV"
+        ]
+      },
+      "ElevenLabs": {
+        "sector": "Ontwikkeltools",
+        "title": "Open build-track: toepassingen met voice-AI",
+        "body": "Vrije verkenning van voice-AI met de API van ElevenLabs. Teams leverden creatieve spraaktoepassingen op, van tekst-naar-spraak en stemklonen tot conversationele agents, en lieten nieuwe commerciële toepassingen zien.",
+        "tags": [
+          "Stem",
+          "Audio",
+          "Agents",
+          "TTS"
+        ]
+      }
+    }
+  },
+  "steps": {
+    "title": "Zo werken partnerschappen",
+    "items": {
+      "01": {
+        "title": "Kennismakingsgesprek",
+        "body": "We leren je doelen kennen — werving, een hackathon-challenge, een pilotproject of een strategisch partnerschap. 30 minuten."
+      },
+      "02": {
+        "title": "Afbakening",
+        "body": "We leggen de challenge, planning, deliverables en IE-voorwaarden vast. We ontwerpen challenges samen, zodat ze technisch haalbaar en commercieel zinvol zijn."
+      },
+      "03": {
+        "title": "Uitvoering",
+        "body": "Een hackathon, een losstaand project of doorlopende samenwerking. {target} builders een weekend lang op jouw challenge, of een passend team voor een afgebakend probleem."
+      },
+      "04": {
+        "title": "Verdere samenwerking",
+        "body": "De beste teams gaan door naar pilots, aanstellingen of investeringen. Since AI blijft betrokken met ondersteuning richting productie en, waar relevant, introducties bij durfkapitalisten."
+      }
+    }
+  },
+  "faq": {
+    "title": "Veelgestelde vragen over partnerschappen",
+    "items": [
+      {
+        "question": "Wat kost het sponsoren van een challenge op Since AI Hackathon 2026?",
+        "answer": "Partnerpakketten zijn gelaagd naar omvang — challenge-sponsoring, toegang tot werving, een workshop of een volledig strategisch partnerschap. Neem contact op via {email} voor een voorstel op maat."
+      },
+      {
+        "question": "Van wie is het intellectueel eigendom van hackathonprojecten?",
+        "answer": "Het intellectueel eigendom wordt per partnerschap geregeld. Standaard: builders zijn eigenaar van hun werk, partners krijgen een niet-exclusieve licentie om het te evalueren. Voor pilots en commerciële trajecten zijn afspraken op maat mogelijk."
+      },
+      {
+        "question": "Kunnen we specifieke personen van de hackathon werven?",
+        "answer": "Ja. Partners maken tijdens en na het evenement kennis met de beste deelnemers. Werving verloopt altijd rechtstreeks tussen partner en builder — Since AI faciliteert, maar bemiddelt niet."
+      },
+      {
+        "question": "Moeten we in Finland gevestigd zijn om partner te worden?",
+        "answer": "Nee. Tot de partners van Since AI behoren internationale organisaties. Google for Developers werkt bijvoorbeeld wereldwijd. Partners kunnen overal gevestigd zijn."
+      },
+      {
+        "question": "Hoe snel kan een partnerschap beginnen?",
+        "answer": "De meeste partnerschappen worden binnen 2–4 weken na het eerste kennismakingsgesprek vastgelegd, afhankelijk van de omvang. Hackathon-sponsoring is mogelijk tot 6 weken voor het evenement."
+      },
+      {
+        "question": "Welke resultaten mogen we verwachten?",
+        "answer": "Realistische resultaten van een hackathon-sponsoring zijn 3–8 sterke prototypes voor je challenge, 2–5 kansrijke wervingsgesprekken en 1–2 kandidaten voor diepere pilots of samenwerking."
+      }
+    ]
+  },
+  "ready": {
+    "title": "Klaar om partner te worden?",
+    "body": "Sluit je aan bij Google for Developers, Bayer, Sandvik, ElevenLabs en {supporters} andere organisaties die bouwen aan de voorhoede van toegepaste AI.",
+    "cta": "Start een partnerschap →"
+  },
+  "related": {
+    "label": "Gerelateerde pagina’s",
+    "links": {
+      "/hackathon": "Hackathon 2026",
+      "/projects": "Eerdere projecten",
+      "/for-builders": "Voor builders",
+      "/research-to-market": "Research to Market",
+      "/faq": "FAQ",
+      "/about": "Over Since AI"
+    }
+  }
+}

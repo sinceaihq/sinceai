@@ -1,0 +1,340 @@
+---
+/**
+ * /events in another language (#149): /de/events, /fi/events … built only for the languages
+ * src/i18n/registry.json lists, from src/i18n/content/events/<code>.json. The markup follows
+ * src/pages/events.astro (the English page, left as it is so its output does not change): keep the two
+ * in step.
+ *
+ * Data stays data: event names, partner names and places come from src/lib/events.ts (which reads
+ * lib/sinceai.ts) and are never translated; the page's own words are keyed by the event's id. Dates are
+ * dates in the event time zone, formatted in the page's language (src/lib/i18n-format.ts); counts and
+ * amounts are formatted per language, never changed.
+ */
+import type { GetStaticPaths } from "astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ButtonPair from "../../components/ButtonPair.astro";
+import Icon from "../../components/Icon.astro";
+import type { PageMeta } from "../../lib/meta";
+import { ORG } from "../../../../lib/org";
+import { FIRST_EVENT, HACKATHON_2026_RECAP, LINKS } from "../../../../lib/sinceai";
+import { getFirstEventSchema, getUpcoming2026EventSchema } from "../../../../lib/schema";
+import { EVENT_TIME_ZONE, fill, i18n, localeInfo, uiStrings, type Locale } from "../../lib/i18n";
+import { formatCount, formatDateRange, formatEur, isoDateRange, regionName, templateParts } from "../../lib/i18n-format";
+import { eventById } from "../../lib/events";
+
+const PATH = "/events";
+
+interface EventsContent {
+  meta: { title: string; description: string; ogTitle: string; ogDescription: string; twitterTitle: string; twitterDescription: string };
+  breadcrumb: { home: string; page: string };
+  schemaListName: string;
+  schemaListDescription: string;
+  h1: string;
+  intro: string;
+  concluded: string;
+  pastEvents: string;
+  events: {
+    "hackathon-2026": {
+      summary: string;
+      participants: string;
+      recap: string;
+      signIn: string;
+      signInNote: string;
+      preregister: string;
+      newTab: string;
+      schemaDescription: string;
+    };
+    "hackathon-2025": {
+      highlights: string;
+      imageAlt: string;
+      builders: string;
+      projects: string;
+      awards: string;
+      partnerCompanies: string;
+      viewProjects: string;
+      viewLuma: string;
+      schemaDescription: string;
+    };
+  };
+  stayUpdated: { title: string; body: string; newHere: string; guides: string; projects: string; discord: string; telegram: string };
+}
+
+const CONTENT = import.meta.glob<EventsContent>("../../i18n/content/events/*.json", { eager: true, import: "default" });
+
+// getStaticPaths runs on its own (Astro hoists it): it cannot use PATH, hence the literal.
+export const getStaticPaths = (() => i18n.translatedLocales("/events").map((lang) => ({ params: { lang } }))) satisfies GetStaticPaths;
+
+const lang = Astro.params.lang as Locale;
+const c = CONTENT[`../../i18n/content/events/${lang}.json`];
+if (!c) throw new Error(`src/i18n/registry.json lists /events in ${lang}, but src/i18n/content/events/${lang}.json is missing`);
+const version = i18n.version(PATH, lang)!;
+const t = uiStrings(lang);
+const url = i18n.canonical(PATH, lang);
+const link = (href: string) => i18n.shellLink(href, lang);
+
+const e2026 = eventById("hackathon-2026");
+const e2025 = eventById("hackathon-2025");
+const c2026 = c.events["hackathon-2026"];
+const c2025 = c.events["hackathon-2025"];
+const dates = (e: typeof e2026) => formatDateRange(e.start, e.end, lang, EVENT_TIME_ZONE);
+const dates2026 = dates(e2026);
+const dates2025 = dates(e2025);
+const values = {
+  dates: dates2026,
+  firstDates: formatDateRange(e2025.start, e2025.end, lang, EVENT_TIME_ZONE, "short"),
+  attendance: formatCount(FIRST_EVENT.attendance, lang),
+  builders: formatCount(FIRST_EVENT.attendance, lang, true),
+  country: regionName(e2026.country, lang),
+};
+
+const meta: PageMeta = {
+  title: c.meta.title,
+  description: fill(c.meta.description, values),
+  canonical: url,
+  og: { title: c.meta.ogTitle, description: fill(c.meta.ogDescription, values), url, type: "website", locale: localeInfo(lang).ogLocale },
+  twitter: { card: "summary_large_image", title: c.meta.twitterTitle, description: fill(c.meta.twitterDescription, values) },
+};
+
+// As on the English page; the events' descriptions in this language, everything else (names, dates,
+// places, organiser) as it is.
+const firstEventSchema = { ...getFirstEventSchema(), description: fill(c2025.schemaDescription, values) };
+const upcoming2026Schema = { ...getUpcoming2026EventSchema(), description: fill(c2026.schemaDescription, values) };
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: c.breadcrumb.home, item: `${ORG.baseUrl}/` },
+    { "@type": "ListItem", position: 2, name: c.breadcrumb.page, item: url },
+  ],
+};
+const itemListSchema = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  inLanguage: lang,
+  name: c.schemaListName,
+  description: c.schemaListDescription,
+  numberOfItems: 2,
+  itemListElement: [
+    { "@type": "ListItem", position: 1, item: upcoming2026Schema },
+    { "@type": "ListItem", position: 2, item: firstEventSchema },
+  ],
+};
+
+const config = {
+  discordUrl: "https://discord.gg/vMWdrVUPws",
+  lumaHackathon2025Url: LINKS.lumaHackathon2025,
+};
+const recap = link("/hackathon#recap");
+const projects = link("/projects");
+const inlineLinks: Record<string, { href: string; hreflang?: string; label: string }> = {
+  guides: { ...link("/blog"), label: c.stayUpdated.guides },
+  projects: { ...projects, label: c.stayUpdated.projects },
+};
+---
+
+<BaseLayout meta={meta} schema={[firstEventSchema, upcoming2026Schema, itemListSchema, breadcrumbSchema]}>
+  <main class="flex flex-col w-full bg-black min-h-screen">
+    <section class="relative w-full px-6 py-24 md:py-32">
+      <div class="max-w-5xl mx-auto">
+        {
+          version.status === "draft" && (
+            <p data-draft-notice class="mb-10 max-w-2xl mx-auto border border-white/10 bg-white/[0.02] px-4 py-3 text-sm text-neutral-400 leading-relaxed">
+              {t.draftNotice}{" "}
+              <a href={PATH} hreflang="en" class="text-white underline hover:text-neutral-300">
+                {t.draftEnglish}
+              </a>
+            </p>
+          )
+        }
+        <div class="fade-in text-center">
+          <h1 class="text-5xl md:text-6xl lg:text-7xl font-bold text-white mb-6 tracking-tight [overflow-wrap:anywhere] hyphens-auto">{c.h1}</h1>
+          <p class="text-xl md:text-2xl text-neutral-400 max-w-2xl mx-auto">{c.intro}</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="relative w-full px-6 py-24 border-t border-white/5" data-event={e2026.id}>
+      <div class="max-w-5xl mx-auto">
+        <div class="fade-in-view">
+          <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 mb-8">
+            <div class="w-2 h-2 rounded-full bg-neutral-400" aria-hidden="true" />
+            <span class="text-sm font-semibold text-white">{c.concluded}</span>
+          </div>
+
+          <div class="border border-white/10 p-8 md:p-12 bg-white/[0.02] hover:border-white/20 transition-all duration-300">
+            <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-8">
+              <div class="flex-1">
+                <h2 class="text-4xl md:text-5xl font-bold text-white mb-4 tracking-tight">{e2026.name}</h2>
+
+                <div class="flex flex-wrap items-center gap-4 mb-6 text-neutral-400">
+                  <div class="flex items-center gap-2">
+                    <Icon name="Calendar" class="w-4 h-4" />
+                    <span class="text-sm font-medium" data-event-dates={isoDateRange(e2026.start, e2026.end, EVENT_TIME_ZONE)}>{dates2026}</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <Icon name="MapPin" class="w-4 h-4" />
+                    <span class="text-sm font-medium">{e2026.venue}, {e2026.locality}, {values.country}</span>
+                  </div>
+                </div>
+
+                <p class="text-lg text-neutral-300 mb-4 max-w-2xl">{fill(c2026.summary, values)}</p>
+                <p class="text-base text-neutral-400 mb-8 max-w-2xl">{c2026.participants}</p>
+
+                <div class="flex flex-col sm:flex-row sm:flex-wrap gap-4">
+                  <a
+                    href={recap.href}
+                    hreflang={recap.hreflang}
+                    class="inline-flex items-center justify-center px-6 py-3 text-base font-semibold text-black bg-white rounded-none hover:bg-neutral-100 transition-all duration-300 group text-center"
+                  >
+                    {c2026.recap}
+                    <Icon name="ArrowRight" class="w-4 h-4 ml-2 shrink-0 group-hover:translate-x-0.5 transition-transform" />
+                  </a>
+
+                  <a
+                    href={HACKATHON_2026_RECAP.participantPortalHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center justify-center px-6 py-3 text-base font-semibold text-white border border-white/20 rounded-none hover:bg-white/5 transition-all duration-300 group text-center"
+                  >
+                    {c2026.signIn}
+                    <Icon name="ExternalLink" class="w-4 h-4 ml-2 shrink-0" aria-hidden="true" />
+                    <span class="sr-only">{c2026.signInNote}</span>
+                  </a>
+
+                  <a
+                    href={HACKATHON_2026_RECAP.preregistration2027Href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center justify-center px-6 py-3 text-base font-semibold text-white border border-white/20 rounded-none hover:bg-white/5 transition-all duration-300 group text-center"
+                  >
+                    {c2026.preregister}
+                    <Icon name="ExternalLink" class="w-4 h-4 ml-2 shrink-0" aria-hidden="true" />
+                    <span class="sr-only">{c2026.newTab}</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="relative w-full px-6 py-24 border-t border-white/5" data-event={e2025.id}>
+      <div class="max-w-5xl mx-auto">
+        <div class="fade-in-view">
+          <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 mb-8">
+            <span class="text-sm font-semibold text-neutral-400">{c.pastEvents}</span>
+          </div>
+
+          <div class="border border-white/10 p-8 md:p-12 bg-white/[0.02] hover:border-white/20 transition-all duration-300">
+            <div class="flex flex-col gap-6">
+              <div>
+                <h3 class="text-3xl md:text-4xl font-bold text-white mb-4 tracking-tight">{e2025.name}</h3>
+
+                <div class="flex flex-wrap items-center gap-4 mb-4 text-neutral-400">
+                  <div class="flex items-center gap-2">
+                    <Icon name="Calendar" class="w-4 h-4" />
+                    <span class="text-sm font-medium" data-event-dates={isoDateRange(e2025.start, e2025.end, EVENT_TIME_ZONE)}>{dates2025}</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <Icon name="MapPin" class="w-4 h-4" />
+                    <span class="text-sm font-medium">{e2025.venue}, {e2025.locality}</span>
+                  </div>
+                </div>
+
+                <p class="text-lg text-neutral-300 mb-6">{fill(c2025.highlights, values)}</p>
+              </div>
+
+              <div class="relative w-full h-64 md:h-80 overflow-hidden bg-neutral-900/50">
+                <img
+                  alt={fill(c2025.imageAlt, values)}
+                  loading="lazy"
+                  decoding="async"
+                  data-nimg="fill"
+                  class="object-cover"
+                  style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent"
+                  src="/assets/images/educity-card.webp"
+                />
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-4">
+                <div class="text-center sm:text-left">
+                  <div class="text-3xl font-bold text-white mb-1">{values.builders}</div>
+                  <div class="text-sm text-white/55">{c2025.builders}</div>
+                </div>
+                <div class="text-center sm:text-left">
+                  <div class="text-3xl font-bold text-white mb-1">{formatCount(30, lang, true)}</div>
+                  <div class="text-sm text-white/55">{c2025.projects}</div>
+                </div>
+                <div class="text-center sm:text-left">
+                  <div class="text-3xl font-bold text-white mb-1">{formatEur(10_000, lang, true)}</div>
+                  <div class="text-sm text-white/55">{c2025.awards}</div>
+                </div>
+              </div>
+
+              <div class="pt-6 border-t border-white/5">
+                <p class="text-sm text-white/55 mb-3">{c2025.partnerCompanies}</p>
+                <div class="flex flex-wrap gap-3">
+                  {
+                    ["Valmet", "Sandvik", "Kongsberg", "ElevenLabs", "Featherless.ai", "Antler"].map((partner) => (
+                      <span class="px-3 py-1.5 text-xs font-medium text-neutral-300 bg-white/5 border border-white/10 rounded-full">{partner}</span>
+                    ))
+                  }
+                </div>
+              </div>
+
+              <div class="pt-4 flex flex-wrap gap-4">
+                <a href={projects.href} hreflang={projects.hreflang} class="inline-flex items-center gap-2 text-white hover:text-neutral-300 transition-colors group">
+                  <span class="text-base font-medium">{c2025.viewProjects}</span>
+                  <Icon name="ArrowRight" class="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+                </a>
+
+                <a
+                  href={config.lumaHackathon2025Url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-2 text-neutral-400 hover:text-white transition-colors group"
+                >
+                  <span class="text-base font-medium">{c2025.viewLuma}</span>
+                  <Icon name="ExternalLink" class="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="relative w-full px-6 py-24 border-t border-white/5">
+      <div class="max-w-3xl mx-auto text-center">
+        <div class="fade-in-view">
+          <h3 class="text-3xl md:text-4xl font-bold text-white mb-4 tracking-tight [overflow-wrap:anywhere] hyphens-auto">{c.stayUpdated.title}</h3>
+          <p class="text-lg text-neutral-400 mb-4 max-w-xl mx-auto">{c.stayUpdated.body}</p>
+          <p class="text-sm text-white/55 mb-8 max-w-xl mx-auto">
+            {
+              templateParts(c.stayUpdated.newHere).map((part) => {
+                const l = part.key ? inlineLinks[part.key] : undefined;
+                return l ? (
+                  <a href={l.href} hreflang={l.hreflang} class="text-neutral-300 hover:text-white underline">
+                    {l.label}
+                  </a>
+                ) : (
+                  part.text
+                );
+              })
+            }
+          </p>
+
+          <ButtonPair
+            primaryLabel={c.stayUpdated.discord}
+            primaryHref={config.discordUrl}
+            primaryAnalyticsEvent="discord_join_click"
+            secondaryLabel={c.stayUpdated.telegram}
+            secondaryHref="https://t.me/sinceaihq"
+            class="justify-center"
+          />
+        </div>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

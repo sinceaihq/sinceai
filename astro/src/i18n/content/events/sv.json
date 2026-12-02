@@ -1,0 +1,52 @@
+{
+  "meta": {
+    "title": "Evenemang — Since AI-hackathons och meetups för AI-byggare",
+    "description": "Hackathons och meetups för byggare som levererar. Första hackathon: {attendance} byggare • {firstDates} • EduCity, Turku. Since AI Hackathon 2026: {dates}.",
+    "ogTitle": "Evenemang — Since AI-hackathons och meetups för AI-byggare",
+    "ogDescription": "Globala AI-hackathons med fokus på genomförande. {attendance} byggare på det första evenemanget, 30+ levererade projekt. Since AI Hackathon 2026 hölls {dates} i Turku.",
+    "twitterTitle": "Evenemang — Since AI-hackathons och meetups för AI-byggare",
+    "twitterDescription": "Globala AI-hackathons med fokus på genomförande. {attendance} byggare på det första evenemanget, 30+ levererade projekt. Since AI Hackathon 2026 hölls {dates} i Turku."
+  },
+  "breadcrumb": {
+    "home": "Startsida",
+    "page": "Evenemang"
+  },
+  "schemaListName": "Since AI-hackathons",
+  "schemaListDescription": "AI-hackathons som Since AI arrangerar i Turku, Finland",
+  "h1": "Evenemang",
+  "intro": "Hackathons och meetups av hög kvalitet för byggare som levererar.",
+  "concluded": "Avslutat",
+  "pastEvents": "Tidigare evenemang",
+  "events": {
+    "hackathon-2026": {
+      "summary": "Vår flaggskeppshelg för att bygga lösningar på verkliga utmaningar från partner hölls {dates}. Tack till alla som byggde med oss.",
+      "participants": "Deltagare: logga in på sinceai.app för dina foton, feedbackenkäten och nästa steg.",
+      "recap": "Läs sammanfattningen av 2026",
+      "signIn": "Inloggning för deltagare",
+      "signInNote": " på sinceai.app (öppnas i en ny flik)",
+      "preregister": "Föranmäl dig till Since AI 2027",
+      "newTab": " (öppnas i en ny flik)",
+      "schemaDescription": "Since AI Hackathon 2026 hölls {dates} i Turku, Finland."
+    },
+    "hackathon-2025": {
+      "highlights": "{builders} byggare • 30+ AI-projekt • 6 partnerföretag",
+      "imageAlt": "Since AI Hackathon 2025 — {builders} AI-byggare samarbetar på EduCity-campuset i Turku, Finland",
+      "builders": "Byggare",
+      "projects": "Levererade projekt",
+      "awards": "I priser",
+      "partnerCompanies": "Partnerföretag",
+      "viewProjects": "Se projekten",
+      "viewLuma": "Se på Luma",
+      "schemaDescription": "Since AI:s första flaggskeppsevenemang samlade {attendance} AI-byggare som arbetade med verkliga projekt tillsammans med partnerföretag i Turku, Finland."
+    }
+  },
+  "stayUpdated": {
+    "title": "Håll dig uppdaterad",
+    "body": "Gå med i vår Discord eller Telegram för att få veta om kommande evenemang, meetups och hackathons.",
+    "newHere": "Ny inom hackathons? Läs våra {guides} eller utforska {projects} för inspiration.",
+    "guides": "guider om AI-hackathons",
+    "projects": "tidigare projekt",
+    "discord": "Gå med i Discord",
+    "telegram": "Gå med i Telegram"
+  }
+}

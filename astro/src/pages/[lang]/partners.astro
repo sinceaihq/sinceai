@@ -1,0 +1,293 @@
+---
+/**
+ * /partners in another language (#149): /de/partners, /fi/partners … built only for the languages
+ * src/i18n/registry.json lists, from src/i18n/content/partners/<code>.json. The markup follows
+ * src/pages/partners.astro (the English page, left as it is so its output does not change): keep the two
+ * in step.
+ *
+ * Data stays data: partner names (lib/partners.ts, through PartnersSection) and the partners named in the
+ * challenge summaries are never translated. The page's words are keyed by stable ids: partner tiers by
+ * Partner.tier, challenge summaries by the partner's name, steps by their number, related links by
+ * their English path. npm test (astro/test/i18n-pages.test.mjs) checks every id against the data and
+ * the English page. Counts are formatted per language, never changed.
+ */
+import type { GetStaticPaths } from "astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ButtonPair from "../../components/ButtonPair.astro";
+import PartnersSection, { type PartnersSectionStrings } from "../../components/PartnersSection.astro";
+import type { PageMeta } from "../../lib/meta";
+import { ORG } from "../../../../lib/org";
+import { fill, i18n, localeInfo, uiStrings, type Locale } from "../../lib/i18n";
+import { formatCount, templateParts } from "../../lib/i18n-format";
+
+const PATH = "/partners";
+const PARTNERS_EMAIL = "partners@sinceai.fi";
+
+interface Way {
+  title: string;
+  body: string;
+  points: string[];
+  cta: string;
+}
+
+interface PartnersContent {
+  meta: { title: string; description: string; ogTitle: string; ogDescription: string; twitterTitle: string; twitterDescription: string };
+  breadcrumb: { home: string; page: string };
+  eyebrow: string;
+  h1: string[];
+  intro: string;
+  start: string;
+  hackathon: string;
+  partnersSection: PartnersSectionStrings;
+  stats: { network: string; target: string; partners: string; countries: string };
+  ways: { title: string; sponsor: Way; recruit: Way; pilot: Way & { programme: string } };
+  challenges: { title: string; note: string; seeAll: string; items: Record<string, { sector: string; title: string; body: string; tags: string[] }> };
+  steps: { title: string; items: Record<string, { title: string; body: string }> };
+  faq: { title: string; items: { question: string; answer: string }[] };
+  ready: { title: string; body: string; cta: string };
+  related: { label: string; links: Record<string, string> };
+}
+
+const CONTENT = import.meta.glob<PartnersContent>("../../i18n/content/partners/*.json", { eager: true, import: "default" });
+
+// getStaticPaths runs on its own (Astro hoists it): it cannot use PATH, hence the literal.
+export const getStaticPaths = (() => i18n.translatedLocales("/partners").map((lang) => ({ params: { lang } }))) satisfies GetStaticPaths;
+
+const lang = Astro.params.lang as Locale;
+const c = CONTENT[`../../i18n/content/partners/${lang}.json`];
+if (!c) throw new Error(`src/i18n/registry.json lists /partners in ${lang}, but src/i18n/content/partners/${lang}.json is missing`);
+const version = i18n.version(PATH, lang)!;
+const t = uiStrings(lang);
+const url = i18n.canonical(PATH, lang);
+const link = (href: string) => i18n.shellLink(href, lang);
+
+// The English page's figures; only their notation follows the language.
+const values = {
+  network: formatCount(10_000, lang, true),
+  target: formatCount(1_000, lang, true),
+  supporters: formatCount(100, lang, true),
+  email: PARTNERS_EMAIL,
+};
+const text = (s: string) => fill(s, values);
+
+const meta: PageMeta = {
+  title: text(c.meta.title),
+  description: text(c.meta.description),
+  canonical: url,
+  og: { title: text(c.meta.ogTitle), description: text(c.meta.ogDescription), url, type: "website", locale: localeInfo(lang).ogLocale },
+  twitter: { card: "summary_large_image", title: text(c.meta.twitterTitle), description: text(c.meta.twitterDescription) },
+};
+
+// Challenge summaries under the partner's name (as written everywhere) and steps under their number, in
+// the English page's order: npm test checks both lists against src/pages/partners.astro.
+const challenges = Object.entries(c.challenges.items).map(([partner, item]) => ({ partner, ...item }));
+const steps = Object.entries(c.steps.items).map(([n, step]) => ({ n, ...step }));
+const faqs = c.faq.items.map((f) => ({ question: text(f.question), answer: text(f.answer) }));
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  inLanguage: lang,
+  mainEntity: faqs.map((f) => ({
+    "@type": "Question",
+    name: f.question,
+    acceptedAnswer: { "@type": "Answer", text: f.answer },
+  })),
+};
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: c.breadcrumb.home, item: `${ORG.baseUrl}/` },
+    { "@type": "ListItem", position: 2, name: c.breadcrumb.page, item: url },
+  ],
+};
+
+const stats = [
+  { value: values.network, label: c.stats.network },
+  { value: values.target, label: c.stats.target },
+  { value: values.supporters, label: c.stats.partners },
+  { value: values.supporters, label: c.stats.countries },
+];
+const ways = [c.ways.sponsor, c.ways.recruit, c.ways.pilot];
+const programme = link("/research-to-market");
+const projects = link("/projects");
+const hackathon = link("/hackathon");
+const related = Object.entries(c.related.links).map(([href, label]) => ({ ...link(href), label }));
+const mailto = `mailto:${PARTNERS_EMAIL}`;
+---
+
+<BaseLayout meta={meta} schema={[faqSchema, breadcrumbSchema]}>
+  <main class="flex flex-col w-full bg-black min-h-screen">
+    <div class="w-full max-w-4xl mx-auto px-6 py-24 md:py-32">
+      <div class="fade-in">
+        <div class="prose prose-invert prose-neutral max-w-none">
+          {
+            version.status === "draft" && (
+              <p data-draft-notice class="mb-10 border border-white/10 bg-white/[0.02] px-4 py-3 text-sm text-neutral-400 leading-relaxed">
+                {t.draftNotice}{" "}
+                <a href={PATH} hreflang="en" class="text-white underline hover:text-neutral-300">
+                  {t.draftEnglish}
+                </a>
+              </p>
+            )
+          }
+          <p class="text-xs uppercase tracking-[0.2em] font-semibold text-white/55 mb-5">{c.eyebrow}</p>
+          <h1 class="text-5xl md:text-6xl lg:text-7xl font-bold text-white mb-8 tracking-tight leading-tight [overflow-wrap:anywhere] hyphens-auto">
+            {c.h1.map((line, i) => (i > 0 ? [<br />, line] : line))}
+          </h1>
+          <p class="text-xl md:text-2xl text-neutral-300 leading-relaxed mb-8">{text(c.intro)}</p>
+          <ButtonPair primaryLabel={c.start} primaryHref={mailto} secondaryLabel={c.hackathon} secondaryHref={hackathon.href} />
+        </div>
+      </div>
+    </div>
+
+    <PartnersSection strings={c.partnersSection} />
+
+    <div class="w-full max-w-4xl mx-auto px-6 py-24">
+      <div class="prose prose-invert prose-neutral max-w-none">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-5 mb-20">
+          {
+            stats.map((s) => (
+              <div class="px-3 py-5 border border-white/5 bg-white/[0.02] text-center">
+                <div class="text-xl sm:text-2xl font-bold text-white mb-1 whitespace-nowrap">{s.value}</div>
+                <div class="text-xs text-white/55 leading-snug [overflow-wrap:anywhere] hyphens-auto">{s.label}</div>
+              </div>
+            ))
+          }
+        </div>
+
+        <section class="mb-20">
+          <h2 class="text-3xl font-bold text-white mb-8 tracking-tight">{c.ways.title}</h2>
+
+          <div class="space-y-5">
+            {
+              ways.map((way) => (
+                <div class="p-8 border border-white/10 bg-white/[0.02]">
+                  <h3 class="text-xl font-bold text-white mb-3 tracking-tight">{way.title}</h3>
+                  <p class="text-neutral-300 leading-relaxed mb-5">{text(way.body)}</p>
+                  <ul class="space-y-2 text-neutral-400 text-sm mb-6">
+                    {way.points.map((point) => (
+                      <li class="flex items-start gap-3">
+                        <span class="text-white mt-0.5">—</span>
+                        <span>
+                          {templateParts(point).map((part) =>
+                            part.key === "programme" && "programme" in way ? (
+                              <a href={programme.href} hreflang={programme.hreflang} class="text-neutral-300 hover:text-white underline">
+                                {way.programme}
+                              </a>
+                            ) : (
+                              part.text
+                            ),
+                          )}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                  <a href={mailto} class="inline-flex items-center text-sm font-semibold text-white hover:text-neutral-300 transition-colors underline [overflow-wrap:anywhere]">
+                    {text(way.cta)}
+                  </a>
+                </div>
+              ))
+            }
+          </div>
+        </section>
+
+        <section class="mb-20">
+          <h2 class="text-3xl font-bold text-white mb-3 tracking-tight">{c.challenges.title}</h2>
+          <p class="text-white/55 text-sm mb-8">
+            {c.challenges.note}{" "}
+            <a href={projects.href} hreflang={projects.hreflang} class="text-neutral-400 hover:text-white underline">
+              {c.challenges.seeAll}
+            </a>
+          </p>
+
+          <div class="space-y-5">
+            {
+              challenges.map((cs) => (
+                <div class="p-6 border border-white/5 bg-white/[0.02]" data-challenge-partner={cs.partner}>
+                  <div class="flex items-center gap-3 mb-3">
+                    <span class="text-xs font-semibold text-white uppercase tracking-wider">{cs.partner}</span>
+                    <span class="text-neutral-700 text-xs">·</span>
+                    <span class="text-xs text-white/55">{cs.sector}</span>
+                  </div>
+                  <h3 class="text-base font-bold text-white mb-2">{cs.title}</h3>
+                  <p class="text-neutral-400 text-sm leading-relaxed mb-4">{cs.body}</p>
+                  <div class="flex flex-wrap gap-2">
+                    {cs.tags.map((tag) => (
+                      <span class="px-2 py-0.5 rounded-full border border-white/10 bg-white/[0.02] text-white/55 text-xs">{tag}</span>
+                    ))}
+                  </div>
+                </div>
+              ))
+            }
+          </div>
+        </section>
+
+        <section class="mb-20">
+          <h2 class="text-3xl font-bold text-white mb-8 tracking-tight">{c.steps.title}</h2>
+          <div class="space-y-4">
+            {
+              steps.map((s) => (
+                <div class="flex gap-6 p-6 border border-white/5 bg-white/[0.02]">
+                  <span class="text-2xl font-bold text-white/40 leading-none pt-0.5 min-w-[2.5rem]">{s.n}</span>
+                  <div class="[overflow-wrap:anywhere]">
+                    <h3 class="text-base font-bold text-white mb-1">{s.title}</h3>
+                    <p class="text-neutral-400 text-sm leading-relaxed">{text(s.body)}</p>
+                  </div>
+                </div>
+              ))
+            }
+          </div>
+        </section>
+
+        <section class="mb-20">
+          <h2 class="text-3xl font-bold text-white mb-8 tracking-tight">{c.faq.title}</h2>
+          <div class="space-y-8">
+            {
+              faqs.map((faq) => (
+                <div class="pb-8 border-b border-white/5 last:border-b-0 last:pb-0">
+                  <h3 class="text-lg font-bold text-white mb-2 tracking-tight">{faq.question}</h3>
+                  <p class="text-neutral-400 leading-relaxed">{faq.answer}</p>
+                </div>
+              ))
+            }
+          </div>
+        </section>
+
+        <section class="mb-20 p-10 border border-white/10 bg-white/[0.02] text-center">
+          <h2 class="text-2xl font-bold text-white mb-3 tracking-tight">{c.ready.title}</h2>
+          <p class="text-neutral-400 mb-8 max-w-lg mx-auto leading-relaxed">{text(c.ready.body)}</p>
+          <a
+            href={mailto}
+            class="flex flex-wrap items-center justify-center gap-x-2 px-8 py-4 text-base font-semibold text-black bg-white rounded-none transition-all duration-300 hover:bg-neutral-100 text-center"
+          >
+            <span>{c.ready.cta}</span><span>{PARTNERS_EMAIL}</span>
+          </a>
+        </section>
+      </div>
+    </div>
+
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 pb-16 w-full">
+      <nav class="pt-6 border-t border-white/5" aria-label={c.related.label}>
+        <div class="flex flex-wrap gap-y-3 text-sm">
+          {
+            related.map(({ href, hreflang, label }, i, arr) => (
+              <span class="whitespace-nowrap">
+                <a href={href} hreflang={hreflang} class="text-white/55 hover:text-white transition-colors duration-300">
+                  {label}
+                </a>
+                {i < arr.length - 1 && (
+                  <span class="text-neutral-700 mx-3 select-none" aria-hidden="true">
+                    ·
+                  </span>
+                )}
+              </span>
+            ))
+          }
+        </div>
+      </nav>
+    </div>
+  </main>
+</BaseLayout>

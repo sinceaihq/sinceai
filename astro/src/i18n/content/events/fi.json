@@ -1,0 +1,52 @@
+{
+  "meta": {
+    "title": "Tapahtumat — Since AI -hackathonit ja tekoälytekijöiden meetupit",
+    "description": "Hackathoneja ja meetupeja tekijöille, jotka saavat asioita valmiiksi. Ensimmäinen hackathon: {attendance} tekijää • {firstDates} • EduCity, Turku. Since AI Hackathon 2026: {dates}.",
+    "ogTitle": "Tapahtumat — Since AI -hackathonit ja tekoälytekijöiden meetupit",
+    "ogDescription": "Globaaleja, toteutukseen keskittyviä tekoälyhackathoneja. {attendance} tekijää ensimmäisessä tapahtumassa, yli 30 valmista projektia. Since AI Hackathon 2026 järjestettiin Turussa {dates}.",
+    "twitterTitle": "Tapahtumat — Since AI -hackathonit ja tekoälytekijöiden meetupit",
+    "twitterDescription": "Globaaleja, toteutukseen keskittyviä tekoälyhackathoneja. {attendance} tekijää ensimmäisessä tapahtumassa, yli 30 valmista projektia. Since AI Hackathon 2026 järjestettiin Turussa {dates}."
+  },
+  "breadcrumb": {
+    "home": "Etusivu",
+    "page": "Tapahtumat"
+  },
+  "schemaListName": "Since AI -hackathonit",
+  "schemaListDescription": "Since AI:n järjestämät tekoälyhackathonit Turussa",
+  "h1": "Tapah­tumat",
+  "intro": "Laadukkaita hackathoneja ja meetupeja tekijöille, jotka saavat asioita valmiiksi.",
+  "concluded": "Päättynyt",
+  "pastEvents": "Menneet tapahtumat",
+  "events": {
+    "hackathon-2026": {
+      "summary": "Lippulaiva­viikonloppumme, jossa rakennettiin ratkaisuja kumppanien todellisiin haasteisiin, järjestettiin {dates}. Kiitos kaikille, jotka rakensivat kanssamme.",
+      "participants": "Osallistujat: kirjaudu sinceai.app-palveluun, niin löydät kuvasi, palautekyselyn ja seuraavat askeleet.",
+      "recap": "Lue vuoden 2026 koonti",
+      "signIn": "Osallistujien kirjautuminen",
+      "signInNote": " sinceai.app-palveluun (avautuu uudessa välilehdessä)",
+      "preregister": "Ennakko­ilmoittaudu Since AI 2027 -tapahtumaan",
+      "newTab": " (avautuu uudessa välilehdessä)",
+      "schemaDescription": "Since AI Hackathon 2026 järjestettiin Turussa {dates}."
+    },
+    "hackathon-2025": {
+      "highlights": "{builders} tekijää • 30+ tekoälyprojektia • 6 kumppaniyritystä",
+      "imageAlt": "Since AI Hackathon 2025 — {builders} tekoälytekijää työskentelee yhdessä EduCity-kampuksella Turussa",
+      "builders": "Tekijää",
+      "projects": "Valmista projektia",
+      "awards": "Palkintoina",
+      "partnerCompanies": "Kumppaniyritykset",
+      "viewProjects": "Katso projektit",
+      "viewLuma": "Katso Lumassa",
+      "schemaDescription": "Since AI:n ensimmäinen lippulaivatapahtuma kokosi Turkuun {attendance} tekoälytekijää rakentamaan todellisia projekteja yhdessä kumppaniyritysten kanssa."
+    }
+  },
+  "stayUpdated": {
+    "title": "Pysy ajan tasalla",
+    "body": "Liity Discordiimme tai Telegramiimme, niin kuulet tulevista tapahtumista, meetupeista ja hackathoneista.",
+    "newHere": "Ensimmäinen hackathon edessä? Lue {guides} tai tutustu {projects} inspiraatioksi.",
+    "guides": "tekoälyhackathon-oppaamme",
+    "projects": "aiempiin projekteihin",
+    "discord": "Liity Discordiin",
+    "telegram": "Liity Telegramiin"
+  }
+}

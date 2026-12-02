@@ -2,6 +2,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 import { readFileSync } from "node:fs";
 import path from "node:path";
+import { formatDateRange } from "../astro/src/lib/i18n-format";
 
 /**
  * Languages (#149, docs/migration/I18N-ROUTING.md): the selector, the offer, no redirect by language,
@@ -373,5 +374,118 @@ test.describe("the translated shell at 320 px", () => {
       await expect(page.locator("#mobile-menu")).toBeVisible();
       expect(await overflow()).toEqual({ over: 0, wide: [] });
     });
+  }
+});
+
+/** Words too long for their box, or boxes past the viewport, inside the page's own content. */
+const contentOverflow = (page: Page) =>
+  page.evaluate(() => {
+    const over = document.documentElement.scrollWidth - window.innerWidth;
+    const wide = [...document.querySelectorAll("main *")]
+      .filter((el) => {
+        const r = el.getBoundingClientRect();
+        return r.width > 0 && (r.right > window.innerWidth + 0.5 || r.left < -0.5) && !el.closest(".sr-only") && getComputedStyle(el).position !== "absolute";
+      })
+      .map((el) => `${el.tagName.toLowerCase()}: ${el.textContent?.trim().slice(0, 40)}`);
+    const spilled = [...document.querySelectorAll("main h1, main h2, main h3, main p, main a, main li, main span, main div")]
+      .filter((el) => el.getBoundingClientRect().width > 0 && el.scrollWidth > el.clientWidth + 1 && getComputedStyle(el).overflow === "visible" && !el.closest(".sr-only"))
+      .filter((el) => [...el.childNodes].some((n) => n.nodeType === Node.TEXT_NODE && n.textContent?.trim()))
+      .map((el) => `${el.tagName.toLowerCase()}: ${el.textContent?.trim().slice(0, 40)}`);
+    return { over, wide: [...wide, ...spilled] };
+  });
+
+test.describe("translated /events and /partners", () => {
+  // The visitor's zone must not move a date: the dates are Helsinki dates, rendered on the server.
+  test.use({ timezoneId: "Pacific/Kiritimati" });
+
+  test("/de/events: German, a noindex draft, and the same dates as the English page", async ({ page }) => {
+    await page.goto("/events");
+    const englishDates = await page.locator("main span.text-sm.font-medium").evaluateAll((els) => els.map((e) => e.textContent?.trim()).filter((t) => /\d{4}$/.test(t ?? "")));
+    expect(englishDates).toEqual(["November 6-8, 2026", "November 21–23, 2025"]);
+    const englishPartners = await page.locator("main span.rounded-full").allTextContents();
+
+    await page.goto("/de/events");
+    await expect(page.locator("html")).toHaveAttribute("lang", "de");
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex, follow");
+    await expect(page.locator("link[hreflang]")).toHaveCount(0);
+    await expect(page.locator("[data-draft-notice] a")).toHaveAttribute("href", "/events");
+    await expect(page.locator("main")).toContainText("Hochkarätige Hackathons und Meetups für Builder, die liefern.");
+    await expect(page.getByRole("link", { name: "Rückblick auf 2026 lesen" })).toHaveAttribute("href", "/hackathon#recap");
+    // The same two events on the same days (6–8 November 2026, 21–23 November 2025), written in German.
+    const dates = page.locator("[data-event-dates]");
+    expect(await dates.evaluateAll((els) => els.map((e) => e.getAttribute("data-event-dates")))).toEqual(["2026-11-06/2026-11-08", "2025-11-21/2025-11-23"]);
+    expect((await dates.allTextContents()).map((t) => t.trim())).toEqual([
+      formatDateRange("2026-11-06T15:00:00+02:00", "2026-11-08T15:30:00+02:00", "de", "Europe/Helsinki"),
+      formatDateRange("2025-11-21", "2025-11-23", "de", "Europe/Helsinki"),
+    ]);
+    expect((await dates.allTextContents()).map((t) => t.trim())).toEqual(["6.–8. November 2026", "21.–23. November 2025"]);
+    await expect(page.locator("main")).toContainText("EduCity, Turku, Finnland");
+    await expect(page.locator("main")).toContainText("10.000+ €");
+    // Event and partner names stay as they are.
+    await expect(page.locator("main h2")).toHaveText("Since AI Hackathon 2026");
+    expect(await page.locator("main span.rounded-full").allTextContents()).toEqual(englishPartners);
+  });
+
+  test("/fi/partners: Finnish, a noindex draft, partner names as in English", async ({ page }) => {
+    await page.goto("/partners");
+    const strip = (alts: (string | null)[]) => alts.map((a) => a?.replace(/ logo — Since AI partner$/, "").replace(/^Logo: | — Since AI -kumppani$/g, ""));
+    const englishLogos = strip(await page.locator("main img[alt]").evaluateAll((els) => els.map((e) => e.getAttribute("alt"))));
+
+    await page.goto("/fi/partners");
+    await expect(page.locator("html")).toHaveAttribute("lang", "fi");
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex, follow");
+    await expect(page.locator("link[hreflang]")).toHaveCount(0);
+    await expect(page.locator("[data-draft-notice] a")).toHaveAttribute("href", "/partners");
+    await expect(page.locator("h1")).toContainText("Ryhdy Since AI:n");
+    await expect(page.locator("main h3", { hasText: "Strategiset kumppanit" })).toBeVisible();
+    await expect(page.locator("main")).toContainText("10 000+");
+    expect(strip(await page.locator("main img[alt]").evaluateAll((els) => els.map((e) => e.getAttribute("alt"))))).toEqual(englishLogos);
+    expect(await page.locator("[data-challenge-partner]").evaluateAll((els) => els.map((e) => e.getAttribute("data-challenge-partner")))).toEqual(["Kongsberg", "Sandvik", "Valmet", "ElevenLabs"]);
+    await expect(page.getByRole("link", { name: "Research to Market -ohjelman kautta" })).toHaveAttribute("hreflang", "en");
+  });
+
+  test("the translated shell links /<code>/events and /<code>/partners", async ({ page }) => {
+    for (const code of ["de", "fi"]) {
+      await page.goto(`/${code}/faq`);
+      const footer = page.locator("footer");
+      const events = footer.locator(`a[href="/${code}/events"]`);
+      const partners = footer.locator(`a[href="/${code}/partners"]`);
+      await expect(events).toHaveCount(1);
+      await expect(partners).toHaveCount(1);
+      await expect(events).not.toHaveAttribute("hreflang", /.*/);
+      await expect(page.locator(`#mobile-menu nav a[href="/${code}/events"]`)).toHaveCount(1);
+      await expect(page.locator(`header nav[aria-label="${code === "de" ? "Hauptnavigation" : "Päänavigaatio"}"] a[href="/${code}/partners"]`)).toHaveCount(1);
+    }
+    // On the page itself, the menu marks it as current.
+    await page.goto("/de/events");
+    await expect(page.locator('#mobile-menu nav a[href="/de/events"]')).toHaveAttribute("aria-current", "page");
+    await page.goto("/fi/partners");
+    await expect(page.locator('header nav[aria-label="Päänavigaatio"] a[href="/fi/partners"]')).toHaveAttribute("aria-current", "page");
+  });
+
+  test.describe("a German browser", () => {
+    test.use({ locale: "de-DE" });
+    test("on /events is offered /de/events, and stays on /events", async ({ page }) => {
+      await page.goto("/events");
+      await expect(page).toHaveURL(/\/events$/);
+      await expect(page.getByRole("link", { name: "Auf Deutsch lesen" })).toHaveAttribute("href", "/de/events");
+    });
+  });
+});
+
+test.describe("translated /events and /partners at 320 px", () => {
+  test.use({ viewport: { width: 320, height: 640 } });
+
+  // German, Finnish and Polish carry the longest words.
+  for (const code of ["de", "fi", "pl"]) {
+    for (const p of ["events", "partners"]) {
+      test(`/${code}/${p}: no overflow and no spilled word, axe clean`, async ({ page }, info) => {
+        test.skip(info.project.name !== "desktop", "one run is enough; it sets the width itself");
+        await page.goto(`/${code}/${p}`);
+        await page.evaluate(() => document.fonts.ready);
+        expect(await contentOverflow(page)).toEqual({ over: 0, wide: [] });
+        expect(await seriousViolations(page, "main")).toEqual([]);
+      });
+    }
   }
 });

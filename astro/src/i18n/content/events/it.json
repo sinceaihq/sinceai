@@ -1,0 +1,52 @@
+{
+  "meta": {
+    "title": "Eventi — hackathon Since AI e meetup per chi sviluppa con l’IA",
+    "description": "Hackathon e meetup per chi sviluppa e porta a termine. Primo hackathon: {attendance} builder • {firstDates} • EduCity, Turku. Since AI Hackathon 2026: {dates}.",
+    "ogTitle": "Eventi — hackathon Since AI e meetup per chi sviluppa con l’IA",
+    "ogDescription": "Hackathon globali sull’IA orientati all’esecuzione. {attendance} builder al primo evento, oltre 30 progetti realizzati. Il Since AI Hackathon 2026 si è svolto nei giorni {dates} a Turku.",
+    "twitterTitle": "Eventi — hackathon Since AI e meetup per chi sviluppa con l’IA",
+    "twitterDescription": "Hackathon globali sull’IA orientati all’esecuzione. {attendance} builder al primo evento, oltre 30 progetti realizzati. Il Since AI Hackathon 2026 si è svolto nei giorni {dates} a Turku."
+  },
+  "breadcrumb": {
+    "home": "Pagina iniziale",
+    "page": "Eventi"
+  },
+  "schemaListName": "Hackathon Since AI",
+  "schemaListDescription": "Hackathon sull’IA organizzati da Since AI a Turku, in Finlandia",
+  "h1": "Eventi",
+  "intro": "Hackathon e meetup di alto livello per chi sviluppa e porta a termine.",
+  "concluded": "Concluso",
+  "pastEvents": "Eventi passati",
+  "events": {
+    "hackathon-2026": {
+      "summary": "Il nostro weekend di punta per costruire su vere sfide dei partner si è svolto nei giorni {dates}. Grazie a tutti coloro che hanno costruito con noi.",
+      "participants": "Partecipanti: accedete a sinceai.app per le vostre foto, il questionario di feedback e i prossimi passi.",
+      "recap": "Leggi il resoconto del 2026",
+      "signIn": "Accesso partecipanti",
+      "signInNote": " a sinceai.app (si apre in una nuova scheda)",
+      "preregister": "Preiscriviti a Since AI 2027",
+      "newTab": " (si apre in una nuova scheda)",
+      "schemaDescription": "Il Since AI Hackathon 2026 si è svolto nei giorni {dates} a Turku, in Finlandia."
+    },
+    "hackathon-2025": {
+      "highlights": "{builders} builder • 30+ progetti di IA • 6 aziende partner",
+      "imageAlt": "Since AI Hackathon 2025 — {builders} builder di IA collaborano nel campus EduCity a Turku, in Finlandia",
+      "builders": "Builder",
+      "projects": "Progetti realizzati",
+      "awards": "In premi",
+      "partnerCompanies": "Aziende partner",
+      "viewProjects": "Guarda i progetti",
+      "viewLuma": "Guarda su Luma",
+      "schemaDescription": "Il primo evento di punta di Since AI ha riunito {attendance} builder di IA per lavorare su progetti reali con aziende partner a Turku, in Finlandia."
+    }
+  },
+  "stayUpdated": {
+    "title": "Resta aggiornato",
+    "body": "Unisciti al nostro Discord o Telegram per ricevere notizie su prossimi eventi, meetup e hackathon.",
+    "newHere": "Nuovo agli hackathon? Leggi le nostre {guides} o esplora i {projects} per trovare ispirazione.",
+    "guides": "guide agli hackathon sull’IA",
+    "projects": "progetti passati",
+    "discord": "Unisciti a Discord",
+    "telegram": "Unisciti a Telegram"
+  }
+}

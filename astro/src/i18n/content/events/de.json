@@ -1,0 +1,52 @@
+{
+  "meta": {
+    "title": "Events – Since AI Hackathons & Meetups für KI-Builder",
+    "description": "Hackathons und Meetups für Builder, die liefern. Erster Hackathon: {attendance} Builder • {firstDates} • EduCity, Turku. Since AI Hackathon 2026: {dates}.",
+    "ogTitle": "Events – Since AI Hackathons & Meetups für KI-Builder",
+    "ogDescription": "Globale, umsetzungsorientierte KI-Hackathons. {attendance} Builder beim ersten Event, 30+ umgesetzte Projekte. Der Since AI Hackathon 2026 fand vom {dates} in Turku statt.",
+    "twitterTitle": "Events – Since AI Hackathons & Meetups für KI-Builder",
+    "twitterDescription": "Globale, umsetzungsorientierte KI-Hackathons. {attendance} Builder beim ersten Event, 30+ umgesetzte Projekte. Der Since AI Hackathon 2026 fand vom {dates} in Turku statt."
+  },
+  "breadcrumb": {
+    "home": "Startseite",
+    "page": "Events"
+  },
+  "schemaListName": "Since AI Hackathons",
+  "schemaListDescription": "KI-Hackathons von Since AI in Turku, Finnland",
+  "h1": "Events",
+  "intro": "Hochkarätige Hackathons und Meetups für Builder, die liefern.",
+  "concluded": "Beendet",
+  "pastEvents": "Vergangene Events",
+  "events": {
+    "hackathon-2026": {
+      "summary": "Unser Flaggschiff-Wochenende zum Bauen an echten Partner-Challenges fand vom {dates} statt. Danke an alle, die mit uns gebaut haben.",
+      "participants": "Teilnehmende: Melden Sie sich bei sinceai.app an – für Ihre Fotos, die Feedback-Umfrage und die nächsten Schritte.",
+      "recap": "Rückblick auf 2026 lesen",
+      "signIn": "Anmeldung für Teilnehmende",
+      "signInNote": " bei sinceai.app (öffnet in einem neuen Tab)",
+      "preregister": "Für Since AI 2027 vorregistrieren",
+      "newTab": " (öffnet in einem neuen Tab)",
+      "schemaDescription": "Der Since AI Hackathon 2026 fand vom {dates} in Turku, Finnland, statt."
+    },
+    "hackathon-2025": {
+      "highlights": "{builders} Builder • 30+ KI-Projekte • 6 Partnerunternehmen",
+      "imageAlt": "Since AI Hackathon 2025 – {builders} KI-Builder arbeiten auf dem EduCity-Campus in Turku, Finnland, zusammen",
+      "builders": "Builder",
+      "projects": "Umgesetzte Projekte",
+      "awards": "Preisgeld",
+      "partnerCompanies": "Partnerunternehmen",
+      "viewProjects": "Projekte ansehen",
+      "viewLuma": "Auf Luma ansehen",
+      "schemaDescription": "Beim ersten Flaggschiff-Event von Since AI arbeiteten {attendance} KI-Builder in Turku, Finnland, gemeinsam mit Partnerunternehmen an realen Projekten."
+    }
+  },
+  "stayUpdated": {
+    "title": "Auf dem Laufenden bleiben",
+    "body": "Treten Sie unserem Discord oder Telegram bei, um über kommende Events, Meetups und Hackathons informiert zu werden.",
+    "newHere": "Neu bei Hackathons? Lesen Sie unsere {guides} oder sehen Sie sich {projects} zur Inspiration an.",
+    "guides": "Leitfäden zu KI-Hackathons",
+    "projects": "frühere Projekte",
+    "discord": "Discord beitreten",
+    "telegram": "Telegram beitreten"
+  }
+}
