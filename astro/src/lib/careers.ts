@@ -172,6 +172,10 @@ export type ApplyResult =
   | { kind: "invalid"; errors: FieldErrors }
   | { kind: "rate_limited" }
   | { kind: "closed" }
+  /** The human check (Turnstile) did not pass, or was not done. */
+  | { kind: "verification_failed" }
+  /** An earlier version under the same key was accepted: this version needs a fresh key. */
+  | { kind: "conflict" }
   | { kind: "unavailable" };
 
 /** Forward one validated application. Only the platform's 202 with a reference counts as received. */
@@ -180,6 +184,7 @@ export async function forwardApplication(
   idempotencyKey: string,
   clientAddress: string | undefined,
   cfg: { url?: string; token?: string; clientSecret?: string; fetch?: typeof fetch; timeoutMs?: number },
+  turnstileToken: string,
 ): Promise<ApplyResult> {
   if (!cfg.url || !cfg.token) return { kind: "unavailable" };
   const client = await clientKey(clientAddress, cfg.clientSecret);
@@ -202,6 +207,8 @@ export async function forwardApplication(
         ...(value.profileUrl ? { profileUrl: value.profileUrl } : {}),
         about: value.about,
         ...(value.availability ? { availability: value.availability } : {}),
+        // Verified by the platform for the action "careers" (a token verifies once).
+        turnstileToken,
       }),
     });
     if (res.status === 202) {
@@ -211,7 +218,13 @@ export async function forwardApplication(
         : { kind: "unavailable" };
     }
     if (res.status === 429) return { kind: "rate_limited" };
-    if (res.status === 409 || (res.status === 503 && (await res.clone().json().catch(() => null))?.error === "closed")) return { kind: "closed" };
+    if (res.status === 403) return { kind: "verification_failed" };
+    if (res.status === 409) {
+      const error = ((await res.clone().json().catch(() => null)) as { error?: string } | null)?.error;
+      // 409 is either a paused role or an edited retry under an accepted key.
+      return error === "idempotency_conflict" ? { kind: "conflict" } : { kind: "closed" };
+    }
+    if (res.status === 503 && (await res.clone().json().catch(() => null))?.error === "closed") return { kind: "closed" };
     if (res.status === 400) {
       const body = (await res.json().catch(() => null)) as { field?: string } | null;
       const field = body?.field as keyof ApplicationFields | undefined;

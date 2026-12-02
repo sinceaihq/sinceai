@@ -24,6 +24,8 @@ const upstream = createServer((req, res) => {
       applications.push({ headers: req.headers, body: JSON.parse(body) });
       if (mode === "role-closed") return json(409, { error: "role_closed" });
       if (mode === "down") return json(503, { error: "unavailable" });
+      if (mode === "human") return json(403, { error: "verification_failed" });
+      if (mode === "conflict") return json(409, { error: "idempotency_conflict" });
       return json(202, { reference: "SAI-CAREERS123", status: "received" });
     }
     res.writeHead(404).end();
@@ -34,7 +36,7 @@ before(async () => {
   await new Promise((r) => upstream.listen(UP, "127.0.0.1", r));
   proc = spawn(process.execPath, ["server/node.mjs"], {
     cwd: ASTRO,
-    env: { ...process.env, PORT: String(SITE), CONTACT_INTAKE_URL: `http://127.0.0.1:${UP}/api/contact/enquiries`, CONTACT_INTAKE_TOKEN: TOKEN },
+    env: { ...process.env, PORT: String(SITE), CONTACT_INTAKE_URL: `http://127.0.0.1:${UP}/api/contact/enquiries`, CONTACT_INTAKE_TOKEN: TOKEN, TURNSTILE_SITE_KEY: "1x00000000000000000000AA" },
     stdio: "ignore",
   });
   for (let i = 0; i < 100; i++) {
@@ -58,7 +60,7 @@ const post = (fields, { json = false } = {}) =>
     headers: { "content-type": "application/x-www-form-urlencoded", origin: `http://localhost:${SITE}`, ...(json ? { accept: "application/json" } : {}) },
     body: new URLSearchParams(fields).toString(),
   });
-const valid = { role: "TECHNOLOGY_ENGINEERING", name: "Synthetic Applicant", email: "Applicant@Example.invalid", profileUrl: "https://github.com/synthetic", about: "I build\r\nthings.", availability: "", idempotency_key: "a".repeat(32) };
+const valid = { role: "TECHNOLOGY_ENGINEERING", name: "Synthetic Applicant", email: "Applicant@Example.invalid", profileUrl: "https://github.com/synthetic", about: "I build\r\nthings.", availability: "", idempotency_key: "a".repeat(32), "cf-turnstile-response": "token-from-the-widget" };
 
 test("open: one H1, the four areas, Express interest only for open roles, the form with open roles only", async () => {
   mode = "ok";
@@ -91,7 +93,7 @@ test("no-JS POST forwards allowlisted, normalised fields with the credential and
   const { headers, body } = applications[0];
   assert.equal(headers.authorization, `Bearer ${TOKEN}`);
   assert.equal(headers["idempotency-key"], "a".repeat(32));
-  assert.deepEqual(body, { role: "TECHNOLOGY_ENGINEERING", name: "Synthetic Applicant", email: "applicant@example.invalid", profileUrl: "https://github.com/synthetic", about: "I build\nthings." });
+  assert.deepEqual(body, { role: "TECHNOLOGY_ENGINEERING", name: "Synthetic Applicant", email: "applicant@example.invalid", profileUrl: "https://github.com/synthetic", about: "I build\nthings.", turnstileToken: "token-from-the-widget" });
 });
 
 test("invalid fields and a closed role are refused before forwarding, values kept", async () => {
@@ -133,5 +135,44 @@ test("closed or unreachable platform: the page stays, the form goes, and a POST 
   mode = "avail-down";
   html = await page();
   assert.match(html, /We are not accepting new expressions of interest at the moment\./, "fails closed when the platform cannot be asked");
+  mode = "ok";
+});
+
+test("the form carries the Turnstile widget for the careers action, loaded on engagement only", async () => {
+  avail = { accepting: true, roles: ["TECHNOLOGY_ENGINEERING", "OPEN_APPLICATION"], noticeVersion: "v1" };
+  mode = "ok";
+  const html = await page();
+  assert.match(html, /class="cf-turnstile[^"]*" data-sitekey="1x00000000000000000000AA" data-action="careers"/);
+  assert.doesNotMatch(html, /<script[^>]+challenges\.cloudflare\.com/);
+});
+
+test("without a Turnstile token nothing is forwarded (403), the draft stays", async () => {
+  avail = { accepting: true, roles: ["TECHNOLOGY_ENGINEERING", "OPEN_APPLICATION"], noticeVersion: "v1" };
+  mode = "ok";
+  applications.length = 0;
+  const { "cf-turnstile-response": _omitted, ...noToken } = valid;
+  const res = await post({ ...noToken, about: "Keep my draft" });
+  const html = await res.text();
+  assert.equal(res.status, 403);
+  assert.equal(applications.length, 0);
+  assert.match(html, /The human check did not go through/);
+  assert.match(html, /Keep my draft/);
+});
+
+test("a refused token is 403; an edited retry (409 idempotency_conflict) is not 'closed' and gets a fresh key", async () => {
+  avail = { accepting: true, roles: ["TECHNOLOGY_ENGINEERING", "OPEN_APPLICATION"], noticeVersion: "v1" };
+  mode = "human";
+  let res = await post(valid, { json: true });
+  assert.equal(res.status, 403);
+  assert.deepEqual(await res.json(), { kind: "verification_failed" });
+  mode = "conflict";
+  res = await post(valid, { json: true });
+  assert.equal(res.status, 409);
+  const body = await res.json();
+  assert.equal(body.kind, "conflict");
+  assert.notEqual(body.idempotencyKey, valid.idempotency_key);
+  mode = "role-closed";
+  res = await post(valid, { json: true });
+  assert.deepEqual(await res.json(), { kind: "closed" });
   mode = "ok";
 });

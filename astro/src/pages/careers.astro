@@ -29,7 +29,9 @@ export const prerender = false;
 const intakeUrl = getSecret("CONTACT_INTAKE_URL");
 const urls = careersUrls(intakeUrl);
 const token = getSecret("CONTACT_INTAKE_TOKEN");
-const availability = urls && token ? await fetchAvailability(urls.availability) : { accepting: false, roles: [], noticeVersion: null };
+// The platform refuses an application without a verified human check, so without a widget it is closed.
+const siteKey = getSecret("TURNSTILE_SITE_KEY");
+const availability = urls && token && siteKey ? await fetchAvailability(urls.availability) : { accepting: false, roles: [], noticeVersion: null };
 const open = availability.accepting ? availability.roles : [];
 
 let fields: ApplicationFields = { role: roleFromSlug(Astro.url.searchParams.get("role")), name: "", email: "", profileUrl: "", about: "", availability: "" };
@@ -56,6 +58,8 @@ if (Astro.request.method === "POST") {
     result = { kind: "closed" };
   } else if (str("website")) {
     result = { kind: "unavailable" }; // honeypot: nothing forwarded
+  } else if (!str("cf-turnstile-response") || str("cf-turnstile-response").length > 2048) {
+    result = { kind: "verification_failed" }; // no human check done: the platform would refuse
   } else {
     const checked = validate(fields, open);
     if (!checked.ok) {
@@ -67,13 +71,14 @@ if (Astro.request.method === "POST") {
         url: urls?.apply,
         token,
         clientSecret: getSecret("CONTACT_CLIENT_SECRET"),
-      });
+      }, str("cf-turnstile-response"));
       if (result.kind === "invalid") errors = result.errors;
+      if (result.kind === "conflict") idempotencyKey = newIdempotencyKey();
     }
   }
-  const status = { received: 202, invalid: 400, rate_limited: 429, closed: 409, unavailable: 503 }[result.kind];
+  const status = { received: 202, invalid: 400, rate_limited: 429, closed: 409, verification_failed: 403, conflict: 409, unavailable: 503 }[result.kind];
   if (wantsJson) {
-    return new Response(JSON.stringify(result), { status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" } });
+    return new Response(JSON.stringify(result.kind === "conflict" ? { ...result, idempotencyKey } : result), { status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" } });
   }
   Astro.response.status = status === 202 ? 200 : status;
 }
@@ -211,6 +216,16 @@ const h2 = "text-3xl md:text-4xl font-bold tracking-tight text-white";
           )
         }
         {
+          result?.kind === "verification_failed" && (
+            <p class="border border-red-400/60 p-4 text-sm text-white">The human check did not go through. Your text is still here: complete the check above the button and send again.</p>
+          )
+        }
+        {
+          result?.kind === "conflict" && (
+            <p class="border border-white/25 p-4 text-sm text-white">An earlier version of this application already reached us. If you changed it and want us to have this version too, send it again.</p>
+          )
+        }
+        {
           result?.kind === "closed" && (
             <p class="border border-white/25 p-4 text-sm text-white">We are not accepting new expressions of interest for this area at the moment.</p>
           )
@@ -288,6 +303,12 @@ const h2 = "text-3xl md:text-4xl font-bold tracking-tight text-white";
               information or confidential material. See our <a class="underline text-white" href="/privacy">privacy notice</a>.
             </p>
 
+            {/* Cloudflare Turnstile: the platform verifies its token (hostname and action "careers"). */}
+            <div class="cf-turnstile min-h-[65px]" data-sitekey={siteKey} data-action="careers" data-theme="dark" data-size="flexible"></div>
+            <noscript>
+              <p class="text-sm text-neutral-200">The form's human check needs JavaScript.</p>
+            </noscript>
+
             <button type="submit" data-careers-submit
               class="inline-flex min-h-12 items-center justify-center rounded-none border border-white bg-white px-6 py-3 text-sm font-bold text-black transition-colors hover:bg-neutral-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:cursor-wait disabled:opacity-70">
               Send application
@@ -312,6 +333,26 @@ const h2 = "text-3xl md:text-4xl font-bold tracking-tight text-white";
     status.replaceChildren(p);
     status.focus();
   };
+  // A Turnstile token verifies once: after any answer but "received", get a fresh one.
+  const resetCheck = () => (window as unknown as { turnstile?: { reset: () => void } }).turnstile?.reset();
+  // The human check loads when the visitor starts on the form, not with the page.
+  let checkRequested = false;
+  function loadCheck() {
+    if (checkRequested || !form?.querySelector(".cf-turnstile")) return;
+    checkRequested = true;
+    const script = document.createElement("script");
+    script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js";
+    script.async = true;
+    document.head.append(script);
+  }
+  form?.addEventListener("focusin", loadCheck);
+  form?.addEventListener("pointerdown", loadCheck);
+  if (form && form.contains(document.activeElement)) loadCheck();
+  async function tokenReady(ms = 10_000) {
+    loadCheck();
+    const field = () => form?.querySelector<HTMLInputElement>('[name="cf-turnstile-response"]');
+    for (let waited = 0; waited < ms && !field()?.value; waited += 200) await new Promise((r) => setTimeout(r, 200));
+  }
   form?.addEventListener("submit", async (event) => {
     event.preventDefault();
     if (!button || button.disabled) return;
@@ -320,8 +361,14 @@ const h2 = "text-3xl md:text-4xl font-bold tracking-tight text-white";
     button.disabled = true;
     button.textContent = "Sending…";
     try {
+      await tokenReady();
       const res = await fetch("/careers", { method: "POST", body: new FormData(form), headers: { accept: "application/json" } });
-      const body = (await res.json().catch(() => ({ kind: "unavailable" }))) as { kind: string; reference?: string; errors?: Record<string, string> };
+      const body = (await res.json().catch(() => ({ kind: "unavailable" }))) as { kind: string; reference?: string; errors?: Record<string, string>; idempotencyKey?: string };
+      if (body.kind !== "received") resetCheck();
+      if (body.kind === "conflict") {
+        const keyField = form.querySelector<HTMLInputElement>('[name="idempotency_key"]');
+        if (keyField && body.idempotencyKey) keyField.value = body.idempotencyKey;
+      }
       if (body.kind === "received" && body.reference) {
         form.remove();
         const box = document.createElement("div");
@@ -365,9 +412,14 @@ const h2 = "text-3xl md:text-4xl font-bold tracking-tight text-white";
           ? "Too many submissions from here just now. Please try again in a few minutes."
           : body.kind === "closed"
             ? "We are not accepting new expressions of interest for this area at the moment."
-            : "Your application could not be sent right now. Your text is still here — please try again in a moment.",
+            : body.kind === "verification_failed"
+              ? "The human check did not go through. Your text is still here: complete the check above the button and send again."
+              : body.kind === "conflict"
+                ? "An earlier version of this application already reached us. If you changed it and want us to have this version too, send it again."
+                : "Your application could not be sent right now. Your text is still here — please try again in a moment.",
       );
     } catch {
+      resetCheck();
       say("Your application could not be sent right now. Your text is still here — please try again in a moment.");
     } finally {
       if (button.isConnected) {
