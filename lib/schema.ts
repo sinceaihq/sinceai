@@ -126,15 +126,17 @@ export function getFirstEventSchema(): WithContext<Event> {
 }
 
 /**
- * Get the Upcoming 2026 Event schema
+ * The 2026 Event schema (concluded 8 Nov 2026). The function name is kept for its existing callers.
  */
 export function getUpcoming2026EventSchema(): WithContext<Event> {
   return {
     '@context': 'https://schema.org',
     '@type': 'Event',
     name: UPCOMING_EVENT_2026.name,
-    description: `${UPCOMING_EVENT_2026.name} will be held in ${UPCOMING_EVENT_2026.month} ${UPCOMING_EVENT_2026.year} in Turku, Finland. ${UPCOMING_EVENT_2026.dateNote}`,
-    url: LINKS.lumaOrg,
+    description: `${UPCOMING_EVENT_2026.name} took place in ${UPCOMING_EVENT_2026.month} ${UPCOMING_EVENT_2026.year} in Turku, Finland. ${UPCOMING_EVENT_2026.dateNote}`,
+    url: `${ORG.baseUrl}/hackathon`,
+    startDate: UPCOMING_EVENT_2026.startDate,
+    endDate: UPCOMING_EVENT_2026.endDate,
     eventStatus: 'https://schema.org/EventScheduled' as Event['eventStatus'],
     eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
     location: {
