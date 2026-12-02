@@ -6,6 +6,11 @@
 /terms
 /code-of-conduct
 
+# Content pages (second slice)
+/production-support
+/research-to-market
+/finland-ai
+
 # Redesigned on migration (#145): intended differences in parity-exceptions.json
 /contact
 

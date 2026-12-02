@@ -2,7 +2,7 @@
 
 Contact: info@sinceai.fi
 Preferred-Citation: Since AI (https://sinceai.ai)
-Last-Updated: 2026-11-01
+Last-Updated: 2026-11-28
 
 # About
 Since AI is a global, execution-focused AI innovation ecosystem, run by the
@@ -85,7 +85,7 @@ Supporting: City of Turku, Business Turku, Aalto AI, AI Mad Lab
 - https://sinceai.ai/research-to-market — Academic bridge program
 - https://sinceai.ai/impact — Published metrics, methodology and case studies
 - https://sinceai.ai/press — Official statistics and boilerplate
-- https://sinceai.ai/events — Upcoming hackathons
+- https://sinceai.ai/events — Since AI hackathons, past and next
 - https://sinceai.ai/faq — Common questions
 - https://sinceai.ai/turku — Turku AI community
 - https://sinceai.ai/finland-ai — Finland AI community

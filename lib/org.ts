@@ -32,6 +32,8 @@ export const ORG = {
     infoEmail: "info@sinceai.fi",
     generalEmail: "riku.lauttia@sinceai.fi",
     partnershipEmail: "aarne.ollila@sinceai.fi",
+    /** Project support for hackathon builders after the event (organiser-owned mailbox, 28 Nov 2026). */
+    buildersEmail: "builders@sinceai.fi",
   },
   social: {
     discord: "https://discord.gg/vMWdrVUPws",
