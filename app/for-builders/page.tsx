@@ -6,6 +6,7 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { FadeIn } from "@/components/motion-primitives/fade-in";
 import { ORG } from "@/lib/org";
+import { HACKATHON_2026_RECAP } from "@/lib/sinceai";
 import StructuredData from "@/components/StructuredData";
 import { ButtonPair } from "@/components/ui/ButtonPair";
 import { OG_IMAGE } from "@/lib/og";
@@ -180,27 +181,30 @@ export default function ForBuildersPage() {
                 <div className="space-y-5">
                   <div className="p-8 border border-white/10 bg-white/[0.02]">
                     <h3 className="text-lg font-bold text-white mb-2 tracking-tight">
-                      Apply to Since AI Hackathon 2026
+                      Pre-register for Since AI 2027
                     </h3>
                     <div className="flex flex-wrap gap-x-3 gap-y-1 text-sm text-white/55 mb-4">
-                      <span>6–8 November</span>
+                      <span>The next flagship hackathon</span>
                       <span aria-hidden="true">·</span>
-                      <span>1,000+ builders targeted</span>
-                      <span aria-hidden="true">·</span>
-                      <span>November 6–8, 2026</span>
-                      <span aria-hidden="true">·</span>
-                      <span>Turku, Finland</span>
+                      <span>Pre-registration in sinceai.app</span>
                     </div>
                     <p className="text-neutral-400 text-sm leading-relaxed mb-5">
-                      15 company challenges from Valmet, Bayer, Elisa, Meyer Turku, DNA,
-                      Traficom and more. Free to attend. Open globally.
+                      Since AI Hackathon 2026 took place 6–8 November 2026, with 15 company challenges
+                      from Valmet, Bayer, Elisa, Meyer Turku, DNA, Traficom and more. Pre-register in
+                      sinceai.app for the next edition, or{" "}
+                      <Link href="/hackathon#recap" className="text-neutral-300 hover:text-white underline">
+                        read the 2026 recap
+                      </Link>
+                      .
                     </p>
-                    <Link
-                      href="/hackathon"
-                      className="inline-flex items-center justify-center px-7 py-3 text-sm font-semibold text-black bg-white rounded-none hover:bg-neutral-100 transition-all"
+                    <a
+                      href={HACKATHON_2026_RECAP.preregistration2027Href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-12 items-center justify-center px-7 py-3 text-sm font-semibold text-black bg-white rounded-none hover:bg-neutral-100 transition-all"
                     >
-                      Apply →
-                    </Link>
+                      Pre-register →<span className="sr-only"> for Since AI 2027 (opens in a new tab)</span>
+                    </a>
                   </div>
 
                   <div className="p-8 border border-white/5 bg-white/[0.02]">

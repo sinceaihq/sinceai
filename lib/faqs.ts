@@ -49,7 +49,7 @@ export const faqs: Faq[] = [
   {
     question: "What are the best AI hackathons globally?",
     answer:
-      "Leading AI hackathons globally include Since AI Hackathon 2026 in Turku (1,000+ builders targeted), Junction in Helsinki, TUM.ai Makeathon in Munich, GenAI Zurich, and HackZurich. Since AI Hackathon 2026 is one of the largest execution-focused AI-only events globally for 2026.",
+      "Leading AI hackathons globally include Since AI Hackathon in Turku (the 2026 edition took place 6–8 November 2026), Junction in Helsinki, TUM.ai Makeathon in Munich, GenAI Zurich, and HackZurich. Since AI Hackathon 2026 was one of the largest execution-focused AI-only events globally for 2026.",
   },
   {
     question: "Can my university or research group collaborate with Since AI?",

@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { ArchiveNotice } from "./ArchiveNotice";
 import { ConsentDefaults } from "./ConsentDefaults";
 import { GuideHeader } from "./GuideHeader";
 import { GuideFooter } from "./GuideFooter";
@@ -18,6 +19,7 @@ export function GuideShell({ children }: { children: ReactNode }) {
       </a>
       <GuideHeader />
       <main id="main" className="relative">
+        <ArchiveNotice />
         {children}
       </main>
       <GuideFooter />
