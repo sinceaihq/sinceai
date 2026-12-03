@@ -1,7 +1,7 @@
 // node --test test/  — after `npm run build:node` (server/node.mjs reads dist/server/http-contract.json).
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { headersFor, resolveFile } from "../server/node.mjs";
+import { fileHeaders, headersFor, resolveFile } from "../server/node.mjs";
 
 test("serves prerendered pages by their extensionless URL", () => {
   assert.match(resolveFile("/privacy") ?? "", /dist\/client\/privacy\.html$/);
@@ -26,4 +26,20 @@ test("applies the same headers as the Next.js site, noindex on the Field Guide o
   assert.equal(headersFor("/assets/guide/map.png")["X-Robots-Tag"], "noindex, nofollow, noimageindex");
   assert.equal(headersFor("/hackathon-2026-other")["X-Robots-Tag"], undefined);
   assert.equal(headersFor("/_astro/app.css")["Cache-Control"], "public, max-age=31536000, immutable");
+});
+
+test("the blog feed keeps the type the live site sends (PATH_HEADERS), matched on the file served", () => {
+  const feed = resolveFile("/blog/feed.xml");
+  assert.ok(feed, "the feed is built");
+  assert.deepEqual(fileHeaders(feed, 200), { "Content-Type": "application/rss+xml; charset=utf-8" });
+  // Other spellings that resolve to the same file get the same type; an error page never does.
+  for (const spelling of ["/blog/feed.xml/", "/blog/feed%2Exml"]) {
+    const f = resolveFile(spelling);
+    if (f) assert.deepEqual(fileHeaders(f, 200), { "Content-Type": "application/rss+xml; charset=utf-8" });
+  }
+  assert.deepEqual(fileHeaders(feed, 404), {});
+  assert.deepEqual(fileHeaders(resolveFile("/blog"), 200), {});
+  // The site-wide headers are unchanged.
+  assert.equal(headersFor("/blog/feed.xml")["X-Frame-Options"], "DENY");
+  assert.equal(headersFor("/blog/feed.xml")["Cache-Control"], "public, max-age=0, must-revalidate");
 });

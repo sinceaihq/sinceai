@@ -42,12 +42,21 @@ export const REDIRECTS: readonly Redirect[] = [
   ...GUIDE_ALIASES.map((r) => ({ ...r, status: 308 as const })),
 ];
 
+/**
+ * Files whose type or caching the extension does not say: they keep the headers the Next.js site
+ * sends (app/blog/feed.xml/route.ts), on every host.
+ */
+export const PATH_HEADERS: Readonly<Record<string, Readonly<Record<string, string>>>> = {
+  // Live sends the site-wide Cache-Control here too (the route's own max-age=3600 is overridden), so only the type.
+  "/blog/feed.xml": { "Content-Type": "application/rss+xml; charset=utf-8" },
+};
+
 /** Every header a response for `pathname` carries. */
 export function headersFor(pathname: string): Record<string, string> {
   const h: Record<string, string> = { ...SECURITY_HEADERS };
   if (isNoindexPath(pathname)) h["X-Robots-Tag"] = GUIDE_X_ROBOTS_TAG;
   h["Cache-Control"] = pathname.startsWith("/_astro/") ? IMMUTABLE_CACHE_CONTROL : HTML_CACHE_CONTROL;
-  return h;
+  return { ...h, ...PATH_HEADERS[pathname] };
 }
 
 /** Cloudflare static-assets `_headers` file with the same rules. */
@@ -62,6 +71,15 @@ export function cloudflareHeadersFile(): string {
     // Matching rules are combined, so the fingerprinted bundle detaches the HTML Cache-Control first.
     `/_astro/*\n  ! Cache-Control\n  Cache-Control: ${IMMUTABLE_CACHE_CONTROL}\n`,
     ...[GUIDE_BASE_PATH, `${GUIDE_BASE_PATH}/*`, `${GUIDE_ASSET_PATH}/*`].map((p) => block(p, { "X-Robots-Tag": GUIDE_X_ROBOTS_TAG })),
+    // Detach the inherited value first, as for /_astro/* above.
+    ...Object.entries(PATH_HEADERS).map(
+      ([p, headers]) =>
+        `${p}\n${Object.keys(headers)
+          .map((k) => `  ! ${k}`)
+          .join("\n")}\n${Object.entries(headers)
+          .map(([k, v]) => `  ${k}: ${v}`)
+          .join("\n")}\n`,
+    ),
   ].join("\n");
 }
 
@@ -73,5 +91,6 @@ export function httpContract() {
     immutableCacheControl: IMMUTABLE_CACHE_CONTROL,
     noindex: { exact: [GUIDE_BASE_PATH], prefixes: [`${GUIDE_BASE_PATH}/`, `${GUIDE_ASSET_PATH}/`], value: GUIDE_X_ROBOTS_TAG },
     redirects: REDIRECTS,
+    pathHeaders: PATH_HEADERS,
   };
 }
