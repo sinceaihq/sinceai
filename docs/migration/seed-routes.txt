@@ -1,0 +1,33 @@
+# Routes the inventory crawl always visits, besides /sitemap.xml and the links it finds.
+# One path per line; # starts a comment. See scripts/migration/inventory.mjs.
+
+# Machine-readable files
+/robots.txt
+/sitemap.xml
+/llms.txt
+/llms-full.txt
+/ai.txt
+/blog/feed.xml
+
+# Hackathon 2026 Field Guide: noindex, so not in the sitemap
+/hackathon-2026
+/hackathon-2026/guide
+/hackathon-2026/guide/builders
+/hackathon-2026/guide/challenge-partners
+/hackathon-2026/guide/partners
+/hackathon-2026/guide/judges
+/hackathon-2026/guide/speakers
+/hackathon-2026/guide/venue
+/hackathon-2026/guide/resources
+/hackathon-2026/guide/discord
+/hackathon-2026/guide/calendar/builders
+/hackathon-2026/guide/does-not-exist
+
+# Redirect sources (lib/redirects.ts)
+/stats
+/european-ai
+/hackathon-2026/guide/challenge-partners/tba-2
+/hackathon-2026/guide/calendar/challenge-partners/tba-2
+
+# Not found
+/this-page-does-not-exist

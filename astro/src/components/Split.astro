@@ -1,0 +1,18 @@
+---
+/** The two-column section of app/about/page.tsx (`Split`): a heading on the left, content on the right. */
+interface Props {
+  id: string;
+  title: string;
+  sectionId?: string;
+}
+const { id, title, sectionId } = Astro.props;
+---
+
+<section id={sectionId} aria-labelledby={id} class="border-t border-white/10 px-6 py-24 md:py-32">
+  <div class="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[1fr_2fr] lg:gap-16">
+    <h2 id={id} class="text-3xl font-bold tracking-tight text-white text-balance md:text-4xl">
+      {title}
+    </h2>
+    <div><slot /></div>
+  </div>
+</section>

@@ -1,0 +1,180 @@
+---
+/**
+ * Site header — port of components/layout/Navbar.tsx. The mobile menu is a native modal <dialog>:
+ * focus moves in and is trapped, Escape closes it, the page behind is inert, and focus returns to
+ * the menu button. Works without a framework; the only script opens/closes it and tints the bar on
+ * scroll.
+ */
+import { ORG } from "../../../lib/org";
+
+const NAV_LINKS = [
+  { label: "Hackathon", href: "/hackathon" },
+  { label: "Builders", href: "/for-builders" },
+  { label: "Partners", href: "/partners" },
+  { label: "About", href: "/about" },
+  { label: "Contact", href: "/contact" },
+] as const;
+
+/** Shown in the mobile menu under the main links. */
+const MORE_LINKS = [
+  { label: "Events", href: "/events" },
+  { label: "Projects", href: "/projects" },
+  { label: "Blog", href: "/blog" },
+  { label: "Impact", href: "/impact" },
+  { label: "FAQ", href: "/faq" },
+] as const;
+
+const pathname = Astro.url.pathname.replace(/\/$/, "") || "/";
+const isActive = (href: string) => pathname === href || (href !== "/" && pathname.startsWith(href + "/"));
+const focus = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-white";
+---
+
+<header
+  data-site-header
+  class="fixed top-0 left-0 right-0 z-50 w-full px-6 py-4 md:py-5 transition-[background-color,backdrop-filter,border-color] duration-300 border-b bg-transparent border-transparent data-[scrolled]:bg-black/75 data-[scrolled]:backdrop-blur-md data-[scrolled]:border-white/10"
+>
+  <div class="flex items-center justify-between mx-auto w-full max-w-6xl">
+    <a href="/" aria-label="Since AI — home" class={`-ml-2 inline-flex min-h-11 items-center px-2 ${focus}`}>
+      <img src="/assets/logo/sinceai-white.png" class="w-auto h-[28px]" alt="Since AI — Global AI builders community logo" width="28" height="28" />
+    </a>
+
+    <nav class="hidden md:flex items-center gap-8" aria-label="Main navigation">
+      {
+        NAV_LINKS.map(({ label, href }) => (
+          <a
+            href={href}
+            aria-current={isActive(href) ? "page" : undefined}
+            class:list={[
+              "text-[13px] font-normal no-underline transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white",
+              isActive(href) ? "text-white" : "text-neutral-400 hover:text-white",
+            ]}
+          >
+            {label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <a
+      href="https://sinceai.app/sign-up"
+      target="_blank"
+      rel="noopener noreferrer"
+      data-analytics-event="register_click"
+      class="hidden md:inline-block text-[13px] font-bold text-black bg-white rounded-none px-4 py-2 border border-white whitespace-nowrap transition-colors duration-300 hover:bg-neutral-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+    >
+      Apply →<span class="sr-only"> (opens in a new tab)</span>
+    </a>
+
+    <button
+      type="button"
+      data-menu-open
+      class={`md:hidden -mr-2 inline-flex h-11 w-11 items-center justify-center cursor-pointer text-neutral-300 hover:text-white transition-colors bg-transparent border-none ${focus}`}
+      aria-label="Open menu"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+    >
+      <svg width="20" height="14" viewBox="0 0 20 14" fill="none" aria-hidden="true">
+        <line x1="0" y1="1" x2="20" y2="1" stroke="currentColor" stroke-width="1.5"></line>
+        <line x1="0" y1="7" x2="20" y2="7" stroke="currentColor" stroke-width="1.5"></line>
+        <line x1="0" y1="13" x2="20" y2="13" stroke="currentColor" stroke-width="1.5"></line>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<dialog id="mobile-menu" class="site-menu" aria-label="Navigation menu">
+  <div class="flex min-h-full flex-col overflow-y-auto px-6 pt-4 pb-10">
+    <div class="flex items-center justify-between">
+      <a href="/" aria-label="Since AI — home" class="-ml-2 inline-flex min-h-11 items-center px-2">
+        <img src="/assets/logo/sinceai-white.png" class="w-auto h-[28px]" alt="Since AI — Global AI builders community logo" width="28" height="28" />
+      </a>
+      <button
+        type="button"
+        data-menu-close
+        autofocus
+        aria-label="Close menu"
+        class={`-mr-2 inline-flex h-11 w-11 items-center justify-center cursor-pointer text-neutral-300 hover:text-white transition-colors bg-transparent border-none ${focus}`}
+      >
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <line x1="1" y1="1" x2="15" y2="15" stroke="currentColor" stroke-width="1.5"></line>
+          <line x1="15" y1="1" x2="1" y2="15" stroke="currentColor" stroke-width="1.5"></line>
+        </svg>
+      </button>
+    </div>
+
+    <nav class="mt-12 flex flex-col" aria-label="Mobile navigation">
+      {
+        NAV_LINKS.map(({ label, href }) => (
+          <a
+            href={href}
+            aria-current={isActive(href) ? "page" : undefined}
+            class:list={[
+              "border-b border-white/10 py-4 text-4xl font-bold tracking-tight leading-none no-underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-white",
+              isActive(href) ? "text-white" : "text-neutral-300",
+            ]}
+          >
+            {label}
+          </a>
+        ))
+      }
+      <ul class="mt-8 grid grid-cols-2 gap-x-6">
+        {
+          MORE_LINKS.map(({ label, href }) => (
+            <li>
+              <a
+                href={href}
+                aria-current={isActive(href) ? "page" : undefined}
+                class={`flex min-h-11 items-center text-base text-neutral-400 hover:text-white ${focus}`}
+              >
+                {label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="mt-auto flex flex-col gap-3 pt-10">
+      <a
+        href="https://sinceai.app/sign-up"
+        target="_blank"
+        rel="noopener noreferrer"
+        data-analytics-event="register_click"
+        class={`inline-flex min-h-12 items-center justify-center text-sm font-bold text-black bg-white rounded-none px-5 py-3 transition-colors hover:bg-neutral-100 ${focus}`}
+      >
+        Apply for Hackathon 2026 →<span class="sr-only"> (opens in a new tab)</span>
+      </a>
+      <a
+        href={ORG.social.discord}
+        target="_blank"
+        rel="noopener noreferrer"
+        data-analytics-event="discord_join_click"
+        class={`inline-flex min-h-12 items-center justify-center text-sm font-semibold text-white border border-white/20 rounded-none px-5 py-3 transition-colors hover:border-white ${focus}`}
+      >
+        Join the community on Discord<span class="sr-only"> (opens in a new tab)</span>
+      </a>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  const header = document.querySelector<HTMLElement>("[data-site-header]");
+  const onScroll = () => header?.toggleAttribute("data-scrolled", window.scrollY > 10);
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
+
+  const menu = document.getElementById("mobile-menu") as HTMLDialogElement | null;
+  const opener = document.querySelector<HTMLButtonElement>("[data-menu-open]");
+  opener?.addEventListener("click", () => {
+    menu?.showModal();
+    opener.setAttribute("aria-expanded", "true");
+  });
+  document.querySelector("[data-menu-close]")?.addEventListener("click", () => menu?.close());
+  // The page behind does not scroll while the menu is open; focus goes back to the button on close
+  // (the browser does this for a modal dialog).
+  menu?.addEventListener("close", () => {
+    opener?.setAttribute("aria-expanded", "false");
+    document.documentElement.style.overflow = "";
+  });
+  opener?.addEventListener("click", () => (document.documentElement.style.overflow = "hidden"));
+</script>

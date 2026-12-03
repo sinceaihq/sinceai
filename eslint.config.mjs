@@ -14,6 +14,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // The Astro site (#142): checked by `astro check` in astro/, not by the Next.js rules.
+    "astro/**",
   ]),
 ]);
 

@@ -1,0 +1,51 @@
+# Routes the Astro site already serves, checked by `npm run parity` (astro/scripts/parity.mjs)
+# against docs/migration/baseline/. Add a route here in the same PR that migrates it.
+
+# Legal pages (first slice)
+/privacy
+/terms
+/code-of-conduct
+
+# Content pages
+/faq
+/research-to-market
+/production-support
+/finland-ai
+/for-builders
+/europe-ai
+/impact
+/ai-hackathons
+/press
+/events
+/about
+/partners
+/resources
+/projects
+/turku
+
+# Blog (posts: MDX rendered at build time with the site's own components)
+/blog
+/blog/feed.xml
+/blog/ai-hackathon-project-ideas
+/blog/best-ai-hackathons-in-europe
+/blog/hackathon-tech-stack-guide
+/blog/how-to-build-a-demo-in-72-hours
+/blog/how-to-form-a-hackathon-team
+/blog/how-to-win-an-ai-hackathon
+
+# Not found
+/this-page-does-not-exist
+
+# Redirects (lib/redirects.ts, next.config.ts)
+/stats
+/european-ai
+/hackathon-2026
+/hackathon-2026/guide/challenge-partners/tba-2
+/hackathon-2026/guide/calendar/challenge-partners/tba-2
+
+# Crawler files (#144): robots and sitemap from app/robots.ts and app/sitemap.ts; the .txt files from public/
+/robots.txt
+/sitemap.xml
+/llms.txt
+/llms-full.txt
+/ai.txt

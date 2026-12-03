@@ -1,0 +1,14 @@
+{
+  "$comment": "Performance budgets for the Astro site (#148). Bytes are gzip-compressed sizes of what loads before the load event. Change a budget only in a reviewed PR that says why; never to make a regression pass.",
+  "default": {
+    "scriptGzipBytes": 76800,
+    "stylesheetGzipBytes": 30720,
+    "eagerImageBytes": { "desktop": 512000, "mobile": 256000 },
+    "fontFiles": 2,
+    "requests": 25,
+    "cls": 0.1
+  },
+  "routes": {
+    "/": { "scriptGzipBytes": 153600 }
+  }
+}

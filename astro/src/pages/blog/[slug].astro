@@ -1,0 +1,205 @@
+---
+/**
+ * Port of app/blog/[slug]/page.tsx (text unchanged). One static page per post in lib/blog.ts; the
+ * body is the post's MDX rendered with the site's own components (../../lib/blog-body.ts).
+ */
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Icon from "../../components/Icon.astro";
+import type { PageMeta } from "../../lib/meta";
+import { renderPostBody } from "../../lib/blog-body";
+import { ORG } from "../../../../lib/org";
+import { BLOG_CATEGORIES, blogPosts, getAdjacentPosts, getArticleBody, getPostBySlug } from "../../../../lib/blog";
+import { getAuthor } from "../../../../lib/authors";
+import { getArticleSchema, getBreadcrumbSchema, getPostFAQSchema, getPostUrl } from "../../../../lib/schema";
+
+export function getStaticPaths() {
+  return blogPosts.map((post) => ({ params: { slug: post.slug } }));
+}
+
+const { slug } = Astro.params;
+const post = getPostBySlug(slug!)!;
+const body = renderPostBody(post.slug);
+
+const formatDate = (dateString: string) =>
+  new Date(dateString).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
+
+const url = getPostUrl(post.slug);
+const author = getAuthor(post.author);
+const ogImage = `${ORG.baseUrl}/api/og/blog?slug=${post.slug}`;
+const meta: PageMeta = {
+  title: `${post.title} | Since AI`,
+  description: post.description,
+  canonical: url,
+  keywords: post.keywords,
+  author: { name: author.name, url: author.linkedin },
+  rss: `${ORG.baseUrl}/blog/feed.xml`,
+  // app/blog/layout.tsx `other`, inherited by every post.
+  other: { "article:section": "AI & Technology" },
+  og: {
+    locale: "en_US",
+    title: post.title,
+    description: post.description,
+    url,
+    type: "article",
+    image: { url: ogImage, width: 1200, height: 630, alt: post.title },
+  },
+  article: { publishedTime: post.datePublished, modifiedTime: post.dateModified, authors: [author.name], tags: post.tags },
+  twitter: { card: "summary_large_image", title: post.title, description: post.description },
+};
+
+const toc = post.toc;
+const { previous, next } = getAdjacentPosts(post.slug);
+const category = BLOG_CATEGORIES[post.category];
+const articleSchema = getArticleSchema(post, { articleBody: getArticleBody(post) });
+const faqSchema = getPostFAQSchema(post);
+const breadcrumbSchema = getBreadcrumbSchema([
+  { name: "Home", url: ORG.baseUrl },
+  { name: "Blog", url: `${ORG.baseUrl}/blog` },
+  { name: post.title, url },
+]);
+const initials = author.name
+  .split(" ")
+  .map((n) => n[0])
+  .join("");
+---
+
+<BaseLayout meta={meta} schema={[articleSchema, ...(faqSchema ? [faqSchema] : []), breadcrumbSchema]}>
+  <main class="flex flex-col w-full bg-black min-h-screen">
+    <article class="w-full px-6 py-24 md:py-32">
+      <div class="max-w-3xl mx-auto">
+        <nav aria-label="Breadcrumb" class="mb-10">
+          <ol class="flex items-center gap-1.5 text-sm text-white/55">
+            <li><a href="/" class="hover:text-neutral-300 transition-colors">Home</a></li>
+            <li aria-hidden="true">/</li>
+            <li><a href="/blog" class="hover:text-neutral-300 transition-colors">Blog</a></li>
+            <li aria-hidden="true">/</li>
+            <li class="text-neutral-300 truncate max-w-[200px] sm:max-w-none">{category.label}</li>
+          </ol>
+        </nav>
+
+        <header class="mb-12">
+          <div class="flex flex-wrap gap-2 mb-6">
+            <span class="px-3 py-1 text-xs font-medium text-neutral-300 bg-white/5 border border-white/10 rounded-full">{category.label}</span>
+            {
+              post.tags.slice(0, 3).map((tag) => (
+                <span class="px-3 py-1 text-xs font-medium text-neutral-400 bg-white/[0.02] border border-white/5 rounded-full">{tag}</span>
+              ))
+            }
+          </div>
+          <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold text-white tracking-tight leading-tight mb-6">{post.title}</h1>
+          <p class="text-lg md:text-xl text-neutral-400 leading-relaxed mb-6">{post.excerpt}</p>
+          <div class="flex flex-wrap items-center gap-5 text-sm text-white/55">
+            <span class="flex items-center gap-1.5">
+              <Icon name="Calendar" class="w-3.5 h-3.5" />
+              <time datetime={post.datePublished}>{formatDate(post.datePublished)}</time>
+            </span>
+            <span class="flex items-center gap-1.5">
+              <Icon name="Clock" class="w-3.5 h-3.5" />
+              {post.readingTime} min read
+            </span>
+            <span>
+              By{" "}
+              <a href={author.linkedin} target="_blank" rel="noopener noreferrer author" class="text-neutral-300 hover:text-white transition-colors">{author.name}</a>
+            </span>
+          </div>
+        </header>
+
+        <aside class="mb-12 border-l-2 border-white/20 bg-white/[0.02] p-6">
+          <p class="text-xs font-mono uppercase tracking-widest text-white/55 mb-2">Key takeaway</p>
+          <p class="text-lg text-neutral-200 leading-relaxed">{post.keyTakeaway}</p>
+        </aside>
+
+        {
+          toc.length > 2 && (
+            <nav aria-label="Table of contents" class="mb-12 border border-white/10 bg-white/[0.02] p-6">
+              <p class="text-xs font-mono uppercase tracking-widest text-white/55 mb-4">On this page</p>
+              <ol class="space-y-2">
+                {toc.map((item) => (
+                  <li>
+                    <a href={`#${item.id}`} class="text-sm text-neutral-400 hover:text-white transition-colors">{item.label}</a>
+                  </li>
+                ))}
+              </ol>
+            </nav>
+          )
+        }
+
+        <div set:html={body} />
+
+        {
+          post.faqs.length > 0 && (
+            <section class="mt-16 pt-12 border-t border-white/10">
+              <h2 class="text-2xl md:text-3xl font-bold text-white tracking-tight mb-8">Frequently asked questions</h2>
+              <div class="space-y-6">
+                {post.faqs.map((faq) => (
+                  <div class="border border-white/5 bg-white/[0.02] p-6">
+                    <h3 class="text-lg font-bold text-white mb-3">{faq.question}</h3>
+                    <p class="text-neutral-400 leading-relaxed">{faq.answer}</p>
+                  </div>
+                ))}
+              </div>
+            </section>
+          )
+        }
+
+        <section class="mt-16 pt-12 border-t border-white/10">
+          <div class="flex flex-col sm:flex-row sm:items-start gap-4">
+            <div aria-hidden="true" class="shrink-0 w-12 h-12 rounded-full bg-white/10 border border-white/10 flex items-center justify-center text-white font-bold">{initials}</div>
+            <div>
+              <p class="text-xs font-mono uppercase tracking-widest text-white/55 mb-1">Written by</p>
+              <p class="text-white font-bold">{author.name}</p>
+              <p class="text-sm text-white/55 mb-2">{author.role}</p>
+              <p class="text-neutral-400 leading-relaxed mb-3">{author.bio}</p>
+              <a href={author.linkedin} target="_blank" rel="noopener noreferrer author" class="text-sm text-white underline decoration-white/30 underline-offset-4 hover:decoration-white transition-colors">Connect on LinkedIn</a>
+            </div>
+          </div>
+        </section>
+
+        <section class="mt-16 border border-white/10 bg-white/[0.02] p-8">
+          <h2 class="text-2xl font-bold text-white tracking-tight mb-3">Build it at the Since AI Hackathon</h2>
+          <p class="text-neutral-400 leading-relaxed mb-6">
+            Put these playbooks into practice with serious teams on real company challenges in Turku, Finland.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-4">
+            <a href="/hackathon" class="bg-white text-black rounded-none px-6 py-3 font-semibold hover:bg-neutral-100 transition-colors cursor-pointer text-center">Explore the Hackathon</a>
+            <a href="/for-builders" class="border border-white/20 text-white rounded-none px-6 py-3 font-semibold hover:border-white transition-colors cursor-pointer text-center">Join as a Builder</a>
+          </div>
+        </section>
+
+        {
+          (previous || next) && (
+            <nav aria-label="More posts" class="mt-16 pt-12 border-t border-white/10 grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {previous ? (
+                <a href={`/blog/${previous.slug}`} class="group flex flex-col p-6 border border-white/10 bg-white/[0.02] hover:border-white/20 hover:bg-white/[0.03] transition-colors">
+                  <span class="flex items-center gap-1.5 text-xs text-white/55 mb-2">
+                    <Icon name="ArrowLeft" class="w-3.5 h-3.5" />
+                    Previous
+                  </span>
+                  <span class="text-white font-semibold group-hover:text-neutral-200 transition-colors">{previous.title}</span>
+                </a>
+              ) : (
+                <span />
+              )}
+              {next && (
+                <a href={`/blog/${next.slug}`} class="group flex flex-col p-6 border border-white/10 bg-white/[0.02] hover:border-white/20 hover:bg-white/[0.03] transition-colors sm:text-right">
+                  <span class="flex items-center gap-1.5 text-xs text-white/55 mb-2 sm:justify-end">
+                    Next
+                    <Icon name="ArrowRight" class="w-3.5 h-3.5" />
+                  </span>
+                  <span class="text-white font-semibold group-hover:text-neutral-200 transition-colors">{next.title}</span>
+                </a>
+              )}
+            </nav>
+          )
+        }
+
+        <div class="mt-12 text-center">
+          <a href="/blog" class="inline-flex items-center gap-1.5 text-sm text-neutral-400 hover:text-white transition-colors">
+            <Icon name="ArrowLeft" class="w-3.5 h-3.5" />
+            All posts
+          </a>
+        </div>
+      </div>
+    </article>
+  </main>
+</BaseLayout>

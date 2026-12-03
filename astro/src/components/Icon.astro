@@ -1,0 +1,21 @@
+---
+/**
+ * A lucide icon with exactly the markup the Next.js site renders (lucide-react), produced at build
+ * time on the server: no React reaches the browser. Add an icon to ICONS before using it.
+ */
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Calendar, ChevronRight, Clock, Download, ExternalLink, Mail, MapPin, Search } from "lucide-react";
+
+const ICONS = { ArrowLeft, ArrowRight, ArrowUpRight, Calendar, ChevronRight, Clock, Download, ExternalLink, Mail, MapPin, Search } as const;
+export type IconName = keyof typeof ICONS;
+
+interface Props {
+  name: IconName;
+  class?: string;
+}
+const { name, class: className } = Astro.props;
+const svg = renderToStaticMarkup(createElement(ICONS[name], { className }));
+---
+
+<Fragment set:html={svg} />
