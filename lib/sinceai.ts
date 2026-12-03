@@ -26,7 +26,7 @@ export const FIRST_EVENT = {
   type: "Hackathon",
 } as const;
 
-// Upcoming Event (2026)
+// The 2026 flagship event (concluded 8 Nov 2026; the name is kept so existing imports stay stable)
 export const UPCOMING_EVENT_2026 = {
   name: "Since AI Hackathon 2026",
   // Operational schedule (Field Guide, lib/hackathon-2026/facts.ts): check-in opens Fri 15:00,
@@ -79,13 +79,45 @@ export const HACKATHON_2026_PARTNERS = {
 } as const;
 
 /**
- * Volunteer applications for Since AI Hackathon 2026 (organiser, 26 Oct 2026: still open). A link to the
- * public Google Form only — never to its responses. Remove the CTA when applications close.
+ * Since AI Hackathon 2026 has concluded (6–8 November 2026, Turku). Organiser-confirmed facts, 28 Nov 2026.
+ *
+ * Participant workflows — photos, the feedback survey, next steps — live in the authenticated platform
+ * (sinceai.app), never on this public site: no private storage, album or survey links here.
+ * Never add attendance numbers, winners or statistics until the organisers have confirmed them.
  */
-export const VOLUNTEER_2026 = {
-  href: "https://docs.google.com/forms/d/e/1FAIpQLSdro-RK8jjZ8BVLXq4ij8m4FcBUOl7Z3QycKwFCFj-xub7dqQ/viewform?usp=dialog",
-  label: "Become a volunteer",
+export const HACKATHON_2026_RECAP = {
+  dateRange: "6–8 November 2026",
+  place: "Turku, Finland",
+  /** The participant portal. Signed-out visitors are sent to sign in and come back here. */
+  participantPortalHref: "https://sinceai.app/dashboard",
+  /** Pre-registration for the next edition. */
+  preregistration2027Href: "https://sinceai.app/events/since-ai-2027",
+  /**
+   * The one statement on project support after the event. It promises mentoring to the selected top
+   * teams only — never funding, investment or individual meetings for everyone.
+   */
+  projectSupport:
+    "Selected top teams get two months of development and commercialisation mentoring, counted from their first kickoff meeting. Every participant, winner or not, is welcome to ask us for project support.",
 } as const;
+
+/** One approved highlight photo of Hackathon 2026, shown in the recap. */
+export interface HighlightPhoto {
+  /** A pre-sized, compressed file under public/assets/images/hackathon-2026/ (never a private storage link). */
+  src: string;
+  width: number;
+  height: number;
+  /** Describes what the photo shows, for screen readers. */
+  alt: string;
+  /** The photographer, as the media owner wants them credited. */
+  credit: string;
+}
+
+/**
+ * PLACEHOLDER — approved highlight photos (pending media owner sign-off).
+ * Empty on purpose: the recap shows no gallery until the media owner has approved each image, its
+ * credit and its alt text. Add only rights-cleared images that are already approved for public use.
+ */
+export const HACKATHON_2026_HIGHLIGHT_PHOTOS: readonly HighlightPhoto[] = [];
 
 /** "Valmet, Bayer, … and Europress" */
 export const HACKATHON_2026_CHALLENGE_LIST = `${HACKATHON_2026_PARTNERS.challengePartners.slice(0, -1).join(", ")} and ${HACKATHON_2026_PARTNERS.challengePartners.at(-1)}`;
@@ -117,9 +149,9 @@ export const COPY = {
   eventDateRange: "November 21–23, 2025",
   eventDateShort: "Nov 21–23, 2025",
   
-  // Upcoming 2026 event
+  // The 2026 event (concluded)
   upcomingEventLineShort: "Since AI Hackathon 2026 — November 6–8, 2026, Turku.",
-  upcomingEventLineLong: "Since AI Hackathon 2026 will be held November 6 15:00 - November 8 15:30, 2026 at EduCity in Turku, Finland.",
+  upcomingEventLineLong: "Since AI Hackathon 2026 took place November 6–8, 2026 at EduCity, BioCity and Joki in Turku, Finland.",
 } as const;
 
 // Helper function to get year for copyright, etc.

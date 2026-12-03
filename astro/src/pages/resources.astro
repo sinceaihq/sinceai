@@ -1,0 +1,273 @@
+---
+/** Port of app/resources/page.tsx (text unchanged). */
+import BaseLayout from "../layouts/BaseLayout.astro";
+import NewsletterSignup from "../components/NewsletterSignup.astro";
+import type { PageMeta } from "../lib/meta";
+import { ORG } from "../../../lib/org";
+import { getBreadcrumbSchema } from "../../../lib/schema";
+import { blogPosts } from "../../../lib/blog";
+
+const meta: PageMeta = {
+  title: "AI Development Resources | Since AI Community Guides & Tools",
+  description:
+    "Comprehensive AI development resources from Since AI. Hackathon guides, tech stack recommendations, project ideas, and curated tools for AI builders.",
+  canonical: "https://sinceai.ai/resources",
+  // A single string in the Next.js metadata: kept whole so the tag is byte-identical.
+  keywords: ["ai resources, ai development tools, ai learning, hackathon resources, ai guides, ai tools, ai development resources"],
+  og: {
+    title: "AI Development Resources | Since AI Community Guides & Tools",
+    description:
+      "Comprehensive AI development resources from Since AI. Hackathon guides, tech stack recommendations, project ideas, and curated tools for AI builders.",
+    url: "https://sinceai.ai/resources",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "AI Development Resources | Since AI Community Guides & Tools",
+    description:
+      "Comprehensive AI development resources from Since AI. Hackathon guides, tech stack recommendations, project ideas, and curated tools for AI builders.",
+  },
+};
+
+const breadcrumbSchema = getBreadcrumbSchema([
+  { name: "Home", url: ORG.baseUrl },
+  { name: "Resources", url: `${ORG.baseUrl}/resources` },
+]);
+---
+
+<BaseLayout meta={meta} schema={[breadcrumbSchema]}>
+  <main class="flex flex-col w-full bg-black min-h-screen">
+        <div class="w-full max-w-4xl mx-auto px-6 py-32 md:py-40">
+          <div class="fade-in">
+            <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white mb-8 tracking-tight leading-tight">
+              AI Development Resources
+            </h1>
+
+            <div class="prose prose-invert prose-neutral max-w-none">
+              <p class="text-xl md:text-2xl text-neutral-300 leading-relaxed mb-8">
+                Curated resources from the Since AI community to help you build better
+                AI applications, win hackathons, and ship production systems.
+              </p>
+
+              <section class="mb-12">
+                <h2 class="text-3xl font-bold text-white mb-6 tracking-tight">
+                  Our Published Guides
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  {blogPosts.map((post) => (
+                    <div class="p-6 border border-white/5 bg-white/[0.02]">
+                      <h3 class="text-lg font-bold text-white mb-2">{post.title}</h3>
+                      <p class="text-neutral-400 text-sm leading-relaxed mb-3">
+                        {post.excerpt}
+                      </p>
+                      <p class="text-white/55 text-xs mb-3">
+                        {post.readingTime} min read
+                      </p>
+                      <a
+                        href={`/blog/${post.slug}`}
+                        class="text-white hover:text-neutral-300 underline text-sm"
+                      >
+                        Read Guide &rarr;
+                      </a>
+                    </div>
+                  ))}
+                </div>
+              </section>
+
+              <section class="mb-12">
+                <h2 class="text-3xl font-bold text-white mb-6 tracking-tight">
+                  Tools &amp; Frameworks We Recommend
+                </h2>
+
+                <h3 class="text-2xl font-bold text-white mb-4">AI Development</h3>
+                <div class="space-y-3 mb-8">
+                  {[
+                    { name: "OpenAI API", desc: "Industry-standard LLM API for prototyping and production" },
+                    { name: "Anthropic Claude", desc: "Production-grade AI with strong safety and reasoning" },
+                    { name: "LangChain", desc: "Framework for building LLM-powered applications" },
+                    { name: "LlamaIndex", desc: "Data framework for RAG applications" },
+                    { name: "Hugging Face", desc: "Model hub, datasets, and deployment platform" },
+                  ].map((tool) => (
+                    <div class="flex items-start gap-3 text-neutral-300">
+                      <span class="text-white font-bold mt-1">&bull;</span>
+                      <span><strong class="text-white">{tool.name}:</strong> {tool.desc}</span>
+                    </div>
+                  ))}
+                </div>
+
+                <h3 class="text-2xl font-bold text-white mb-4">Web Development</h3>
+                <div class="space-y-3 mb-8">
+                  {[
+                    { name: "Next.js", desc: "React framework, ideal for hackathon speed and production apps" },
+                    { name: "FastAPI", desc: "Python web framework, perfect for AI backends" },
+                    { name: "Tailwind CSS", desc: "Utility-first CSS for rapid UI development" },
+                    { name: "Vercel", desc: "One-click deployment for Next.js applications" },
+                    { name: "Railway", desc: "Easy backend and database deployment" },
+                  ].map((tool) => (
+                    <div class="flex items-start gap-3 text-neutral-300">
+                      <span class="text-white font-bold mt-1">&bull;</span>
+                      <span><strong class="text-white">{tool.name}:</strong> {tool.desc}</span>
+                    </div>
+                  ))}
+                </div>
+
+                <h3 class="text-2xl font-bold text-white mb-4">Data &amp; Vector Stores</h3>
+                <div class="space-y-3 mb-8">
+                  {[
+                    { name: "Pinecone", desc: "Managed vector database for RAG applications" },
+                    { name: "Weaviate", desc: "Open-source vector database with multi-modal support" },
+                    { name: "ChromaDB", desc: "Lightweight embeddings database for prototyping" },
+                    { name: "Supabase", desc: "PostgreSQL with pgvector for hybrid applications" },
+                  ].map((tool) => (
+                    <div class="flex items-start gap-3 text-neutral-300">
+                      <span class="text-white font-bold mt-1">&bull;</span>
+                      <span><strong class="text-white">{tool.name}:</strong> {tool.desc}</span>
+                    </div>
+                  ))}
+                </div>
+
+                <h3 class="text-2xl font-bold text-white mb-4">Development Tools</h3>
+                <div class="space-y-3 mb-8">
+                  {[
+                    { name: "Cursor", desc: "AI-powered code editor for rapid development" },
+                    { name: "GitHub Copilot", desc: "AI pair programmer integrated in your editor" },
+                    { name: "Postman", desc: "API testing and documentation" },
+                    { name: "Sentry", desc: "Error monitoring and performance tracking" },
+                  ].map((tool) => (
+                    <div class="flex items-start gap-3 text-neutral-300">
+                      <span class="text-white font-bold mt-1">&bull;</span>
+                      <span><strong class="text-white">{tool.name}:</strong> {tool.desc}</span>
+                    </div>
+                  ))}
+                </div>
+              </section>
+
+              <section class="mb-12">
+                <h2 class="text-3xl font-bold text-white mb-6 tracking-tight">
+                  External Resources We Trust
+                </h2>
+
+                <h3 class="text-2xl font-bold text-white mb-4">Learning AI</h3>
+                <div class="space-y-3 mb-8">
+                  <div class="flex items-start gap-3 text-neutral-300">
+                    <span class="text-white font-bold mt-1">&bull;</span>
+                    <span><strong class="text-white">DeepLearning.AI:</strong> Andrew Ng&apos;s courses on machine learning and AI</span>
+                  </div>
+                  <div class="flex items-start gap-3 text-neutral-300">
+                    <span class="text-white font-bold mt-1">&bull;</span>
+                    <span><strong class="text-white">Hugging Face Course:</strong> NLP and transformers hands-on training</span>
+                  </div>
+                  <div class="flex items-start gap-3 text-neutral-300">
+                    <span class="text-white font-bold mt-1">&bull;</span>
+                    <span><strong class="text-white">Full Stack Deep Learning:</strong> Production ML engineering course</span>
+                  </div>
+                </div>
+
+                <h3 class="text-2xl font-bold text-white mb-4">AI News &amp; Research</h3>
+                <div class="space-y-3 mb-8">
+                  <div class="flex items-start gap-3 text-neutral-300">
+                    <span class="text-white font-bold mt-1">&bull;</span>
+                    <span><strong class="text-white">arXiv:</strong> Latest AI and ML research papers</span>
+                  </div>
+                  <div class="flex items-start gap-3 text-neutral-300">
+                    <span class="text-white font-bold mt-1">&bull;</span>
+                    <span><strong class="text-white">Papers With Code:</strong> Research papers with open-source implementations</span>
+                  </div>
+                  <div class="flex items-start gap-3 text-neutral-300">
+                    <span class="text-white font-bold mt-1">&bull;</span>
+                    <span><strong class="text-white">Import AI Newsletter:</strong> Weekly curated AI news and analysis</span>
+                  </div>
+                </div>
+              </section>
+
+              <section class="mb-12">
+                <h2 class="text-3xl font-bold text-white mb-6 tracking-tight">
+                  Since AI Project Showcase
+                </h2>
+                <p class="text-neutral-300 leading-relaxed mb-4">
+                  Learn from real projects built at Since AI hackathons — 30+ production-deployed
+                  AI systems with technical deep-dives and case studies.
+                </p>
+                <ul class="space-y-3 text-neutral-300 mb-4">
+                  <li class="flex items-start gap-3">
+                    <span class="text-white font-bold mt-1">&bull;</span>
+                    <span>Technical architecture decisions and lessons learned</span>
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <span class="text-white font-bold mt-1">&bull;</span>
+                    <span>Production deployment case studies (Kongsberg, Sandvik)</span>
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <span class="text-white font-bold mt-1">&bull;</span>
+                    <span>Open-source code where available</span>
+                  </li>
+                </ul>
+                <p class="text-neutral-400">
+                  <a href="/projects" class="text-white hover:text-neutral-300 underline">
+                    View all 30+ projects &rarr;
+                  </a>
+                </p>
+              </section>
+
+              <section class="mb-12 p-8 border border-white/10 bg-white/[0.02]">
+                <h2 class="text-2xl font-bold text-white mb-4 tracking-tight">
+                  Want to Contribute?
+                </h2>
+                <p class="text-neutral-300 mb-4">
+                  Have a resource to share with the Since AI community? We welcome
+                  contributions from developers, researchers, and builders.
+                </p>
+                <div class="space-y-2 text-neutral-400 text-sm">
+                  <p>&bull; Share in Discord:{" "}
+                    <a href={ORG.social.discord} target="_blank" rel="noopener noreferrer" class="text-white hover:text-neutral-300 underline">
+                      discord.gg/vMWdrVUPws
+                    </a>
+                  </p>
+                  <p>&bull; Submit via email:{" "}
+                    <a href={`mailto:${ORG.contact.infoEmail}`} class="text-white hover:text-neutral-300 underline">
+                      {ORG.contact.infoEmail}
+                    </a>
+                  </p>
+                  <p>&bull; Contribute to our{" "}
+                    <a href={ORG.social.github} target="_blank" rel="noopener noreferrer" class="text-white hover:text-neutral-300 underline">
+                      open-source repos on GitHub
+                    </a>
+                  </p>
+                  <p>&bull; Use our open models, datasets and demos on{" "}
+                    <a href={ORG.social.huggingface} target="_blank" rel="noopener noreferrer" class="text-white hover:text-neutral-300 underline">
+                      Hugging Face
+                    </a>
+                  </p>
+                </div>
+              </section>
+
+              <section class="mb-12">
+                <NewsletterSignup />
+              </section>
+
+              <section class="mb-12">
+                <h2 class="text-2xl font-bold text-white mb-4 tracking-tight">
+                  Explore More
+                </h2>
+                <div class="flex flex-wrap gap-3">
+                  <a href="/blog" class="text-neutral-400 hover:text-white underline">Blog</a>
+                  <span class="text-neutral-600" aria-hidden="true">&bull;</span>
+                  <a href="/projects" class="text-neutral-400 hover:text-white underline">Projects</a>
+                  <span class="text-neutral-600" aria-hidden="true">&bull;</span>
+                  <a href="/production-support" class="text-neutral-400 hover:text-white underline">Production Support</a>
+                  <span class="text-neutral-600" aria-hidden="true">&bull;</span>
+                  <a href="/events" class="text-neutral-400 hover:text-white underline">Events</a>
+                  <span class="text-neutral-600" aria-hidden="true">&bull;</span>
+                  <a href="/faq" class="text-neutral-400 hover:text-white underline">FAQ</a>
+                </div>
+              </section>
+
+              <p class="text-xs text-white/55 mt-16 pt-6 border-t border-white/5">
+                Last updated: February 2026
+              </p>
+            </div>
+          </div>
+        </div>
+      </main>
+
+</BaseLayout>
