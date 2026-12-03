@@ -103,7 +103,8 @@ export const HACKATHON_2026_RECAP = {
 /**
  * Since AI Hackathon 2027 (#134): the dates are confirmed by the organiser (29 Nov 2026) — Friday
  * 15 to Sunday 17 October 2027, Turku, Finland. Venue, opening and closing times, schedule, partners,
- * and capacity are NOT confirmed: never add them here until they are. The cash prize minimum is (2 Dec 2026). Dates are local calendar
+ * and capacity are NOT confirmed: never add them here until they are. The cash prize minimum is confirmed
+ * below (2 Dec 2026). Dates are local calendar
  * dates in Europe/Helsinki, kept as dates (no clock time, no UTC conversion).
  */
 export const NEXT_EVENT_2027 = {
