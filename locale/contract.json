@@ -1,0 +1,34 @@
+{
+  "$comment": "Since AI locale contract. One copy per repository (sinceai, sinceai-platform, mobile), kept byte-identical by scripts/locale/sync.mjs --check --against. Organiser decision 2 Dec 2026 (platform #536, website #149).",
+  "version": "1.0.0",
+  "defaultLocale": "en",
+  "locales": [
+    { "code": "en", "nativeName": "English", "englishName": "English", "ogLocale": "en_US", "dir": "ltr" },
+    { "code": "de", "nativeName": "Deutsch", "englishName": "German", "ogLocale": "de_DE", "dir": "ltr" },
+    { "code": "fr", "nativeName": "Français", "englishName": "French", "ogLocale": "fr_FR", "dir": "ltr" },
+    { "code": "nl", "nativeName": "Nederlands", "englishName": "Dutch", "ogLocale": "nl_NL", "dir": "ltr" },
+    { "code": "pl", "nativeName": "Polski", "englishName": "Polish", "ogLocale": "pl_PL", "dir": "ltr" },
+    { "code": "it", "nativeName": "Italiano", "englishName": "Italian", "ogLocale": "it_IT", "dir": "ltr" },
+    { "code": "es", "nativeName": "Español", "englishName": "Spanish", "ogLocale": "es_ES", "dir": "ltr" },
+    { "code": "fi", "nativeName": "Suomi", "englishName": "Finnish", "ogLocale": "fi_FI", "dir": "ltr" },
+    { "code": "sv", "nativeName": "Svenska", "englishName": "Swedish", "ogLocale": "sv_SE", "dir": "ltr" }
+  ],
+  "precedence": ["explicit", "saved", "browser", "countrySuggestion", "default"],
+  "countrySuggestions": {
+    "$comment": "Coarse suggestion only, never applied automatically and never a redirect. Countries with more than one official language at national level (FI, BE, CH, LU, CA, IE, MT and others) are deliberately absent: a country does not imply a language. Regional co-official languages (as in ES or PE) do not exclude a country, since the suggestion is only an offer.",
+    "AT": "de", "DE": "de", "LI": "de",
+    "FR": "fr", "MC": "fr",
+    "NL": "nl",
+    "PL": "pl",
+    "IT": "it", "SM": "it",
+    "ES": "es", "MX": "es", "AR": "es", "CO": "es", "CL": "es", "PE": "es", "UY": "es", "EC": "es",
+    "SE": "sv"
+  },
+  "preferences": {
+    "localeCookie": "sinceai_locale",
+    "timeZoneCookie": "sinceai_tz",
+    "maxAgeDays": 365,
+    "$comment": "Both cookies are written only when the person explicitly chooses; nothing is stored for an automatic choice. No raw IP is ever stored. A time-zone cookie holds an IANA zone name; its absence means automatic (the device zone)."
+  },
+  "eventTimeZone": "Europe/Helsinki"
+}

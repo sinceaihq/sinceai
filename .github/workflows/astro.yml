@@ -8,6 +8,8 @@ on:
     branches: ["main"]
     paths:
       - "astro/**"
+      - "locale/**"
+      - "scripts/locale/**"
       - "docs/migration/**"
       - "scripts/migration/**"
       # Shared facts and data the Astro pages import (org, schema, faqs, reach, partners, blog …).
@@ -25,6 +27,8 @@ on:
   pull_request:
     paths:
       - "astro/**"
+      - "locale/**"
+      - "scripts/locale/**"
       - "docs/migration/**"
       - "scripts/migration/**"
       # Shared facts and data the Astro pages import (org, schema, faqs, reach, partners, blog …).
@@ -71,6 +75,9 @@ jobs:
 
       - name: Type and template check
         run: npx astro check
+
+      - name: Locale contract (nine languages, shared with sinceai-platform, #149)
+        run: node ../scripts/locale/sync.mjs --check
 
       - name: Parity with production (Cloudflare and Node builds)
         run: npm run parity

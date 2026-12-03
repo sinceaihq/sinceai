@@ -38,3 +38,7 @@ Recorded but not enforced: `Cache-Control` (the host decides), `Content-Type` ch
 the obsolete `X-XSS-Protection`. Enforced: `Content-Security-Policy`, `Strict-Transport-Security`,
 `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`,
 `Cross-Origin-Opener-Policy` and `X-Robots-Tag`.
+
+The next flagship event (#138): `astro/src/lib/flagship.ts` reads the platform's public contract, `GET https://sinceai.app/api/public/flagship-event` (schemaVersion 1, platform #519). It validates the answer strictly. If the platform cannot be reached, it falls back to the approved 2027 facts, but only until that event ends, and never with a prize claim or an Apply button. `astro/test/fixtures/flagship-v1.json` is the shared contract example.
+
+Release gates, budgets and the definition of done: [QUALITY-GATES.md](QUALITY-GATES.md) (#148).

@@ -10,6 +10,8 @@ declare global {
 }
 
 export function updateConsent(state: ConsentValue): void {
+  // Other consent-aware loaders (Cloudflare Web Analytics, #153) listen for the choice.
+  window.dispatchEvent(new CustomEvent("sinceai:consent", { detail: state }));
   if (typeof window.gtag !== "function") return;
   window.gtag("consent", "update", {
     ad_storage: state,

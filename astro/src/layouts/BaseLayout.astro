@@ -11,6 +11,7 @@ import CookieConsent from "../components/CookieConsent.astro";
 import { GA_ID } from "../../../lib/gtag";
 import { jsonLd, ORGANIZATION_SCHEMA, WEBSITE_SCHEMA } from "../lib/structured-data";
 import { DEFAULT_OG_IMAGE, ROOT_META, type PageMeta } from "../lib/meta";
+import { beaconLoader, siteToken } from "../lib/web-analytics";
 
 interface Props {
   meta: PageMeta;
@@ -32,6 +33,11 @@ function gtag(){dataLayer.push(arguments);}
 gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied', wait_for_update: 500 });
 gtag('set', 'url_passthrough', true);
 gtag('set', 'ads_data_redaction', true);`;
+
+// Cloudflare Web Analytics (#153): off unless a site token is set at build time; by default it waits
+// for analytics consent. See docs/migration/CLOUDFLARE-WEB-ANALYTICS.md.
+const cfToken = siteToken(import.meta.env.PUBLIC_CF_WEB_ANALYTICS_TOKEN);
+const cfRequireConsent = import.meta.env.PUBLIC_CF_WEB_ANALYTICS_REQUIRE_CONSENT !== "false";
 
 // gtag.js loads on the first sign of a person (or after 15 s), in an idle period.
 // Same behaviour as components/analytics/GoogleAnalytics.tsx.
@@ -115,5 +121,6 @@ const gaLoader = `(function () {
     <Footer />
     <CookieConsent />
     <script is:inline set:html={gaLoader} />
+    {cfToken && <script is:inline set:html={beaconLoader(cfToken, cfRequireConsent)} />}
   </body>
 </html>
