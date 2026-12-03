@@ -21,6 +21,7 @@
 /partners
 /resources
 /projects
+/turku
 
 # Blog (posts: MDX rendered at build time with the site's own components)
 /blog
