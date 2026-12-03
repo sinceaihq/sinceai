@@ -1,6 +1,6 @@
 /*
- * sinceai.ai base styles on Astro. Faithful to app/globals.css of the Next.js site until the #139
- * redesign lands. Once the shared brand contract is on main (#154), import
+ * sinceai.ai base styles on Astro. Brand D1/D2 (approved 29 Nov 2026): Inter is the primary family;
+ * JetBrains Mono is for genuine technical content only (code, commands, IDs, schedule times). Once the shared brand contract is on main (#154), import
  * ../../../brand/dist/tokens.css here so new work uses the --sai-* tokens.
  */
 @import "tailwindcss";
@@ -43,6 +43,7 @@
   --space-xl: 4rem;
   --space-2xl: 6rem;
   --space-3xl: 10rem;
+  --text-body: 15px;
   --text-lg: 18px;
   --text-headline-sm: clamp(36px, 6vw, 64px);
   --text-headline-lg: clamp(48px, 8vw, 96px);
@@ -52,11 +53,18 @@
 }
 
 @layer base {
+  code,
+  kbd,
+  pre,
+  samp {
+    font-family: var(--font-mono);
+  }
   body {
     background: var(--color-bg);
     color: var(--color-fg);
-    font-family: var(--font-mono);
-    font-size: var(--text-sm);
+    font-family: var(--font-sans);
+    /* Inter at 13 px (the old mono size) reads small: 15 px body, small labels keep --text-sm. */
+    font-size: var(--text-body);
     line-height: 1.6;
     font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
     -webkit-font-smoothing: antialiased;
