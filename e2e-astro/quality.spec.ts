@@ -19,9 +19,27 @@ const PAGES = ROUTES.filter((r) => BASELINE.pages.find((p) => p.path === r)?.sta
 /** The widths #148 lists; one sweep per page instead of a project per width. */
 const WIDTHS = [320, 360, 375, 390, 414, 430, 480, 768, 820, 1024, 1280, 1366, 1440, 1920, 2560, 3840];
 
+/**
+ * The page as a visitor reads it: fonts loaded and every finite, time-based animation finished. The
+ * 0.8 s `.fade-in` entrance starts at opacity 0.01 and axe multiplies text colour by that opacity, so a
+ * check landing in its first ~250 ms reports `text-white/55` lines at 2–4:1 instead of their 6.3:1.
+ * Infinite loops (`animate-pulse`) and scroll-driven animations (`.fade-in-view`, the story timeline)
+ * have no end on the document timeline and are not waited for.
+ */
 async function settled(page: Page) {
   await page.evaluate(async () => {
     await document.fonts.ready;
+    await Promise.all(
+      document
+        .getAnimations()
+        .filter(
+          (a) =>
+            a.playState === "running" &&
+            a.timeline === document.timeline &&
+            Number.isFinite(a.effect?.getComputedTiming().endTime),
+        )
+        .map((a) => a.finished.catch(() => undefined)),
+    );
     await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
   });
 }
