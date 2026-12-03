@@ -26,7 +26,16 @@ export default defineConfig({
     ? undefined
     : {
         command: `node astro/server/node.mjs`,
-        env: { PORT: String(PORT) },
+        // A configured contact form (#145) so its fields are under test; the address goes nowhere
+        // (port 9, discard), and no test submits it.
+        env: {
+          PORT: String(PORT),
+          CONTACT_INTAKE_URL: "http://127.0.0.1:9/api/contact/enquiries",
+          CONTACT_INTAKE_TOKEN: "quality-gate-only-not-a-real-credential",
+          // Cloudflare's documented always-pass test site key; the widget script itself is answered
+          // locally by the spec (e2e-astro/quality.spec.ts), so nothing reaches Cloudflare.
+          TURNSTILE_SITE_KEY: "1x00000000000000000000AA",
+        },
         url: `http://localhost:${PORT}/privacy`,
         reuseExistingServer: true,
         timeout: 60_000,

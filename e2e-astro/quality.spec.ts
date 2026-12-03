@@ -3,6 +3,24 @@ import { expect, test, type Page } from "@playwright/test";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 
+// The contact form's Turnstile widget (#145): its script is answered here with a stand-in that fills
+// the token field as the real widget does, so the gate never depends on Cloudflare.
+const TURNSTILE_STAND_IN = `
+  for (const el of document.querySelectorAll(".cf-turnstile")) {
+    const input = document.createElement("input");
+    input.type = "hidden";
+    input.name = "cf-turnstile-response";
+    input.value = "quality-gate-token";
+    el.append(input);
+  }
+  window.turnstile = { reset() {} };
+`;
+test.beforeEach(async ({ page }) => {
+  await page.route("https://challenges.cloudflare.com/**", (route) =>
+    route.fulfill({ contentType: "application/javascript", body: TURNSTILE_STAND_IN }),
+  );
+});
+
 /**
  * Release gate for the migrated Astro routes (#148). Every route in docs/migration/migrated-routes.txt
  * that answers 200 is a page under test; redirects and the 404 probe are covered by `npm run parity`.
@@ -147,5 +165,51 @@ test.describe("cookie consent", () => {
     await page.getByRole("button", { name: "Manage cookie preferences" }).click();
     await page.waitForLoadState("load");
     await expect(banner).toBeVisible();
+  });
+});
+
+test.describe("contact form (#145)", () => {
+  test("labelled fields; errors are announced, linked and focused; a failed send keeps the draft", async ({ page }) => {
+    await page.goto("/contact");
+    const form = page.locator("[data-contact-form]");
+    await expect(form).toBeVisible();
+    for (const name of ["Name", "Email", "Organisation (optional)", "Topic", "Message"]) {
+      await expect(page.getByLabel(name, { exact: true })).toBeVisible();
+    }
+    // Invalid: the server answers 400 and the enhanced form marks the fields.
+    await page.getByLabel("Email", { exact: true }).fill("nope");
+    await page.getByRole("button", { name: "Send message" }).click();
+    await expect(page.getByLabel("Name", { exact: true })).toBeFocused();
+    await expect(page.getByLabel("Name", { exact: true })).toHaveAttribute("aria-invalid", "true");
+    await expect(page.locator("#contact-email-error")).toBeVisible();
+    await expect(page.locator("[data-contact-status]")).toContainText("Check the highlighted fields");
+    // Valid, but the intake is unreachable in this test: no false "received", the draft stays.
+    await page.getByLabel("Name", { exact: true }).fill("Synthetic Tester");
+    await page.getByLabel("Email", { exact: true }).fill("tester@example.invalid");
+    await page.getByLabel("Topic", { exact: true }).selectOption("GENERAL");
+    await page.getByLabel("Message", { exact: true }).fill("Draft that must survive");
+    await page.getByRole("button", { name: "Send message" }).click();
+    await expect(page.locator("[data-contact-status]")).toContainText("could not be sent right now");
+    await expect(page.locator("[data-contact-status]")).not.toContainText("received");
+    await expect(page.getByLabel("Message", { exact: true })).toHaveValue("Draft that must survive");
+    await expect(page.getByRole("button", { name: "Send message" })).toBeEnabled();
+  });
+
+  test("the human check loads only once the visitor starts on the form", async ({ page }) => {
+    const toCloudflare: string[] = [];
+    page.on("request", (r) => {
+      if (r.url().startsWith("https://challenges.cloudflare.com/")) toCloudflare.push(r.url());
+    });
+    await page.goto("/contact");
+    await page.waitForLoadState("networkidle");
+    expect(toCloudflare).toEqual([]);
+    await page.getByLabel("Name", { exact: true }).focus();
+    await expect.poll(() => toCloudflare.length).toBeGreaterThan(0);
+    await expect(page.locator('[name="cf-turnstile-response"]')).toHaveValue("quality-gate-token");
+  });
+
+  test("a partnership CTA preselects the topic", async ({ page }) => {
+    await page.goto("/contact?topic=partnership");
+    await expect(page.getByLabel("Topic", { exact: true })).toHaveValue("PARTNERSHIP");
   });
 });
