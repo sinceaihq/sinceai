@@ -5,9 +5,9 @@
  */
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { ArrowRight, Calendar, Download, ExternalLink, Mail, MapPin } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Calendar, ChevronRight, Clock, Download, ExternalLink, Mail, MapPin, Search } from "lucide-react";
 
-const ICONS = { ArrowRight, Calendar, Download, ExternalLink, Mail, MapPin } as const;
+const ICONS = { ArrowLeft, ArrowRight, ArrowUpRight, Calendar, ChevronRight, Clock, Download, ExternalLink, Mail, MapPin, Search } as const;
 export type IconName = keyof typeof ICONS;
 
 interface Props {

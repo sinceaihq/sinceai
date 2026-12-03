@@ -4,6 +4,7 @@ import cloudflare from "@astrojs/cloudflare";
 import node from "@astrojs/node";
 import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "astro/config";
+import { compile } from "@mdx-js/mdx";
 import { cloudflareHeadersFile, httpContract, REDIRECTS } from "./src/lib/http";
 
 /**
@@ -14,6 +15,20 @@ import { cloudflareHeadersFile, httpContract, REDIRECTS } from "./src/lib/http";
  */
 const target = process.env.SINCEAI_ADAPTER === "node" ? "node" : "cloudflare";
 const repoRoot = fileURLToPath(new URL("..", import.meta.url));
+
+/**
+ * Blog post bodies (content/blog/*.mdx) compiled to ordinary JS modules at build time, with the same
+ * options the Next.js site uses (next.config.ts: createMDX({}) — no plugins, React JSX). Compiling here
+ * instead of evaluating at render time matters: the Cloudflare prerenderer forbids eval.
+ */
+const blogMdx = {
+  name: "sinceai-blog-mdx",
+  async transform(code: string, id: string) {
+    if (!id.endsWith(".mdx")) return null;
+    const out = await compile(code, { jsxImportSource: "react", development: false });
+    return { code: String(out.value), map: null };
+  },
+};
 
 export default defineConfig({
   site: "https://sinceai.ai",
@@ -28,7 +43,16 @@ export default defineConfig({
   adapter: target === "node" ? node({ mode: "middleware" }) : cloudflare({ imageService: "passthrough" }),
   redirects: Object.fromEntries(REDIRECTS.map((r) => [r.source, { destination: r.destination, status: r.status }])),
   vite: {
-    plugins: [tailwindcss()],
+    plugins: [tailwindcss(), blogMdx],
+    // mdx-components.tsx (the Next.js site's MDX mapping) imports next/link; Next.js is not an Astro
+    // dependency, and on the server next/link only renders <a href>, which the shim does.
+    // dedupe: these always resolve from astro/node_modules, also when imported from repo-root files,
+    // so the build does not depend on the root install and there is one React.
+    resolve: {
+      alias: { "next/link": fileURLToPath(new URL("./src/lib/next-link-shim.ts", import.meta.url)) },
+      // clsx and tailwind-merge: imported by lib/utils.ts, which mdx-components.tsx uses (slugify).
+      dedupe: ["react", "react-dom", "clsx", "tailwind-merge"],
+    },
     // Shared typed facts (lib/org.ts, lib/redirects.ts …) and the brand contract live in the repo root.
     server: { fs: { allow: [repoRoot] } },
   },

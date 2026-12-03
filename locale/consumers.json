@@ -1,0 +1,4 @@
+{
+  "$comment": "The website builds astro/ with the repository root visible (vite server.fs.allow), so it imports locale/ directly and needs no copies.",
+  "copies": []
+}

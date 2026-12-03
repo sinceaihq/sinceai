@@ -4,6 +4,8 @@
  * ../../../brand/dist/tokens.css here so new work uses the --sai-* tokens.
  */
 @import "tailwindcss";
+/* Blog bodies are rendered with the site's own mdx-components.tsx (src/lib/blog-body.ts): scan it too. */
+@source "../../../mdx-components.tsx";
 
 /* Same files as app/fonts (brand/manifest.json pins their bytes). */
 @font-face {
