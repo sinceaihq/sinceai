@@ -5,7 +5,7 @@ import SmoothScroll from "@/components/smoothScroll";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { Calendar, MapPin, ExternalLink, ArrowRight } from "lucide-react";
-import { FIRST_EVENT, COPY, LINKS, HACKATHON_2026_RECAP } from "@/lib/sinceai";
+import { FIRST_EVENT, COPY, LINKS, HACKATHON_2026_RECAP, NEXT_EVENT_2027 } from "@/lib/sinceai";
 import { ButtonPair } from "@/components/ui/ButtonPair";
 
 export default function EventsPage() {
@@ -97,12 +97,12 @@ export default function EventsPage() {
                       </a>
 
                       <a
-                        href={HACKATHON_2026_RECAP.preregistration2027Href}
+                        href={NEXT_EVENT_2027.preregistrationHref}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="inline-flex items-center justify-center px-6 py-3 text-base font-semibold text-white border border-white/20 rounded-none hover:bg-white/5 transition-all duration-300 group"
                       >
-                        Pre-register for Since AI 2027
+                        Pre-register for Since AI 2027 · <span className="whitespace-nowrap">{NEXT_EVENT_2027.dateRange}</span>
                         <ExternalLink className="w-4 h-4 ml-2" aria-hidden="true" />
                         <span className="sr-only"> (opens in a new tab)</span>
                       </a>
