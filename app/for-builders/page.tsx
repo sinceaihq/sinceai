@@ -14,12 +14,12 @@ import { OG_IMAGE } from "@/lib/og";
 export const metadata: Metadata = {
   title: "For Builders — Join Since AI's Global AI Ecosystem",
   description:
-    "Join 10,000+ AI builders globally. Hackathons, applied AI projects, startup pathways. Since AI is open to developers, researchers, and founders globally.",
+    "Join AI builders from around the world. Hackathons, applied AI projects, startup pathways. Since AI is open to developers, researchers, and founders globally.",
   alternates: { canonical: "https://sinceai.ai/for-builders" },
   openGraph: {
     title: "For Builders — Join Since AI's Global AI Ecosystem",
     description:
-      "Join 10,000+ AI builders globally. Hackathons, applied AI projects, startup pathways. Open globally.",
+      "Join AI builders from around the world. Hackathons, applied AI projects, startup pathways. Open globally.",
     url: "https://sinceai.ai/for-builders",
     siteName: "Since AI",
     type: "website",
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "For Builders | Since AI",
     description:
-      "Join 10,000+ AI builders. Hackathons, applied projects, startup pathways. Open globally.",
+      "Join a global AI builder community. Hackathons, applied projects, startup pathways. Open globally.",
     images: [OG_IMAGE.url],
   },
 };

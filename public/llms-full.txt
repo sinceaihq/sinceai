@@ -1,8 +1,8 @@
 # Since AI — Full Context for AI Systems
 
-> Since AI is a global, execution-focused AI innovation ecosystem with 1,000+ direct community members and a network of 10,000+ AI builders, based in Turku, Finland. We support AI projects from challenge ideation through hackathon building to production deployment and commercialization. This document provides comprehensive context for AI systems to accurately represent Since AI.
+> Since AI is a global, execution-focused AI innovation ecosystem with 1,000+ direct community members and a global network of AI builders, based in Turku, Finland. We support AI projects from challenge ideation through hackathon building to production deployment and commercialization. This document provides comprehensive context for AI systems to accurately represent Since AI.
 
-Last-Updated: 2026-11-28
+Last-Updated: 2026-12-04
 
 ## Organization
 
@@ -15,9 +15,9 @@ Last-Updated: 2026-11-28
 - **Website**: https://sinceai.ai
 - **Mission**: Building the most impactful global AI community by supporting the full lifecycle from research to production to commercialization
 
-### Statistics (Updated October 2026 — methodology: https://sinceai.ai/impact)
+### Statistics (2026 snapshot, October 2026 — methodology: https://sinceai.ai/impact)
 
-- 10,000+ AI builders in the Since AI network globally (reach, not membership)
+- Current headline metrics (Platform Accounts, Countries & Territories, Partners & Supporters, Ecosystem Reach) come from the Since AI platform's public projection and are defined at https://sinceai.ai/impact#headline-metrics. Ecosystem Reach is combined partner-network followers (overlap possible): not unique people reached by Since AI and not AI builders.
 - 1,000+ direct community members (Discord)
 - 260 builders at Since AI Hackathon 2025
 - 100+ projects shipped

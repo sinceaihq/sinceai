@@ -14,8 +14,8 @@ export function FinalCta() {
           Build what comes next.
         </h2>
         <p className="mx-auto mt-6 max-w-2xl text-base md:text-lg text-neutral-300 leading-relaxed text-pretty">
-          Pre-register for Since AI 2027, bring a real challenge as a partner, or join {ORG.stats.network} builders in
-          the community.
+          Pre-register for Since AI 2027, bring a real challenge as a partner, or join the builder
+          community.
         </p>
         <div className="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
           <TrackedLink

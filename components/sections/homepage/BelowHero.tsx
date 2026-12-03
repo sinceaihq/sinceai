@@ -4,7 +4,6 @@ import { FeaturedSpeakers, Judges } from "@/components/sections/hackathon";
 import { FadeInView } from "@/components/motion-primitives/fade-in";
 import { TrackedLink } from "@/components/analytics/TrackedLink";
 import { ANALYTICS_EVENTS } from "@/lib/gtag";
-import { ORG } from "@/lib/org";
 import { PARTNERS, type Partner } from "@/lib/partners";
 import { HACKATHON_2026_PARTNERS, HACKATHON_2026_RECAP, MLH_2027 } from "@/lib/sinceai";
 import { SectionIntro } from "./SectionIntro";
@@ -111,13 +110,13 @@ const STAGES: {
     programs: [
       {
         title: "Hackathons",
-        body: "Weekend hackathons on real challenges from leading companies, with mentors, tools and data from day one. The flagship brings 1,000+ builders to Finland every November.",
+        body: "Weekend hackathons on real challenges from leading companies, with mentors, tools and data from day one. The flagship brings builders from around the world to Turku, Finland every year.",
         href: "/hackathon",
         cta: "Since AI Hackathon 2026",
       },
       {
         title: "Global builder community",
-        body: `${ORG.stats.network} builders in ${ORG.stats.countries} countries — on Discord, at events and on the Since AI platform, where builders find teams, challenges and each other.`,
+        body: "Builders from around the world — on Discord, at events and on the Since AI platform, where builders find teams, challenges and each other.",
         href: "/for-builders",
         cta: "For builders",
       },
@@ -250,7 +249,7 @@ function Ecosystem() {
           id="home-ecosystem-title"
           eyebrow="// ecosystem"
           title="Built with leading companies, investors and communities."
-          lede={`${ORG.stats.partners} partners and supporters across technology, industry, capital, research and the global builder community.`}
+          lede="Partners and supporters across technology, industry, capital, research and the global builder community."
         />
         <div className="mt-14 space-y-12">
           {ECOSYSTEM.map((group) => (

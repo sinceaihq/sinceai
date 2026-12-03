@@ -57,7 +57,6 @@ describe("files for AI assistants", () => {
     const full = texts.find(([f]) => f.endsWith("llms-full.txt"))![1];
     const ai = texts.find(([f]) => f.endsWith("ai.txt"))![1];
     for (const text of [full, ai]) {
-      expect(text).toContain(ORG.stats.network);
       expect(text).toContain(ORG.stats.members);
       expect(text).toContain(ORG.stats.projects);
       expect(text).toContain(ORG.stats.countries);
@@ -65,6 +64,14 @@ describe("files for AI assistants", () => {
       expect(text).not.toMatch(/30\+ partners|supporters: 30\+/);
       expect(text).toContain("https://sinceai.ai/impact");
       expect(text).not.toMatch(/Europe's only|10\+ countries|15\+ (partner|industry)/i);
+    }
+  });
+
+  it("make no unapproved headline claim and point to the headline metric definitions (#523)", () => {
+    for (const [file, text] of texts) {
+      expect({ file, hit: /10,000\+|100,000\+/.test(text) }).toEqual({ file, hit: false });
+      expect({ file, hit: text.includes("https://sinceai.ai/impact#headline-metrics") }).toEqual({ file, hit: true });
+      expect({ file, hit: /Ecosystem Reach is combined partner-network followers/.test(text) }).toEqual({ file, hit: true });
     }
   });
 

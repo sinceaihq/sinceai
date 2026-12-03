@@ -31,13 +31,14 @@ const [hqX, hqY] = JSON.parse(hqSrc.match(/HQ[^=]*= (\[[^\]]+\])/)[1]);
 
 const logo = fs.readFileSync(path.resolve("public/assets/logo/SINCE AI full white.png")).toString("base64");
 
-// Figures as published in lib/org.ts (ORG.stats), lib/sinceai.ts and on the pages these cards stand for.
+// Facts as published on the pages these cards stand for. The site card carries no headline metric: those
+// come from the platform's public projection (#523) and change, while a share image is fixed at build time.
 const CARDS = [
   {
     file: "sinceai.png",
     kicker: "",
     title: "Where frontier AI becomes shipped products.",
-    facts: [["10,000+", "AI builders"], ["120+", "countries"], ["100+", "partners"]],
+    facts: [["Real", "company challenges"], ["8 weeks", "production support"], ["Open", "worldwide"]],
     url: "sinceai.ai",
   },
   {

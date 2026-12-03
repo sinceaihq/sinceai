@@ -1,6 +1,5 @@
 import { WORLD_MAP } from "@/lib/world-map.generated";
 import { HQ } from "@/lib/ecosystem-cities.generated";
-import { ORG } from "@/lib/org";
 import { EcosystemMapLive } from "./EcosystemMapLive";
 
 /**
@@ -25,7 +24,7 @@ export function EcosystemMap() {
           <svg
             viewBox={`0 0 ${cols} ${rows}`}
             role="img"
-            aria-label={`World map of the Since AI ecosystem: builders in ${ORG.stats.countries} countries on six continents, with the headquarters in Turku, Finland.`}
+            aria-label="World map of the Since AI ecosystem: builders on six continents, with the headquarters in Turku, Finland."
             className="absolute inset-0 block h-full w-full"
           >
             <path d={land} className="eco-land" />

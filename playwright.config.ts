@@ -19,6 +19,8 @@ const launchOptions = { args: ["--use-angle=swiftshader", "--enable-unsafe-swift
 
 export default defineConfig({
   testDir: "./e2e",
+  // Needs the projection fixture and its own server: playwright.metrics.config.ts.
+  testIgnore: "home-metrics.spec.ts",
   timeout: 90_000,
   expect: { timeout: 15_000 },
   fullyParallel: true,

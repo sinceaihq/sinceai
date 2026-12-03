@@ -15,12 +15,12 @@ export const metadata: Metadata = {
   title:
     "Partner with Since AI — AI Talent, Challenges and Pilots",
   description:
-    "Reach 10,000+ AI builders worldwide: sponsor Since AI Hackathon 2026 challenges, recruit top AI talent and run applied AI pilots with proven builders.",
+    "Reach AI builders worldwide: sponsor Since AI Hackathon 2026 challenges, recruit top AI talent and run applied AI pilots with proven builders.",
   alternates: { canonical: "https://sinceai.ai/partners" },
   openGraph: {
     title: "Partner with Since AI — Recruit AI Talent, Sponsor Hackathon Challenges",
     description:
-      "Access 10,000+ AI builders globally. Sponsor Since AI Hackathon 2026 challenges, recruit top AI talent, and run applied AI pilots.",
+      "Work with AI builders worldwide. Sponsor Since AI Hackathon 2026 challenges, recruit top AI talent, and run applied AI pilots.",
     url: "https://sinceai.ai/partners",
     siteName: "Since AI",
     type: "website",
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Partner with Since AI",
     description:
-      "Access 10,000+ AI builders. Sponsor Hackathon 2026, recruit talent, run AI pilots.",
+      "Work with AI builders worldwide. Sponsor Hackathon 2026, recruit talent, run AI pilots.",
     images: [OG_IMAGE.url],
   },
 };
