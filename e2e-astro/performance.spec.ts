@@ -44,10 +44,16 @@ interface Loaded {
 async function firstVisit(page: Page, route: string) {
   const loaded: Loaded[] = [];
   const pending: Promise<void>[] = [];
+  // Collection ends once the visit is measured. A request that finishes later (a lazy image the
+  // scroll-through started) is not part of it, and reading it would race the page closing at the
+  // end of the test: "request.response: Target page, context or browser has been closed", an
+  // unhandled rejection that failed WebKit and iPhone runs at random.
+  let collecting = true;
   page.on("requestfinished", (req: Request) => {
+    if (!collecting) return;
     pending.push(
       (async () => {
-        const res = await req.response();
+        const res = await req.response().catch(() => null);
         if (!res) return;
         const body = await res.body().catch(() => Buffer.alloc(0));
         const compressible = ["document", "script", "stylesheet", "fetch", "xhr"].includes(req.resourceType());
@@ -104,6 +110,7 @@ async function firstVisit(page: Page, route: string) {
     scrollTo(0, 0);
   });
   await Promise.all(pending);
+  collecting = false;
   const vitals = await page.evaluate(() => {
     const w = window as unknown as { __cls: number; __lcp: number; __longTasks: number };
     return { cls: w.__cls, lcpMs: Math.round(w.__lcp), blockingMs: Math.round(w.__longTasks) };
