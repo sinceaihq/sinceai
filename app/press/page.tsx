@@ -9,7 +9,6 @@ import { ORG } from "@/lib/org";
 
 export default function PressPage() {
   const stats = [
-    { label: "AI builders in our network", value: ORG.stats.network },
     { label: "Builders targeted at Hackathon 2026", value: ORG.stats.hackathon2026Target },
     { label: "Partners & supporters", value: ORG.stats.partners },
     { label: "Builders at Hackathon 2025", value: ORG.stats.hackathonParticipants },
@@ -35,8 +34,8 @@ export default function PressPage() {
             
             <div className="prose prose-invert prose-neutral max-w-none">
               <p className="text-xl text-neutral-300 leading-relaxed mb-8">
-                Since AI is a global, execution-focused AI innovation ecosystem with 10,000+ AI builders in
-                its network and 1,000+ community members, run by the Finnish non-profit Since AI ry. We support
+                Since AI is a global, execution-focused AI innovation ecosystem of AI builders, partners
+                and 1,000+ community members, run by the Finnish non-profit Since AI ry. We support
                 AI projects from challenge ideation through hackathon building to production deployment and
                 commercialization.
               </p>
@@ -51,7 +50,7 @@ export default function PressPage() {
                 <h2 className="text-3xl font-bold text-white mb-6 tracking-tight">
                   Quick Facts
                 </h2>
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-8">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-8">
                   {stats.map((stat, index) => (
                     <div key={index} className="text-center p-6 border border-white/10 bg-white/[0.02]">
                       <div className="text-3xl md:text-4xl font-bold text-white mb-2">
@@ -136,7 +135,7 @@ export default function PressPage() {
                   </li>
                   <li className="flex items-start gap-3">
                     <span className="text-white font-bold mt-1">•</span>
-                    <span>Grew to a {ORG.stats.network} builder network and {ORG.stats.members} community members since 2025</span>
+                    <span>Grew to {ORG.stats.members} community members since 2025</span>
                   </li>
                   <li className="flex items-start gap-3">
                     <span className="text-white font-bold mt-1">•</span>
@@ -348,8 +347,8 @@ export default function PressPage() {
                     <p className="text-neutral-300 leading-relaxed italic">
                       Since AI is a global, execution-focused AI innovation ecosystem, run by the Finnish
                       non-profit Since AI ry. We support AI projects end to end — from challenge ideation
-                      through hackathon building to production deployment and commercialization. 10,000+ AI
-                      builders in the network and 100+ partners and supporters, including Google for Developers,
+                      through hackathon building to production deployment and commercialization. A global
+                      network of AI builders and 100+ partners and supporters, including Google for Developers,
                       ElevenLabs, Valmet and Bayer.
                     </p>
                   </div>
@@ -360,7 +359,7 @@ export default function PressPage() {
                       Since AI is a global, execution-focused AI innovation ecosystem, founded in 2025 and run by
                       the Finnish non-profit Since AI ry. Since AI runs high-intensity hackathons on real challenges
                       from industry partners and supports the strongest teams after the event, with eight weeks of
-                      production support. Its network counts 10,000+ AI builders in 120+ countries and 100+ partners
+                      production support. Its network spans AI builders worldwide and 100+ partners
                       and supporters, including Google for Developers, ElevenLabs, Valmet, Bayer and Antler. The
                       flagship event, Since AI Hackathon 2026, brings 1,000+ builders to Turku, Finland on 6–8
                       November 2026. Learn more: sinceai.ai
@@ -372,7 +371,7 @@ export default function PressPage() {
                     <p className="text-neutral-300 leading-relaxed italic">
                       Since AI is a global, execution-focused AI innovation ecosystem that turns frontier AI into
                       shipped products. Founded in 2025 and run by the Finnish non-profit Since AI ry (Business ID
-                      3593920-2), it connects 10,000+ AI builders in 120+ countries with leading companies,
+                      3593920-2), it connects AI builders from around the world with leading companies,
                       research groups and investors. Since AI works across the whole path: it designs hackathon
                       challenges together with companies, runs high-intensity hackathons, gives the strongest teams
                       eight weeks of production support, and connects founders with capital partners such as

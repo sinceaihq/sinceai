@@ -1,5 +1,13 @@
 ---
-/** Port of components/sections/homepage/PartnersSection.tsx: the three partner tiers as logo grids. */
+/**
+ * Port of components/sections/homepage/PartnersSection.tsx: the three partner tiers as logo grids.
+ *
+ * About 110 logos. `loading="lazy"` alone does not hold them back: browsers fetch lazy images that are
+ * within 1,250–2,500 px of the viewport, which on /partners is every logo, before the load event (#148).
+ * So each logo ships inside <noscript> — with JavaScript off it is the same lazy <img> as before — and
+ * the script below puts it into the page when its fixed-size box comes within LOGO_MARGIN of the
+ * viewport. The box keeps its size either way, so nothing shifts, and nothing animates.
+ */
 import FillImage from "./FillImage.astro";
 import { tier1Partners, tier2Partners, tier3Partners, type Partner } from "../../../lib/partners";
 
@@ -53,16 +61,18 @@ const light = "rounded-md bg-white p-1.5 opacity-55 group-hover:opacity-100 tran
                     class={`relative flex-shrink-0 ${tier.box} ${partner.surface === "light" ? light : ""}`}
                     data-partner-surface={partner.surface}
                   >
-                    <div class="relative h-full w-full">
-                      <FillImage
-                        src={partner.logo}
-                        alt={`${partner.name} logo — Since AI partner`}
-                        class={
-                          partner.surface === "light"
-                            ? "object-contain object-center"
-                            : "object-contain object-center grayscale opacity-45 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-300"
-                        }
-                      />
+                    <div class="relative h-full w-full" data-partner-logo>
+                      <noscript>
+                        <FillImage
+                          src={partner.logo}
+                          alt={`${partner.name} logo — Since AI partner`}
+                          class={
+                            partner.surface === "light"
+                              ? "object-contain object-center"
+                              : "object-contain object-center grayscale opacity-45 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-300"
+                          }
+                        />
+                      </noscript>
                     </div>
                   </div>
                 </a>
@@ -74,3 +84,30 @@ const light = "rounded-md bg-white p-1.5 opacity-55 group-hover:opacity-100 tran
     }
   </div>
 </section>
+
+<script>
+  // Logos load when their box comes within this distance of the viewport (see the comment above).
+  const LOGO_MARGIN = "200px 0px";
+  const show = (box: Element) => {
+    const fallback = box.querySelector("noscript");
+    if (!fallback) return;
+    // With scripting on, <noscript> holds its markup as text: the same <img> the server rendered.
+    const t = document.createElement("template");
+    t.innerHTML = fallback.textContent ?? "";
+    fallback.replaceWith(t.content);
+  };
+  const boxes = document.querySelectorAll("[data-partner-logo]");
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (!e.isIntersecting) continue;
+          io.unobserve(e.target);
+          show(e.target);
+        }
+      },
+      { rootMargin: LOGO_MARGIN },
+    );
+    boxes.forEach((b) => io.observe(b));
+  } else boxes.forEach(show);
+</script>

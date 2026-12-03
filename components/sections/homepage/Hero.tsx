@@ -6,6 +6,7 @@ import { ORG } from "@/lib/org";
 import { ANALYTICS_EVENTS } from "@/lib/gtag";
 import { EcosystemMap } from "./EcosystemMap";
 import { ReachMetrics } from "./ReachMetrics";
+import { REACH } from "@/lib/reach";
 
 const COMMUNITY = [
   { name: "Discord", href: ORG.social.discord, Icon: FaDiscord, event: ANALYTICS_EVENTS.DISCORD_JOIN_CLICK },
@@ -90,7 +91,7 @@ export function Hero() {
               ))}
             </div>
             <p className="max-w-xs text-sm leading-snug text-neutral-400 sm:ml-auto sm:text-right">
-              Every light is a city where Since AI builders study or work.
+              Lights mark the countries of sinceai.app members and Hackathon 2026 applicants ({REACH.asOfLabel} snapshot).
               <span className="hidden md:inline"> Hover to explore.</span>
               <span className="md:hidden"> Tap to explore.</span>
             </p>

@@ -129,7 +129,7 @@ const CHAPTERS: { when: string; where: string; title: string; body: ReactNode; n
     title: "You.",
     body: (
       <>
-        Since AI grows the way it started: with builders who want to ship. Join {ORG.stats.network} of them on Discord
+        Since AI grows the way it started: with builders who want to ship. Join them on Discord
         and Telegram, and on the platform where teams, challenges and events come together.
       </>
     ),
@@ -199,8 +199,8 @@ export default function AboutPage() {
               Most hackathons end with a pitch. Since AI was built for what happens next.
             </h1>
             <p className="mt-8 max-w-2xl text-base leading-relaxed text-neutral-300 text-pretty md:text-lg">
-              Since AI is a global AI ecosystem run by {ORG.legalName}, a Finnish nonprofit. We bring {ORG.stats.network}{" "}
-              builders in {ORG.stats.countries} countries together with leading companies, investors and researchers — and
+              Since AI is a global AI ecosystem run by {ORG.legalName}, a Finnish nonprofit. We bring builders
+              from around the world together with leading companies, investors and researchers — and
               stay with the strongest teams until what they build runs for real users.
             </p>
             <dl className="mt-12 flex flex-wrap gap-x-10 gap-y-3 border-t border-white/10 pt-6 text-sm">

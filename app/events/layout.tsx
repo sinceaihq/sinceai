@@ -1,6 +1,6 @@
 import { Metadata } from "next";
 import StructuredData from "@/components/StructuredData";
-import { getFirstEventSchema, getUpcoming2026EventSchema, getBreadcrumbSchema } from "@/lib/schema";
+import { getFirstEventSchema, getUpcoming2026EventSchema, getNext2027EventSchema, getBreadcrumbSchema } from "@/lib/schema";
 import { FIRST_EVENT, COPY } from "@/lib/sinceai";
 import { ORG } from "@/lib/org";
 import { OG_IMAGE } from "@/lib/og";
@@ -52,6 +52,7 @@ export default function EventsLayout({
 }) {
   const firstEventSchema = getFirstEventSchema();
   const upcoming2026Schema = getUpcoming2026EventSchema();
+  const next2027Schema = getNext2027EventSchema();
   const breadcrumbSchema = getBreadcrumbSchema([
     { name: "Home", url: ORG.baseUrl },
     { name: "Events", url: `${ORG.baseUrl}/events` },
@@ -62,16 +63,18 @@ export default function EventsLayout({
     "@type": "ItemList",
     name: "Since AI Hackathons",
     description: "AI hackathons organized by Since AI in Turku, Finland",
-    numberOfItems: 2,
+    numberOfItems: 3,
     itemListElement: [
-      { "@type": "ListItem", position: 1, item: upcoming2026Schema },
-      { "@type": "ListItem", position: 2, item: firstEventSchema },
+      { "@type": "ListItem", position: 1, item: next2027Schema },
+      { "@type": "ListItem", position: 2, item: upcoming2026Schema },
+      { "@type": "ListItem", position: 3, item: firstEventSchema },
     ],
   };
 
   return (
     <>
       <StructuredData data={firstEventSchema} />
+      <StructuredData data={next2027Schema} />
       <StructuredData data={upcoming2026Schema} />
       <StructuredData data={itemListSchema} />
       <StructuredData data={breadcrumbSchema} />

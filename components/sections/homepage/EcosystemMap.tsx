@@ -3,8 +3,9 @@ import { HQ } from "@/lib/ecosystem-cities.generated";
 import { EcosystemMapLive } from "./EcosystemMapLive";
 
 /**
- * The Since AI ecosystem as a dot-matrix world map — every light is a city
- * where our builders study or work, Turku is the headquarters.
+ * The Since AI ecosystem as a dot-matrix world map — the lights mark the
+ * countries of sinceai.app members and Hackathon 2026 applicants (aggregated
+ * snapshot, lib/reach-counts.json), Turku is the headquarters.
  *
  * The map itself is server-rendered SVG: land, three steps of glow and the
  * city dots are one <path> each (scripts/build-world-map.mjs). The hover

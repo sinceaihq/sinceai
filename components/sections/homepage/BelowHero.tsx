@@ -5,7 +5,7 @@ import { FadeInView } from "@/components/motion-primitives/fade-in";
 import { TrackedLink } from "@/components/analytics/TrackedLink";
 import { ANALYTICS_EVENTS } from "@/lib/gtag";
 import { PARTNERS, type Partner } from "@/lib/partners";
-import { HACKATHON_2026_PARTNERS, HACKATHON_2026_RECAP, MLH_2027 } from "@/lib/sinceai";
+import { HACKATHON_2026_PARTNERS, HACKATHON_2026_RECAP, MLH_2027, NEXT_EVENT_2027 } from "@/lib/sinceai";
 import { SectionIntro } from "./SectionIntro";
 
 const primaryButton =
@@ -68,7 +68,7 @@ function HackathonFeature() {
               Read the recap
             </Link>
             <TrackedLink
-              href={HACKATHON_2026_RECAP.preregistration2027Href}
+              href={NEXT_EVENT_2027.preregistrationHref}
               analyticsEvent={ANALYTICS_EVENTS.PREREGISTER_2027_CLICK}
               className={ghostButton}
             >
@@ -76,6 +76,9 @@ function HackathonFeature() {
               <span className="sr-only"> (opens in a new tab)</span>
             </TrackedLink>
           </div>
+          <p className="mt-4 text-sm text-neutral-400" data-next-event>
+            Next: {NEXT_EVENT_2027.name}, <span className="whitespace-nowrap">{NEXT_EVENT_2027.dateRange}</span>, {NEXT_EVENT_2027.place}. {NEXT_EVENT_2027.cashPrizes}.
+          </p>
         </div>
         <figure className="relative m-0 aspect-[4/3] overflow-hidden border border-white/10">
           <Image

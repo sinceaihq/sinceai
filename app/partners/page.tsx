@@ -162,7 +162,7 @@ export default function PartnersPage() {
                 Partner with<br />Since AI
               </h1>
               <p className="text-xl md:text-2xl text-neutral-300 leading-relaxed mb-8">
-                A non-profit ecosystem connecting 10,000+ AI builders with leading AI
+                A non-profit ecosystem connecting AI builders with leading AI
                 companies, research groups, and investors. Sponsor challenges, recruit
                 vetted talent, or run applied AI pilots.
               </p>
@@ -184,9 +184,8 @@ export default function PartnersPage() {
           <div className="prose prose-invert prose-neutral max-w-none">
 
             {/* Stats strip */}
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-5 mb-20">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 mb-20">
               {[
-                { value: "10,000+", label: "AI builders in our network" },
                 { value: "1,000+", label: "Builders targeted at Hackathon 2026" },
                 { value: "100+", label: "Partners & supporters" },
                 { value: "100+", label: "Countries represented" },
@@ -242,7 +241,7 @@ export default function PartnersPage() {
                     Recruit AI talent
                   </h3>
                   <p className="text-neutral-300 leading-relaxed mb-5">
-                    Since AI&apos;s network includes 10,000+ AI builders globally.
+                    Since AI&apos;s network includes AI builders from around the world.
                     Access top performers through hackathons, applied projects, and
                     direct introductions.
                   </p>

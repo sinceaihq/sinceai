@@ -115,7 +115,7 @@ export default function ForBuildersPage() {
               {/* 2. Definition paragraph */}
               <p className="text-xl md:text-2xl text-neutral-300 leading-relaxed mb-16">
                 Since AI is a global execution-focused AI innovation ecosystem for
-                builders who ship. Join 10,000+ AI developers, researchers, and founders
+                builders who ship. Join AI developers, researchers, and founders
                 working with partners including Google for Developers, Bayer, Sandvik,
                 Antler, and the University of Turku. Open to builders globally.
               </p>
@@ -165,8 +165,8 @@ export default function ForBuildersPage() {
                       Global network
                     </h3>
                     <p className="text-neutral-400 text-sm leading-relaxed">
-                      10,000+ AI builders, researchers, and founders across Europe and
-                      beyond — across 120+ countries. Year-round channels for job postings,
+                      AI builders, researchers, and founders across Europe and
+                      beyond. Year-round channels for job postings,
                       project collaboration, and applied AI discussion.
                     </p>
                   </div>
@@ -213,7 +213,7 @@ export default function ForBuildersPage() {
                     </h3>
                     <p className="text-neutral-400 text-sm leading-relaxed mb-5">
                       Day-to-day conversation, project collaboration, job postings, and
-                      event announcements. 10,000+ builders across 120+ countries.
+                      event announcements, with builders from around the world.
                     </p>
                     <a
                       href={ORG.social.discord}
@@ -277,7 +277,7 @@ export default function ForBuildersPage() {
                     <p className="text-neutral-400 leading-relaxed">
                       If you are building or want to build an AI startup. Access capital
                       partners (Antler, Inventure, Wave Ventures), a technical peer group
-                      of 10,000+ builders, and commercialization support through Since AI.
+                      of builders, and commercialization support through Since AI.
                     </p>
                   </div>
                 </div>
