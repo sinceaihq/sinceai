@@ -4,10 +4,12 @@
  * reads that one answer instead of editing event facts in code every year.
  *
  * Validation is strict and fails safe: anything unexpected is ignored, and on an
- * outage the site falls back to the last approved facts only while they are
- * still true (the event has not ended) — with no prize claim and no
- * registration CTA, because those are exactly the claims that can go stale.
+ * outage the site falls back to the organiser-confirmed facts only while they
+ * are still true (the event has not ended) — and never with an Apply CTA,
+ * because whether applications are open is exactly what can go stale.
  */
+import { cachedLoader, serverEnv } from "./upstream-cache.ts";
+
 export const FLAGSHIP_ENDPOINT = "https://sinceai.app/api/public/flagship-event";
 const EVENT_PAGE_PREFIX = "https://sinceai.app/events/";
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
@@ -29,7 +31,11 @@ export type Flagship =
   | { schemaVersion: 1; state: "ANNOUNCED"; revision: number; event: FlagshipEvent; updatedAt: string | null }
   | { schemaVersion: 1; state: "NONE"; revision: number | null; event: null; updatedAt: string | null };
 
-/** The approved facts (#134) used only when the platform cannot be reached, and only until the event ends. */
+/**
+ * The confirmed facts used only when the platform cannot be reached, and only until the event ends:
+ * dates #134 / platform #506 (confirmed 29 Nov, reconfirmed 2 Dec 2026), and the €50,000 cash-prize
+ * total the organiser confirmed in December 2026, shown on both domains as "€50,000 in cash prizes".
+ */
 export const FALLBACK_2027: FlagshipEvent = {
   slug: "since-ai-2027",
   editionYear: 2027,
@@ -40,7 +46,7 @@ export const FALLBACK_2027: FlagshipEvent = {
   location: "Turku, Finland",
   status: "UPCOMING",
   cta: { mode: "EVENT_PAGE", url: "https://sinceai.app/events/since-ai-2027" },
-  prize: null,
+  prize: { status: "CONFIRMED", amount: 50000, currency: "EUR" },
 };
 
 const none = (revision: number | null = null, updatedAt: string | null = null): Flagship => ({
@@ -142,7 +148,7 @@ export async function loadFlagship(
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), opts.timeoutMs ?? 2500);
   try {
-    const res = await (opts.fetch ?? fetch)(opts.url ?? FLAGSHIP_ENDPOINT, { signal: controller.signal, headers: { accept: "application/json" } });
+    const res = await (opts.fetch ?? fetch)(opts.url ?? serverEnv("SINCEAI_FLAGSHIP_URL") ?? FLAGSHIP_ENDPOINT, { signal: controller.signal, headers: { accept: "application/json" } });
     if (res.ok) {
       const parsed = parseFlagship(await res.json());
       if (parsed) return { source: "platform", flagship: parsed };
@@ -180,3 +186,17 @@ export function prizeLine(prize: FlagshipEvent["prize"]): string | null {
 export function ctaLabel(event: FlagshipEvent): string {
   return event.cta.mode === "REGISTER" ? `Apply for ${event.title}` : `See ${event.title} on sinceai.app`;
 }
+
+/**
+ * The homepage's primary CTA: "Apply for 2027" only when the platform says applications are open
+ * (cta.mode REGISTER); otherwise "Pre-register for 2027". Both go to the event's own page.
+ */
+export function homeCtaLabel(event: FlagshipEvent): string {
+  return event.cta.mode === "REGISTER" ? `Apply for ${event.editionYear}` : `Pre-register for ${event.editionYear}`;
+}
+
+/** Five minutes for a platform answer (#142: flagship freshness ≤ 5 min), one minute after a fallback. */
+export const flagshipSource = cachedLoader(
+  () => loadFlagship(),
+  (r) => (r.source === "platform" ? 5 * 60 * 1000 : 60 * 1000),
+);

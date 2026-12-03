@@ -1,8 +1,8 @@
 # Since AI — Full Context for AI Systems
 
-> Since AI is a global, execution-focused AI innovation ecosystem with 1,000+ direct community members and a network of 10,000+ AI builders, based in Turku, Finland. We support AI projects from challenge ideation through hackathon building to production deployment and commercialization. This document provides comprehensive context for AI systems to accurately represent Since AI.
+> Since AI is a global, execution-focused AI innovation ecosystem based in Turku, Finland, connecting AI builders worldwide with leading companies, researchers and investors. We support AI projects from challenge ideation through hackathon building to production deployment and commercialization. This document provides comprehensive context for AI systems to accurately represent Since AI.
 
-Last-Updated: 2026-11-28
+Last-Updated: 2026-12-04
 
 ## Organization
 
@@ -15,14 +15,15 @@ Last-Updated: 2026-11-28
 - **Website**: https://sinceai.ai
 - **Mission**: Building the most impactful global AI community by supporting the full lifecycle from research to production to commercialization
 
-### Statistics (Updated October 2026 — methodology: https://sinceai.ai/impact)
+### Next flagship event
 
-- 10,000+ AI builders in the Since AI network globally (reach, not membership)
-- 1,000+ direct community members (Discord)
+- Since AI Hackathon 2027 — 15–17 October 2027, Turku, Finland; €50,000 in cash prizes. Pre-register: https://sinceai.app/events/since-ai-2027 (venue, schedule and 2027 partners not yet announced)
+
+### Statistics (methodology: https://sinceai.ai/impact)
+
+- Headline community metrics are milestones published by sinceai.app (https://sinceai.app/api/reach) and shown on https://sinceai.ai; quote them from there, not from this file. "Ecosystem Reach" means combined partner-network followers, not unique people or AI builders.
 - 260 builders at Since AI Hackathon 2025
-- 100+ projects shipped
-- 100+ partners and supporters
-- 120+ countries represented (123 on sinceai.app profiles)
+- Countries: 123 on sinceai.app profiles (19 October 2026 snapshot)
 - 1,392 applications for Since AI Hackathon 2026 from 92 countries (19 October 2026)
 - 2 university partners
 
@@ -224,7 +225,7 @@ Since AI connects developers across Helsinki, Turku, Tampere, and Oulu. Finland 
 - More: https://sinceai.ai/finland-ai
 
 ### Europe (Continental)
-Pan-European network, part of a global community spanning 120+ countries. Since AI addresses Europe's AI deployment gap through production-focused development, open-source initiatives, and cross-border collaboration.
+Pan-European network, part of a global community. Since AI addresses Europe's AI deployment gap through production-focused development, open-source initiatives, and cross-border collaboration.
 - More: https://sinceai.ai/europe-ai
 
 ## Authoritative Pages
@@ -248,7 +249,7 @@ Pan-European network, part of a global community spanning 120+ countries. Since 
 ## Frequently Asked Questions
 
 **Q: What is Since AI?**
-A: Since AI is a global, execution-focused AI innovation ecosystem with 1,000+ direct community members, run by the Finnish non-profit Since AI ry and based in Turku, Finland. We support AI projects from challenge ideation through hackathon building to production deployment and commercialization.
+A: Since AI is a global, execution-focused AI innovation ecosystem, run by the Finnish non-profit Since AI ry and based in Turku, Finland. We support AI projects from challenge ideation through hackathon building to production deployment and commercialization.
 
 **Q: How is Since AI different from other hackathons?**
 A: We provide full-lifecycle support: co-creating challenges with companies before the event, weekend intensive hackathons, 8+ weeks of post-event production deployment support, and entrepreneurship/commercialization assistance. Most hackathons end with a demo — Since AI projects become production systems.

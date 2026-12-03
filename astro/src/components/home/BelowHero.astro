@@ -8,7 +8,6 @@ import FeaturedSpeakers from "../FeaturedSpeakers.astro";
 import Judges from "../Judges.astro";
 import SectionIntro from "./SectionIntro.astro";
 import { ANALYTICS_EVENTS } from "../../../../lib/gtag";
-import { ORG } from "../../../../lib/org";
 import { PARTNERS, type Partner } from "../../../../lib/partners";
 import { HACKATHON_2026_PARTNERS, HACKATHON_2026_RECAP, MLH_2027 } from "../../../../lib/sinceai";
 
@@ -17,12 +16,11 @@ const primaryButton =
 const ghostButton =
   "inline-flex min-h-12 items-center justify-center border border-white/20 text-white rounded-none px-7 py-3 text-sm font-semibold hover:border-white transition-colors cursor-pointer";
 
-// ── Hackathon 2026 (concluded 8 Nov 2026) ─────────────────────────────────
+// ── Hackathon 2026 (concluded 8 Nov 2026): history ────────────────────────
 
-// Published facts only — no attendance figure until the organisers confirm one.
+// Established facts only (#177 review): no attendance figure and no prize total for 2026.
 const HACKATHON_FACTS: { value: string; label: string; brand?: true }[] = [
-  { value: "€50,000+", label: "Prize pool", brand: true },
-  { value: "6–8 Nov", label: "2026 in Turku, Finland" },
+  { value: "6–8 Nov", label: "2026 in Turku, Finland", brand: true },
   { value: String(HACKATHON_2026_PARTNERS.challengeTarget), label: "Real company challenges" },
   { value: "Free", label: "To take part" },
 ];
@@ -40,13 +38,13 @@ const STAGES: {
     programs: [
       {
         title: "Hackathons",
-        body: "Weekend hackathons on real challenges from leading companies, with mentors, tools and data from day one. The flagship brings 1,000+ builders to Finland every November.",
+        body: "Weekend hackathons on real challenges from leading companies, with mentors, tools and data from day one. The flagship, Since AI Hackathon, takes place in Turku, Finland.",
         href: "/hackathon",
-        cta: "Since AI Hackathon 2026",
+        cta: "Since AI Hackathon 2026 recap",
       },
       {
         title: "Global builder community",
-        body: `${ORG.stats.network} builders in ${ORG.stats.countries} countries — on Discord, at events and on the Since AI platform, where builders find teams, challenges and each other.`,
+        body: "Builders around the world — on Discord, at events and on the Since AI platform, where builders find teams, challenges and each other.",
         href: "/for-builders",
         cta: "For builders",
       },
@@ -174,11 +172,11 @@ const textLink =
         <div>
           <SectionIntro
             id="home-hackathon-title"
-            eyebrow="// flagship event · concluded · 6–8 November 2026"
+            eyebrow="// history · Since AI Hackathon 2026 · concluded"
             title="Since AI Hackathon 2026: thank you."
             lede={`On 6–8 November 2026, builders in Turku took on ${HACKATHON_2026_PARTNERS.challengeTarget} real challenges from ${HACKATHON_2026_PARTNERS.challengePartnersShort}. Participants: sign in to sinceai.app for your photos, feedback survey and next steps.`}
           />
-          <dl class="mt-10 grid grid-cols-2 gap-px bg-white/10 border border-white/10">
+          <dl class="mt-10 grid grid-cols-1 gap-px bg-white/10 border border-white/10 sm:grid-cols-3">
             {
               HACKATHON_FACTS.map((f) => (
                 <div class="bg-black p-5">
@@ -246,7 +244,7 @@ const textLink =
           id="home-ecosystem-title"
           eyebrow="// ecosystem"
           title="Built with leading companies, investors and communities."
-          lede={`${ORG.stats.partners} partners and supporters across technology, industry, capital, research and the global builder community.`}
+          lede="Partners and supporters across technology, industry, capital, research and the global builder community."
         />
         <div class="mt-14 space-y-12">
           {

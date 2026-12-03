@@ -6,6 +6,8 @@
  *
  *   node scripts/render-og-image.mjs   → public/assets/og/sinceai.png (site)
  *                                         public/assets/og/hackathon-2026.png (/hackathon)
+ *                                         public/assets/og/sinceai-2027.png, sinceai-plain.png (Astro homepage)
+ *   node scripts/render-og-image.mjs sinceai-2027.png   → only the cards named
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -47,7 +49,25 @@ const CARDS = [
     facts: [["€50,000+", "cash prizes"], ["15", "company challenges"], ["Open", "worldwide"]],
     url: "sinceai.ai/hackathon",
   },
+  {
+    // The Astro homepage (#142): the confirmed 2027 facts and no community figures — headline metrics
+    // come only from the platform projection (#523), which a static image cannot follow.
+    file: "sinceai-2027.png",
+    kicker: "Since AI Hackathon 2027",
+    title: "Where frontier AI becomes shipped products.",
+    facts: [["15–17 Oct 2027", ""], ["Turku,", "Finland"], ["€50,000", "in cash prizes"]],
+    url: "sinceai.ai",
+  },
+  {
+    // The same without event facts: the Astro homepage when no 2027 event is announced.
+    file: "sinceai-plain.png",
+    kicker: "",
+    title: "Where frontier AI becomes shipped products.",
+    facts: [],
+    url: "sinceai.ai",
+  },
 ];
+const only = process.argv.slice(2);
 
 const html = (card) => `<!doctype html><html><head><style>
 @font-face { font-family: Mono; src: url(data:font/woff2;base64,${font("JetBrainsMono-latin-variable.woff2")}) format("woff2"); font-weight: 100 800; }
@@ -96,7 +116,7 @@ h1 { margin-top: 30px; font-size: 60px; line-height: 1.02; letter-spacing: -0.03
 
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 });
-for (const card of CARDS) {
+for (const card of CARDS.filter((c) => only.length === 0 || only.includes(c.file))) {
   await page.setContent(html(card), { waitUntil: "load" });
   await page.evaluate(() => document.fonts.ready);
   const out = path.join(OUT, card.file);

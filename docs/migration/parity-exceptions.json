@@ -1,4 +1,10 @@
 {
   "$description": "Intended differences between the old (Next.js) and new (Astro) site that the parity check accepts. Each entry: path (exact, or prefix ending in *), field (as printed by compare, or *), reason.",
-  "exceptions": []
+  "exceptions": [
+    {
+      "path": "/",
+      "field": "description",
+      "reason": "#177 review and platform #523: the superseded '10,000+ AI builders' figure is removed from the homepage metadata, which now names the confirmed next event from the flagship contract (Since AI Hackathon 2027, 15–17 October 2027, Turku). The live Next.js page still has the old text until the matching Next.js change ships."
+    }
+  ]
 }
