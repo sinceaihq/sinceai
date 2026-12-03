@@ -1,0 +1,58 @@
+---
+/**
+ * Cookie banner — port of components/CookieConsent.tsx. Same storage key and Consent Mode v2
+ * updates; hidden until the script finds no stored choice, so it never flashes for returning visitors.
+ */
+---
+
+<div data-cookie-banner hidden class="fixed bottom-0 left-0 right-0 z-50 px-6 py-4">
+  <div class="mx-auto w-full max-w-6xl flex flex-col sm:flex-row items-start sm:items-center gap-4 px-6 py-3 bg-[rgba(10,10,10,0.95)] backdrop-blur-[12px] border border-white/25">
+    <p class="flex-1 text-sm text-neutral-400 leading-relaxed">
+      We use analytics and advertising cookies to understand site usage and measure our campaigns. Declined visits are measured without cookies.{" "}
+      <a href="/privacy" class="text-white underline underline-offset-[3px]">Privacy policy</a>
+    </p>
+    <div class="flex gap-3 shrink-0">
+      <button
+        type="button"
+        data-consent="denied"
+        class="text-sm font-medium text-neutral-400 bg-transparent border border-white/25 px-4 py-2 rounded-none cursor-pointer transition-colors duration-300 hover:text-white hover:border-white"
+      >
+        Decline
+      </button>
+      <button
+        type="button"
+        data-consent="granted"
+        class="text-sm font-medium text-black bg-white border border-white px-4 py-2 rounded-none cursor-pointer hover:bg-neutral-100 transition-colors"
+      >
+        Accept
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { COOKIE_CONSENT_KEY, updateConsent } from "../lib/consent";
+
+  const banner = document.querySelector<HTMLElement>("[data-cookie-banner]");
+  let stored: string | null = null;
+  try {
+    stored = localStorage.getItem(COOKIE_CONSENT_KEY);
+  } catch {
+    /* storage blocked: ask every visit, as the Next.js site does */
+  }
+  if (stored === "granted" || stored === "denied") updateConsent(stored);
+  else if (banner) banner.hidden = false;
+
+  for (const button of document.querySelectorAll<HTMLButtonElement>("[data-consent]")) {
+    button.addEventListener("click", () => {
+      const state = button.dataset.consent === "granted" ? "granted" : "denied";
+      try {
+        localStorage.setItem(COOKIE_CONSENT_KEY, state);
+      } catch {
+        /* not remembered, but still applied to this page */
+      }
+      updateConsent(state);
+      if (banner) banner.hidden = true;
+    });
+  }
+</script>

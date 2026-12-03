@@ -4,16 +4,18 @@
  * migration (#142). It records what a crawler, a browser and a link from elsewhere see on every
  * public URL, so the new implementation can be compared with the old one, field by field.
  *
- *   node scripts/migration/inventory.mjs crawl <base-url> [--out file.json] [--max 400]
+ *   node scripts/migration/inventory.mjs crawl <base-url> [--out file.json] [--max 400] [--paths-from old.json]
  *       Starts from /sitemap.xml plus docs/migration/seed-routes.txt, follows same-origin links,
  *       and records per URL: status, redirect target, selected headers, title, description,
  *       canonical, robots, Open Graph/Twitter, JSON-LD @types, h1s, element ids (anchors),
- *       hreflang and outgoing internal links.
+ *       hreflang and outgoing internal links. --paths-from also visits every path of an earlier
+ *       inventory, so a partial new site is checked on exactly the old URLs.
  *
- *   node scripts/migration/inventory.mjs compare <old.json> <new.json> [--json]
+ *   node scripts/migration/inventory.mjs compare <old.json> <new.json> [--json] [--only /a,/b]
  *       Exits 1 when a URL is missing, or its status, redirect, canonical, robots, title,
  *       description, h1, JSON-LD types, a security header or a previously existing anchor id differs.
  *       Differences that are intended go into docs/migration/parity-exceptions.json with a reason.
+ *       --only limits the comparison to the listed paths (the routes migrated so far).
  *
  * Node built-ins only (fetch, Node >= 18). Hosts are compared by path: run both crawls with the
  * same content (e.g. a local build of main and a local build of the branch).
@@ -154,7 +156,7 @@ async function fetchOne(base, p) {
   return { entry, html };
 }
 
-async function crawl(base, { max = 400 } = {}) {
+async function crawl(base, { max = 400, pathsFrom } = {}) {
   const origin = new URL(base).origin;
   const queue = new Set(["/"]);
   if (existsSync(SEED_FILE)) {
@@ -163,6 +165,7 @@ async function crawl(base, { max = 400 } = {}) {
       if (p) queue.add(p);
     }
   }
+  if (pathsFrom) for (const p of JSON.parse(readFileSync(pathsFrom, "utf8")).pages) queue.add(p.path);
   try {
     const sm = await (await fetch(new URL("/sitemap.xml", base))).text();
     for (const m of sm.matchAll(/<loc>([^<]+)<\/loc>/g)) queue.add(new URL(m[1].trim()).pathname);
@@ -198,7 +201,7 @@ async function crawl(base, { max = 400 } = {}) {
 }
 
 /** Compare two inventories by path. Pure, unit-tested. */
-export function compare(oldInv, newInv, exceptions = []) {
+export function compare(oldInv, newInv, exceptions = [], only) {
   const allowed = (p, field) => exceptions.some((e) => (e.path === p || (e.path.endsWith("*") && p.startsWith(e.path.slice(0, -1)))) && (e.field === field || e.field === "*"));
   const byPath = new Map(newInv.pages.map((p) => [p.path, p]));
   const problems = [];
@@ -207,6 +210,7 @@ export function compare(oldInv, newInv, exceptions = []) {
   };
   const same = (a, b) => JSON.stringify(a ?? null) === JSON.stringify(b ?? null);
   for (const o of oldInv.pages) {
+    if (only && !only.includes(o.path)) continue;
     const n = byPath.get(o.path);
     if (!n) {
       report(o.path, "missing", o.status, undefined);
@@ -216,12 +220,14 @@ export function compare(oldInv, newInv, exceptions = []) {
       if (!same(o[f], n[f])) report(o.path, f, o[f], n[f]);
     }
     for (const h of STRICT_HEADERS) {
+      // A header the old site did not send (e.g. security headers on redirects) is an addition, not a regression.
+      if (o.headers?.[h] === undefined) continue;
       if (!same(o.headers?.[h], n.headers?.[h])) report(o.path, `header:${h}`, o.headers?.[h], n.headers?.[h]);
     }
     const lost = (o.ids ?? []).filter((id) => !(n.ids ?? []).includes(id));
     if (lost.length) report(o.path, "ids", lost, undefined);
   }
-  const added = newInv.pages.filter((p) => !oldInv.pages.some((o) => o.path === p.path)).map((p) => p.path);
+  const added = newInv.pages.filter((p) => !oldInv.pages.some((o) => o.path === p.path) && (!only || only.includes(p.path))).map((p) => p.path);
   return { problems, added };
 }
 
@@ -232,7 +238,7 @@ async function main() {
     return i === -1 ? undefined : process.argv[i + 1];
   };
   if (cmd === "crawl" && a) {
-    const inv = await crawl(a, { max: Number(flag("--max") ?? 400) });
+    const inv = await crawl(a, { max: Number(flag("--max") ?? 400), pathsFrom: flag("--paths-from") });
     const out = flag("--out");
     const json = JSON.stringify(inv, null, 2) + "\n";
     if (out) writeFileSync(out, json);
@@ -243,7 +249,8 @@ async function main() {
   }
   if (cmd === "compare" && a && b) {
     const exceptions = existsSync(EXCEPTIONS_FILE) ? JSON.parse(readFileSync(EXCEPTIONS_FILE, "utf8")).exceptions : [];
-    const { problems, added } = compare(JSON.parse(readFileSync(a, "utf8")), JSON.parse(readFileSync(b, "utf8")), exceptions);
+    const only = flag("--only")?.split(",").map((p) => p.trim()).filter(Boolean);
+    const { problems, added } = compare(JSON.parse(readFileSync(a, "utf8")), JSON.parse(readFileSync(b, "utf8")), exceptions, only);
     if (process.argv.includes("--json")) console.log(JSON.stringify({ problems, added }, null, 2));
     else {
       for (const p of problems) console.log(`${p.path}  ${p.field}\n    was: ${JSON.stringify(p.was)}\n    now: ${JSON.stringify(p.now)}`);

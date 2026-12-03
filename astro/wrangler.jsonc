@@ -1,0 +1,11 @@
+// Cloudflare config for the Astro build (#142). Merged by @astrojs/cloudflare into dist/*/wrangler.json.
+// The name is NOT the production Worker's: nothing here can replace sinceai.ai by accident.
+// Cutover to production is a separate, authorised change (docs/migration/README.md).
+{
+  "name": "sinceai-astro-candidate",
+  "compatibility_date": "2026-11-23",
+  "assets": {
+    // Unknown paths get the prerendered 404 page with status 404 (the Next.js site's behaviour).
+    "not_found_handling": "404-page"
+  }
+}
