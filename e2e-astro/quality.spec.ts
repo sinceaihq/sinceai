@@ -26,6 +26,15 @@ const WIDTHS = [320, 360, 375, 390, 414, 430, 480, 768, 820, 1024, 1280, 1366, 1
 async function settled(page: Page) {
   await page.evaluate(async () => {
     await document.fonts.ready;
+    // Let finite entrance animations (the fade-ins) end: measured mid-fade, text is still partly
+    // transparent and axe reports contrast it never has at rest (seen on slower CI runners).
+    // Infinite and scroll-driven animations never finish, so they are left alone.
+    await Promise.all(
+      document
+        .getAnimations()
+        .filter((a) => a.effect?.getTiming().iterations !== Infinity && a.timeline === document.timeline)
+        .map((a) => a.finished.catch(() => undefined)),
+    );
     await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
   });
 }
