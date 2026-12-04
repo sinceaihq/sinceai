@@ -129,6 +129,19 @@ export const NEXT_EVENT_2027 = {
   cashPrizes: "€50,000 in cash prizes",
 } as const;
 
+/**
+ * Live demos on voting cards, from Since AI Hackathon 2027 on (#135, platform #507). Publish only once
+ * the platform change is deployed and verified; the 2026 guide stays as it was (voters had no demo links).
+ */
+export const LIVE_DEMO_GUIDANCE_2027 = {
+  question: `Can voters try our deployed project at ${NEXT_EVENT_2027.name}?`,
+  answer:
+    "Yes, if you choose to share it. If you have a deployed project, submit an optional live demo URL in addition to your demo video. " +
+    "Eligible voters can open approved live demos from the voting cards. Test your link before submission and make sure it does not " +
+    "expose credentials, restricted company data or private information. Confidential challenges may have additional restrictions. " +
+    "A live demo is optional and is not a scoring requirement; the demo video, pitch deck and source code follow the event's rules.",
+} as const;
+
 /** All-day calendar boundaries for NEXT_EVENT_2027: DTEND is exclusive (the day after the last day). */
 export function allDayCalendarDates(startDate: string, endDate: string): { dtstart: string; dtend: string } {
   const next = new Date(`${endDate}T00:00:00Z`);
