@@ -29,6 +29,7 @@
     "test:watch": "jest --watch",
     "test:coverage": "jest --coverage",
     "test:e2e": "playwright test",
+    "test:e2e:metrics": "playwright test -c playwright.metrics.config.ts",
     "brand:build": "node scripts/brand/build.mjs",
     "brand:check": "node scripts/brand/build.mjs --check",
     "locale:check": "node scripts/locale/sync.mjs --check",

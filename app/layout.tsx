@@ -38,7 +38,7 @@ export const metadata: Metadata = {
   title:
     "Since AI | Global Execution-Focused AI Innovation Ecosystem",
   description:
-    "A global ecosystem of 10,000+ AI builders. Hackathons with leading companies — and eight weeks of production support to take the best solutions to real users.",
+    "A global AI builder ecosystem. Hackathons with leading companies — and eight weeks of production support to take the best solutions to real users.",
   keywords: [
     "AI community global",
     "AI hackathon global",
@@ -58,7 +58,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Since AI | Global Execution-Focused AI Innovation Ecosystem",
     description:
-      "A global ecosystem of 10,000+ AI builders in 120+ countries, with Google for Developers, ElevenLabs, Bayer, Valmet, Antler and 100+ partners and supporters.",
+      "A global AI builder ecosystem, with Google for Developers, ElevenLabs, Bayer, Valmet, Antler and many more partners and supporters.",
     url: "https://sinceai.ai",
     siteName: "Since AI",
     locale: "en_US",
@@ -68,7 +68,7 @@ export const metadata: Metadata = {
         url: "https://sinceai.ai/assets/og/sinceai.png",
         width: 1200,
         height: 630,
-        alt: "Since AI — where frontier AI becomes shipped products: 10,000+ AI builders in 120+ countries",
+        alt: "Since AI — where frontier AI becomes shipped products: real company challenges, eight weeks of production support, open worldwide",
       },
     ],
   },
@@ -78,7 +78,7 @@ export const metadata: Metadata = {
     creator: "@sinceaihq",
     title: "Since AI | Global Execution-Focused AI Innovation Ecosystem",
     description:
-      "A global ecosystem of 10,000+ AI builders — hackathons with leading companies and eight weeks of production support.",
+      "A global AI builder ecosystem — hackathons with leading companies and eight weeks of production support.",
     images: ["https://sinceai.ai/assets/og/sinceai.png"],
   },
   robots: {

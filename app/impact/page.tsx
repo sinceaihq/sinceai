@@ -6,6 +6,34 @@ import { Footer } from "@/components/layout/Footer";
 import { FadeIn } from "@/components/motion-primitives/fade-in";
 import { ORG } from "@/lib/org";
 import { REACH, fmt } from "@/lib/reach";
+import { asOfLabel, getPublicReach, METRIC_LABELS, REACH_API_URL, type MetricKey } from "@/lib/public-reach";
+
+/**
+ * How each headline metric is counted — word for word the definitions of the
+ * platform's public projection (#523, "Final locked public metric policy").
+ */
+const HEADLINE_DEFINITIONS: { key: MetricKey; definition: string }[] = [
+  {
+    key: "reach",
+    definition:
+      "The sum of the follower counts of selected verified partner organisations — one canonical account per organisation, each counted once, from an approved, dated snapshot. Followers of different organisations can overlap, so this is not the number of unique people reached by Since AI, not the distribution of any Since AI content, and not a count of AI builders.",
+  },
+  {
+    key: "accounts",
+    definition:
+      "Distinct eligible accounts on the Since AI platform (sinceai.app). Deleted, test and other non-person records are excluded under documented criteria. An account is not a verified unique person, and not an active builder.",
+  },
+  {
+    key: "countries",
+    definition:
+      "Distinct countries and territories among the profile country labels of eligible platform accounts, after normalising the labels. Accounts with no or an unrecognised country are excluded; nothing is guessed or inferred from IP addresses. Territories are counted by naming convention, not as a claim about sovereign states.",
+  },
+  {
+    key: "partners",
+    definition:
+      "Distinct verified organisations with an approved, current partner or supporter relationship with Since AI. Aliases, divisions of the same organisation, multiple tiers and events count once; prospects and ended relationships are excluded.",
+  },
+];
 
 const metrics: {
   metric: string;
@@ -13,12 +41,6 @@ const metrics: {
   methodology: string;
   todo?: boolean;
 }[] = [
-  {
-    metric: "AI builders in our network globally",
-    value: ORG.stats.network,
-    methodology:
-      "Includes direct community members (Discord, newsletter, Medium), hackathon attendees (past and registered), and verified reach across partner AI communities globally. Not membership — reach.",
-  },
   {
     metric: "Direct community members",
     value: ORG.stats.members,
@@ -38,10 +60,10 @@ const metrics: {
       "Target based on venue capacity (EduCity, BioCity and Joki in Turku) and partner challenge scale. Since AI Hackathon 2026: 6–8 November 2026.",
   },
   {
-    metric: "Partners & supporters",
+    metric: "Partners & supporters on the 2026 partner list",
     value: ORG.stats.partners,
     methodology:
-      "Counted as organizations with a formal partnership role: event sponsorship (challenge partner), ecosystem support (MoU or named collaboration), or capital/research partner.",
+      "Organisations listed on sinceai.ai/partners in 2026 (not yet an audited count of current relationships — see Partners & Supporters above). Counted as organizations with a formal partnership role: event sponsorship (challenge partner), ecosystem support (MoU or named collaboration), or capital/research partner.",
   },
   {
     metric: "Projects shipped",
@@ -50,7 +72,7 @@ const metrics: {
       "Hackathon and post-hackathon projects with public deliverables — GitHub repositories, live demos, or partner-accepted prototypes. See sinceai.ai/projects for public summaries.",
   },
   {
-    metric: "Countries represented",
+    metric: "Countries on sinceai.app profiles (2026 snapshot)",
     value: ORG.stats.countries,
     methodology: `${REACH.members.countries} countries on the profiles of ${fmt(REACH.members.total)} sinceai.app accounts, ${REACH.asOfLabel}. Counted from the profile country; accounts without one are not counted.`,
   },
@@ -94,7 +116,9 @@ const CASE_STUDIES: { title: string; facts: [string, string][] }[] = [
   },
 ];
 
-export default function ImpactPage() {
+export default async function ImpactPage() {
+  const reach = await getPublicReach();
+
   return (
     <SmoothScroll>
       <Navbar />
@@ -116,10 +140,58 @@ export default function ImpactPage() {
                 last updated in {ORG.stats.lastUpdated} and are reviewed quarterly.
               </p>
 
-              {/* 3. Metrics table */}
+              {/* 3. Headline metrics: values from the platform's public projection, definitions from #523 */}
+              <section id="headline-metrics" aria-labelledby="headline-metrics-title" className="mb-16 scroll-mt-28">
+                <h2 id="headline-metrics-title" className="text-3xl font-bold text-white mb-4 tracking-tight">
+                  Headline metrics and how we count them
+                </h2>
+                <p className="text-neutral-300 leading-relaxed mb-6">
+                  The headline figures on sinceai.ai and sinceai.app come from one public projection of the Since AI
+                  platform. The platform rounds each count down to a milestone — a &ldquo;+&rdquo; means &ldquo;at
+                  least&rdquo;, a figure is never rounded up, and a correction can lower it. A metric is shown only once
+                  its value is approved; there is no placeholder figure.{" "}
+                  {reach ? (
+                    <>
+                      Current values: projection of{" "}
+                      <time dateTime={reach.asOf}>{asOfLabel(reach.asOf)}</time> (revision{" "}
+                      <code className="text-neutral-300">{reach.revision}</code>, definitions {reach.definitionVersion}).
+                    </>
+                  ) : (
+                    <>The projection is not available right now, so no headline value is shown.</>
+                  )}
+                </p>
+                <dl className="divide-y divide-white/10 border-y border-white/10 not-prose">
+                  {HEADLINE_DEFINITIONS.map(({ key, definition }) => {
+                    const m = reach?.metrics[key] ?? null;
+                    const { label, qualifier } = METRIC_LABELS[key];
+                    return (
+                      <div key={key} data-definition={key} className="py-5">
+                        <dt className="text-base font-semibold text-white">
+                          {label}
+                          {qualifier && <span className="block text-sm font-normal text-neutral-400">{qualifier}</span>}
+                        </dt>
+                        <dd className="mt-2 text-sm text-neutral-300">
+                          {m ? (
+                            <span className="text-2xl font-bold tracking-tight text-white tabular-nums">{m.display}</span>
+                          ) : (
+                            <span className="text-neutral-400">Not published yet</span>
+                          )}
+                        </dd>
+                        <dd className="mt-2 text-sm leading-relaxed text-white/55">{definition}</dd>
+                      </div>
+                    );
+                  })}
+                </dl>
+                <p className="mt-4 text-xs leading-relaxed text-white/55">
+                  Source: Since AI platform public projection (<code>{REACH_API_URL.replace(/^https?:\/\//, "")}</code>),
+                  aggregates only — no personal data. Exact counts are kept for authorised review.
+                </p>
+              </section>
+
+              {/* 4. Other published figures */}
               <section className="mb-16">
                 <h2 className="text-3xl font-bold text-white mb-6 tracking-tight">
-                  Our numbers
+                  Other published figures (2026)
                 </h2>
 
                 {/* Phones: one card per metric, so the methodology is readable without sideways scrolling. */}
@@ -271,7 +343,9 @@ export default function ImpactPage() {
                 </h2>
                 <p className="text-neutral-300 leading-relaxed">
                   We do not claim formal paid membership, venture-scale funding of Since
-                  AI itself, or placement guarantees. Our value is the ecosystem —
+                  AI itself, or placement guarantees. Platform accounts are not unique people
+                  or active builders, and Ecosystem Reach — combined partner-network followers —
+                  is not the number of people Since AI has reached. Our value is the ecosystem —
                   partners, events, and execution pathways — not a membership database.
                 </p>
               </section>

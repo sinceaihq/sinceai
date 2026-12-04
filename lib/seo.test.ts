@@ -53,21 +53,25 @@ describe("files for AI assistants", () => {
     }
   });
 
-  // Platform #523 "Final locked public metric policy": headline figures come only from the approved
-  // projection, so these files point to it instead of quoting a fixed number.
-  it("quote no superseded headline figure and point to the approved metrics projection", () => {
-    for (const [, text] of texts) {
-      expect(text).not.toMatch(/10,000\+|120\+ countries|Countries Represented: 120\+|AI builders in the network/);
-      expect(text).toContain("https://sinceai.app/api/reach");
-      expect(text).toMatch(/combined partner-network followers/i);
-    }
+  it("publish the same figures as lib/org.ts and the /impact page", () => {
     const full = texts.find(([f]) => f.endsWith("llms-full.txt"))![1];
     const ai = texts.find(([f]) => f.endsWith("ai.txt"))![1];
     for (const text of [full, ai]) {
-      expect(text).not.toMatch(/100\+ partners and supporters|Partners and supporters: 100\+/);
+      expect(text).toContain(ORG.stats.members);
+      expect(text).toContain(ORG.stats.projects);
+      expect(text).toContain(ORG.stats.countries);
+      expect(text).toMatch(/100\+ partners and supporters|Partners and supporters: 100\+/);
       expect(text).not.toMatch(/30\+ partners|supporters: 30\+/);
       expect(text).toContain("https://sinceai.ai/impact");
       expect(text).not.toMatch(/Europe's only|10\+ countries|15\+ (partner|industry)/i);
+    }
+  });
+
+  it("make no unapproved headline claim and point to the headline metric definitions (#523)", () => {
+    for (const [file, text] of texts) {
+      expect({ file, hit: /10,000\+|100,000\+/.test(text) }).toEqual({ file, hit: false });
+      expect({ file, hit: text.includes("https://sinceai.ai/impact#headline-metrics") }).toEqual({ file, hit: true });
+      expect({ file, hit: /Ecosystem Reach is combined partner-network followers/.test(text) }).toEqual({ file, hit: true });
     }
   });
 

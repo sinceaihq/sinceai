@@ -4,7 +4,7 @@ import { OG_IMAGE } from "@/lib/og";
 export const metadata: Metadata = {
   title: "Press & Media — Since AI",
   description:
-    "Press kit for Since AI, a global, execution-focused AI innovation ecosystem: 10,000+ AI builders, 100+ partners and supporters. Media: info@sinceai.fi.",
+    "Press kit for Since AI, a global, execution-focused AI innovation ecosystem of AI builders, partners and supporters. Media: info@sinceai.fi.",
   keywords: [
     "Since AI press",
     "AI community media",
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Press & Media — Since AI",
     description:
-      "Press kit for Since AI, a global, execution-focused AI innovation ecosystem: 10,000+ AI builders, 100+ partners and supporters. Media: info@sinceai.fi.",
+      "Press kit for Since AI, a global, execution-focused AI innovation ecosystem of AI builders, partners and supporters. Media: info@sinceai.fi.",
     type: "website",
     locale: "en_US",
     siteName: "Since AI",
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Press & Media — Since AI",
-    description: "Press kit for Since AI, a global, execution-focused AI innovation ecosystem: 10,000+ AI builders, 100+ partners and supporters. Media: info@sinceai.fi.",
+    description: "Press kit for Since AI, a global, execution-focused AI innovation ecosystem of AI builders, partners and supporters. Media: info@sinceai.fi.",
     images: [OG_IMAGE.url],
   },
   robots: {

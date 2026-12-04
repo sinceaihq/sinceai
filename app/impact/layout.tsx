@@ -4,7 +4,7 @@ import { OG_IMAGE } from "@/lib/og";
 
 const title = "Impact & Numbers — Since AI";
 const description =
-  "Since AI's published metrics, each with a methodology note: network reach, community, hackathon builders, partners, projects and production case studies.";
+  "Since AI's published metrics with methodology: platform accounts, countries & territories, partners & supporters, ecosystem reach, projects and case studies.";
 
 export const metadata: Metadata = {
   title,

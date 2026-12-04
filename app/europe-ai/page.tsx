@@ -175,7 +175,7 @@ export default function EuropeAIPage() {
                 The European AI ecosystem in 2026 spans leading research groups,
                 industrial partners, venture capital, and execution-focused builder
                 communities across Finland, Estonia, Germany, France, the UK, Switzerland,
-                and the Nordics. Since AI, a non-profit, connects 10,000+ AI
+                and the Nordics. Since AI, a non-profit, connects AI
                 builders in this network with partners including Google for Developers,
                 Bayer, Sandvik, Kongsberg, Antler, and the University of Turku. This page
                 maps the key players, hubs, and participation pathways.
@@ -418,7 +418,7 @@ export default function EuropeAIPage() {
 
                 <p className="text-neutral-300 leading-relaxed mb-5">
                   <strong className="text-white">For builders:</strong>{' '}Since AI&apos;s
-                  network of 10,000+ AI builders across Europe is open globally. Join
+                  network of AI builders across Europe is open globally. Join
                   the community, apply for hackathons, and access real company challenges
                   from partners such as Bayer, Valmet, Elisa and others.{" "}
                   <Link href="/for-builders" className="text-white underline hover:text-neutral-300">
@@ -441,7 +441,7 @@ export default function EuropeAIPage() {
 
                 <p className="text-neutral-300 leading-relaxed mb-5">
                   <strong className="text-white">For companies and industrial partners:</strong>{" "}
-                  Partner with Since AI to access 10,000+ builders in our network, co-design
+                  Partner with Since AI to work with builders in our network, co-design
                   hackathon challenges, and receive production support for the solutions teams
                   build. Strategic, capital, and community partnership tiers are available.{" "}
                   <Link href="/partners" className="text-white underline hover:text-neutral-300">

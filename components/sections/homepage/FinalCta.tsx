@@ -2,7 +2,7 @@ import Link from "next/link";
 import { TrackedLink } from "@/components/analytics/TrackedLink";
 import { ANALYTICS_EVENTS } from "@/lib/gtag";
 import { ORG } from "@/lib/org";
-import { HACKATHON_2026_RECAP } from "@/lib/sinceai";
+import { NEXT_EVENT_2027 } from "@/lib/sinceai";
 
 /** The closing call to action: pre-register for 2027, partner or join the community. */
 export function FinalCta() {
@@ -14,12 +14,12 @@ export function FinalCta() {
           Build what comes next.
         </h2>
         <p className="mx-auto mt-6 max-w-2xl text-base md:text-lg text-neutral-300 leading-relaxed text-pretty">
-          Pre-register for Since AI 2027, bring a real challenge as a partner, or join {ORG.stats.network} builders in
-          the community.
+          {NEXT_EVENT_2027.name} is on <span className="whitespace-nowrap">{NEXT_EVENT_2027.dateRange}</span> in {NEXT_EVENT_2027.place}, with {NEXT_EVENT_2027.cashPrizes}. Pre-register now, bring a
+          real challenge as a partner, or join the builder community.
         </p>
         <div className="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
           <TrackedLink
-            href={HACKATHON_2026_RECAP.preregistration2027Href}
+            href={NEXT_EVENT_2027.preregistrationHref}
             analyticsEvent={ANALYTICS_EVENTS.PREREGISTER_2027_CLICK}
             className="inline-flex min-h-12 items-center justify-center bg-white text-black rounded-none px-7 py-3 text-sm font-semibold hover:bg-neutral-100 transition-colors cursor-pointer"
           >

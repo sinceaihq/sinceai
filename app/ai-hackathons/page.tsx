@@ -360,7 +360,7 @@ export default function AIHackathonsPage() {
                 </h2>
                 <p className="text-neutral-300 leading-relaxed mb-4">
                   Since AI is a non-profit organization based in Turku, Europe&apos;s
-                  execution-focused AI innovation ecosystem — connecting 10,000+ AI builders
+                  execution-focused AI innovation ecosystem — connecting AI builders
                   across Europe with leading AI companies, research groups, and investors.
                 </p>
                 <p className="text-neutral-400 leading-relaxed mb-6">

@@ -14,7 +14,7 @@ building to production deployment and commercialization.
 - Type: Full-Lifecycle AI Innovation Ecosystem
 - Founded: 2025
 - Location: Turku, Finland
-- Next flagship event: Since AI Hackathon 2027 — 15–17 October 2027, Turku, Finland; €50,000 in cash prizes. Pre-register: https://sinceai.app/events/since-ai-2027 (venue, schedule and 2027 partners not yet announced)
+- Community: 1,000+ direct members (Discord)
 - Scope: Europe + Global
 - Business ID: 3593920-2
 
@@ -26,11 +26,14 @@ building to production deployment and commercialization.
 5. Entrepreneurship support through Antler partnership
 6. Co-create challenges with companies (not just accept them)
 
-# Statistics (methodology at https://sinceai.ai/impact)
-- Headline metrics: Headline community metrics are milestones published by sinceai.app (https://sinceai.app/api/reach) and shown on https://sinceai.ai; quote them from there, not from this file. "Ecosystem Reach" means combined partner-network followers, not unique people or AI builders.
+# Statistics (2026 snapshot, October 2026; methodology at https://sinceai.ai/impact)
+- Headline metrics: Current headline metrics (Platform Accounts, Countries & Territories, Partners & Supporters, Ecosystem Reach) come from the Since AI platform's public projection and are defined at https://sinceai.ai/impact#headline-metrics. Ecosystem Reach is combined partner-network followers (overlap possible): not unique people reached by Since AI and not AI builders.
+- Direct community members: 1,000+
 - Builders at Since AI Hackathon 2025: 260
+- Projects Shipped: 100+
+- Partners and supporters: 100+
 - University Partners: 2
-- Countries: 123 on sinceai.app profiles (19 October 2026 snapshot)
+- Countries Represented: 120+ (123 on sinceai.app profiles)
 - Since AI Hackathon 2026 applications: 1,392 from 92 countries (19 October 2026)
 
 # What Makes Us Different
