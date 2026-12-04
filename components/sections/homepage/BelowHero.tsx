@@ -232,7 +232,7 @@ const byName = (name: string): Partner => {
 const ECOSYSTEM: { label: string; names: readonly string[] }[] = [
   {
     label: "Technology & AI",
-    names: ["Google For Developers", "ElevenLabs", "LUMI AI Factory", "Aiven", "Lovable", "n8n", "JetBrains", "Atlassian", "Red Hat", "Pruna AI"],
+    names: ["Google For Developers", "ElevenLabs", "LUMI AI Factory", "Aiven", "Lovable", "n8n", "Red Hat", "Pruna AI"],
   },
   {
     label: "Industry challenges",
