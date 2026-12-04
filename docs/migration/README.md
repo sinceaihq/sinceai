@@ -12,6 +12,7 @@ site, except where a change is intended and written down. This folder holds the 
 | `migrated-routes.txt` | Routes the Astro site (`astro/`) already serves; `cd astro && npm run parity` compares them on both targets. |
 | `ADR-0001-astro-side-by-side.md` | Why the Astro site is built in `astro/` next to the Next.js site, and how a route counts as migrated. |
 | `baseline/production-a73a43d.json` | The live site at deploy revision `a73a43d` (main after #128), crawled 29 Nov 2026: 85 URLs, 78×200, 4×308, 1×307, 2×404. |
+| `baseline/production-2026-12-02.json` | The live site re-crawled 2 Dec 2026 (after #132's concluded-event changes went live): 85 URLs. `npm run parity` compares with this one. It differs from the 29 Nov crawl only in the /events and /ai-hackathons descriptions and the /hackathon title and description. |
 
 ## Use
 

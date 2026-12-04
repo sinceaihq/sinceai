@@ -1,0 +1,18 @@
+---
+/** Port of components/sections/homepage/SectionIntro.tsx: one header style for every homepage section. */
+interface Props {
+  id: string;
+  eyebrow: string;
+  title: string;
+  lede?: string;
+}
+const { id, eyebrow, title, lede } = Astro.props;
+---
+
+<header class="max-w-3xl">
+  <p class="text-xs font-mono uppercase tracking-widest text-white/55 mb-4">{eyebrow}</p>
+  <h2 id={id} class="text-4xl md:text-5xl font-bold tracking-tight text-white text-balance">
+    {title}
+  </h2>
+  {lede && <p class="mt-6 text-base md:text-lg text-neutral-300 leading-relaxed text-pretty">{lede}</p>}
+</header>

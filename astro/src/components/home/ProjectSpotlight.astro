@@ -1,0 +1,50 @@
+---
+/** Port of components/sections/homepage/ProjectSpotlight.tsx: two Hackathon 2025 challenge themes that went on to production. */
+import SectionIntro from "./SectionIntro.astro";
+import type { ChallengeTheme } from "../../../../lib/projects";
+
+interface Props {
+  themes: ChallengeTheme[];
+}
+const { themes } = Astro.props;
+---
+
+<section aria-labelledby="home-projects-title" class="py-24 md:py-32 px-6 bg-black border-t border-white/10">
+  <div class="fade-in-view mx-auto max-w-6xl">
+    <SectionIntro
+      id="home-projects-title"
+      eyebrow="// from since ai hackathon 2025"
+      title="Real challenges. Running in production."
+      lede="Built at the hackathon on problems set by the challenge companies — then taken to production use with Since AI's production support."
+    />
+    <ul class="mt-14 grid grid-cols-1 gap-4 md:grid-cols-2">
+      {
+        themes.map((theme) => (
+          <li class="flex flex-col border border-white/10 p-8 transition-colors hover:border-white/20 md:p-10">
+            <div class="flex items-start justify-between gap-4">
+              <p class="text-xs font-mono uppercase tracking-widest text-white/55">{theme.sponsor}</p>
+              <span class="shrink-0 border border-white/15 px-2 py-0.5 text-[11px] font-mono uppercase tracking-widest text-neutral-300">
+                {theme.industry}
+              </span>
+            </div>
+            <h3 class="mt-4 text-2xl font-bold tracking-tight text-white">{theme.title}</h3>
+            <p class="mt-3 text-neutral-400 leading-relaxed">{theme.summary}</p>
+            <ul aria-label="Technologies" class="mt-6 flex flex-wrap gap-2">
+              {theme.tags.slice(0, 4).map((tag) => (
+                <li class="bg-white/5 px-2.5 py-1 text-xs text-neutral-300">{tag}</li>
+              ))}
+            </ul>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="mt-8">
+      <a
+        href="/projects"
+        class="inline-flex min-h-11 items-center text-sm text-neutral-300 underline decoration-white/25 underline-offset-4 hover:text-white hover:decoration-white transition-colors"
+      >
+        All challenge themes <span aria-hidden="true" class="ml-1">→</span>
+      </a>
+    </p>
+  </div>
+</section>

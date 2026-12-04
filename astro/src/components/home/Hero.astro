@@ -1,0 +1,144 @@
+---
+/**
+ * Port of components/sections/homepage/Hero.tsx — the promise, the next flagship event with its call
+ * to action, and the ecosystem map with its headline metrics, all in the first screen.
+ *
+ * Facts come from the platform, rendered on the server (src/pages/index.astro): the event from the
+ * flagship contract (src/lib/flagship.ts), the metrics from the reach projection (src/lib/reach.ts).
+ * No number is written here. Static HTML; only the map's hover labels and tour run a small script.
+ */
+import Icon from "../Icon.astro";
+import PartnerMarquee from "../PartnerMarquee.astro";
+import EcosystemMap from "./EcosystemMap.astro";
+import EcosystemMetrics from "./EcosystemMetrics.astro";
+import { ORG } from "../../../../lib/org";
+import { ANALYTICS_EVENTS } from "../../../../lib/gtag";
+import { dateRange, homeCtaLabel, prizeLine, type FlagshipEvent } from "../../lib/flagship";
+import type { ReachTile } from "../../lib/reach";
+
+interface Props {
+  /** The next flagship event, or null when none is announced. */
+  event: FlagshipEvent | null;
+  tiles: ReachTile[];
+  asOf: string | null;
+}
+const { event, tiles, asOf } = Astro.props;
+
+const facts = event
+  ? [dateRange(event.startDate, event.endDate), event.location, prizeLine(event.prize)].filter((x): x is string => Boolean(x))
+  : [];
+
+const COMMUNITY = [
+  { name: "Discord", href: ORG.social.discord, icon: "FaDiscord", event: ANALYTICS_EVENTS.DISCORD_JOIN_CLICK },
+  { name: "Telegram", href: ORG.social.telegram, icon: "FaTelegramPlane", event: ANALYTICS_EVENTS.TELEGRAM_JOIN_CLICK },
+] as const;
+---
+
+<section aria-labelledby="hero-title" class="hero-backdrop relative flex min-h-[min(100svh,1080px)] flex-col overflow-hidden bg-black">
+  <div class="relative flex flex-1 flex-col px-6 pt-28 md:pt-36">
+    <div class="mx-auto w-full max-w-6xl">
+      <h1 id="hero-title" class="font-bold tracking-tight text-white leading-[0.98] text-balance" style="font-size:clamp(2.4rem, 4.6vw, 4.25rem)">
+        Where frontier AI becomes shipped products.
+      </h1>
+
+      <div class="mt-8 flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between lg:gap-12">
+        <div class="max-w-xl">
+          <p class="text-base md:text-lg text-neutral-300 leading-relaxed text-pretty">
+            Since AI is a global AI ecosystem: builders shipping with leading companies, investors and researchers.
+          </p>
+          {
+            event && (
+              <p data-flagship class="mt-5 border-l-2 border-(--color-brand) pl-4 text-sm md:text-base leading-relaxed">
+                <span class="block font-semibold text-white">{event.title}</span>
+                <span class="block text-neutral-300">{facts.join(" · ")}</span>
+              </p>
+            )
+          }
+        </div>
+
+        <div class="grid shrink-0 grid-cols-2 gap-3 sm:flex sm:items-center">
+          {
+            event ? (
+              <a
+                href={event.cta.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-analytics-event={event.cta.mode === "REGISTER" ? ANALYTICS_EVENTS.REGISTER_CLICK : ANALYTICS_EVENTS.PREREGISTER_2027_CLICK}
+                class="inline-flex min-h-12 items-center justify-center bg-white text-black rounded-none px-4 py-3 text-sm font-semibold sm:px-7 hover:bg-neutral-200 transition-colors cursor-pointer"
+              >
+                {homeCtaLabel(event)} <span aria-hidden="true" class="ml-2">→</span>
+                <span class="sr-only"> (opens in a new tab)</span>
+              </a>
+            ) : (
+              <a
+                href="https://sinceai.app/sign-up"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-analytics-event={ANALYTICS_EVENTS.REGISTER_CLICK}
+                class="inline-flex min-h-12 items-center justify-center bg-white text-black rounded-none px-4 py-3 text-sm font-semibold sm:px-7 hover:bg-neutral-200 transition-colors cursor-pointer"
+              >
+                Join Since AI <span aria-hidden="true" class="ml-2">→</span>
+                <span class="sr-only"> (opens in a new tab)</span>
+              </a>
+            )
+          }
+          <a
+            href="/partners"
+            class="inline-flex min-h-12 items-center justify-center border border-white/20 text-white rounded-none px-4 py-3 sm:px-7 text-sm font-semibold hover:border-white transition-colors cursor-pointer"
+          >
+            Partner with us
+          </a>
+          {
+            COMMUNITY.map(({ name, href, icon, event }) => (
+              <a
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Join Since AI on ${name} (opens in a new tab)`}
+                data-analytics-event={event}
+                class="hidden min-h-12 w-12 items-center justify-center border border-white/20 text-white transition-colors hover:border-white cursor-pointer lg:inline-flex"
+              >
+                <Icon name={icon} aria-hidden="true" class="h-[18px] w-[18px]" />
+              </a>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+
+    <div class="relative -mx-6 mt-10 w-[calc(100%+3rem)] md:mx-auto md:mt-8 md:w-full md:max-w-7xl">
+      <EcosystemMap />
+    </div>
+
+    <div class="mx-auto w-full max-w-6xl pb-10">
+      <EcosystemMetrics tiles={tiles} asOf={asOf} />
+      <div class={`flex flex-col gap-6 ${tiles.length > 0 ? "mt-6" : "border-t border-white/10 pt-6"} sm:flex-row sm:flex-wrap sm:items-center sm:justify-between`}>
+        <div class="flex flex-wrap items-center gap-3 lg:hidden">
+          <span class="w-full text-sm text-neutral-400 sm:w-auto">Join the community</span>
+          {
+            COMMUNITY.map(({ name, href, icon, event }) => (
+              <a
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-analytics-event={event}
+                class="inline-flex min-h-11 items-center gap-2 border border-white/15 px-3.5 text-sm text-white transition-colors hover:border-white cursor-pointer"
+              >
+                <Icon name={icon} aria-hidden="true" class="h-4 w-4" />
+                {name}
+                <span class="sr-only"> (opens in a new tab)</span>
+              </a>
+            ))
+          }
+        </div>
+        <p class="max-w-xs text-sm leading-snug text-neutral-400 sm:ml-auto sm:text-right">
+          Lights show cities in the countries Since AI builders come from: an illustration, not anyone’s location.
+          <span class="hidden md:inline"> Hover to explore.</span>
+          <span class="md:hidden"> Tap to explore.</span>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <PartnerMarquee />
+</section>

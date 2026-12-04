@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { ctaLabel, dateRange, fallbackFlagship, loadFlagship, parseFlagship, prizeLine } from "../src/lib/flagship.ts";
+import { ctaLabel, dateRange, fallbackFlagship, homeCtaLabel, loadFlagship, parseFlagship, prizeLine } from "../src/lib/flagship.ts";
 
 // The example in the platform handbook (backend/public-flagship-event.mdx), kept byte-for-byte as the shared contract.
 const FIXTURE = JSON.parse(readFileSync(new URL("./fixtures/flagship-v1.json", import.meta.url), "utf8"));
@@ -48,15 +48,19 @@ test("CTA label matches real access", () => {
   const x = clone();
   x.event.cta.mode = "REGISTER";
   assert.equal(ctaLabel(parseFlagship(x).event), "Apply for Since AI Hackathon 2027");
+  assert.equal(homeCtaLabel(parseFlagship(x).event), "Apply for 2027");
 });
 
-test("falls back to the approved facts only while true, with no prize and no Apply", async () => {
+test("falls back to the confirmed facts only while true, with the confirmed prize and no Apply", async () => {
   const down = () => Promise.reject(new Error("down"));
   const before = await loadFlagship({ fetch: down, now: new Date("2027-10-17T20:00:00Z") });
   assert.equal(before.source, "fallback");
   assert.equal(before.flagship.state, "ANNOUNCED");
-  assert.equal(before.flagship.event.prize, null);
+  assert.equal(prizeLine(before.flagship.event.prize), "€50,000 in cash prizes");
+  assert.equal(dateRange(before.flagship.event.startDate, before.flagship.event.endDate), "15–17 October 2027");
+  assert.equal(before.flagship.event.location, "Turku, Finland");
   assert.equal(before.flagship.event.cta.mode, "EVENT_PAGE");
+  assert.equal(homeCtaLabel(before.flagship.event), "Pre-register for 2027");
   // 18 Oct 2027 in Helsinki: the event is over, so nothing is claimed.
   assert.equal(fallbackFlagship(new Date("2027-10-17T21:30:00Z")).state, "NONE");
   const malformed = await loadFlagship({ fetch: async () => new Response(JSON.stringify({ schemaVersion: 9 }), { status: 200 }), now: new Date("2027-01-01T00:00:00Z") });

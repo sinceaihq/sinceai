@@ -18,7 +18,7 @@ import { fileURLToPath } from "node:url";
 const ASTRO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const REPO = path.resolve(ASTRO, "..");
 const INVENTORY = path.join(REPO, "scripts/migration/inventory.mjs");
-const BASELINE = path.join(REPO, "docs/migration/baseline/production-a73a43d.json");
+const BASELINE = path.join(REPO, "docs/migration/baseline/production-2026-12-02.json");
 const ROUTES = readFileSync(path.join(REPO, "docs/migration/migrated-routes.txt"), "utf8")
   .split("\n")
   .map((l) => l.replace(/#.*/, "").trim())

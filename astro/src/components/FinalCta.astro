@@ -1,7 +1,11 @@
 ---
-/** Port of components/sections/homepage/FinalCta.tsx: apply, partner or join the community. */
+/**
+ * Port of components/sections/homepage/FinalCta.tsx (the homepage and /about): pre-register for 2027,
+ * partner or join the community.
+ */
 import { ORG } from "../../../lib/org";
 import { ANALYTICS_EVENTS } from "../../../lib/gtag";
+import { HACKATHON_2026_RECAP } from "../../../lib/sinceai";
 ---
 
 <section aria-labelledby="home-cta-title" class="hero-backdrop relative overflow-hidden py-32 md:py-40 px-6 border-t border-white/10">
@@ -11,18 +15,17 @@ import { ANALYTICS_EVENTS } from "../../../lib/gtag";
       Build what comes next.
     </h2>
     <p class="mx-auto mt-6 max-w-2xl text-base md:text-lg text-neutral-300 leading-relaxed text-pretty">
-      Apply for Since AI Hackathon 2026, bring a real challenge as a partner, or join {ORG.stats.network} builders in
-      the community.
+      Pre-register for Since AI 2027, bring a real challenge as a partner, or join the builder community.
     </p>
     <div class="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
       <a
-        href="https://sinceai.app/sign-up"
+        href={HACKATHON_2026_RECAP.preregistration2027Href}
         target="_blank"
         rel="noopener noreferrer"
-        data-analytics-event={ANALYTICS_EVENTS.REGISTER_CLICK}
+        data-analytics-event={ANALYTICS_EVENTS.PREREGISTER_2027_CLICK}
         class="inline-flex min-h-12 items-center justify-center bg-white text-black rounded-none px-7 py-3 text-sm font-semibold hover:bg-neutral-100 transition-colors cursor-pointer"
       >
-        Apply for Hackathon 2026 <span aria-hidden="true" class="ml-2">→</span>
+        Pre-register for Since AI 2027 <span aria-hidden="true" class="ml-2">→</span>
         <span class="sr-only"> (opens in a new tab)</span>
       </a>
       <a

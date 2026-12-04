@@ -1,0 +1,93 @@
+---
+/**
+ * Port of app/page.tsx (the homepage) with its sections from components/sections/homepage/. The
+ * metadata is the root metadata of app/layout.tsx; the Organization and WebSite JSON-LD come from
+ * BaseLayout, as on every page.
+ *
+ * Rendered on demand (#142: the homepage must update without a deploy): the next flagship event comes
+ * from the platform's flagship contract (src/lib/flagship.ts, five-minute cache, confirmed-facts
+ * fallback until the event ends) and the headline metrics from its reach projection (src/lib/reach.ts,
+ * bounded cache, no numbers when unavailable). Neither is fetched by the browser.
+ */
+export const prerender = false;
+
+import BaseLayout from "../layouts/BaseLayout.astro";
+import FinalCta from "../components/FinalCta.astro";
+import Hero from "../components/home/Hero.astro";
+import BelowHero from "../components/home/BelowHero.astro";
+import ProjectSpotlight from "../components/home/ProjectSpotlight.astro";
+import LatestPosts from "../components/home/LatestPosts.astro";
+import type { PageMeta } from "../lib/meta";
+import { dateRange, flagshipSource, prizeLine } from "../lib/flagship";
+import { asOfLabel, reachSource, reachTiles } from "../lib/reach";
+import { challengeThemes } from "../../../lib/projects";
+
+const [{ flagship }, { reach }] = await Promise.all([flagshipSource.get(), reachSource.get()]);
+const event = flagship.state === "ANNOUNCED" ? flagship.event : null;
+const tiles = reachTiles(reach);
+const asOf = reach ? asOfLabel(reach.asOf) : null;
+
+// No figures in the metadata: they would outlive the projection in caches and previews (#523).
+const next = event ? `${event.title}: ${dateRange(event.startDate, event.endDate)}${event.location ? `, ${event.location}` : ""}.` : "";
+const prize = event ? prizeLine(event.prize) : null;
+const title = "Since AI | Global Execution-Focused AI Innovation Ecosystem";
+const base = "A global AI ecosystem. Hackathons with leading companies — and eight weeks of production support to take the best solutions to real users.";
+
+// The site-wide card (public/assets/og/sinceai.png) prints the superseded figures, so the homepage uses
+// figure-free cards (scripts/render-og-image.mjs): the 2027 one only while its printed facts hold.
+const is2027 =
+  event?.slug === "since-ai-2027" &&
+  event.startDate === "2027-10-15" &&
+  event.endDate === "2027-10-17" &&
+  prizeLine(event.prize) === "€50,000 in cash prizes";
+const image = {
+  url: `https://sinceai.ai/assets/og/${is2027 ? "sinceai-2027" : "sinceai-plain"}.png`,
+  width: 1200,
+  height: 630,
+  alt: is2027
+    ? "Since AI — where frontier AI becomes shipped products. Since AI Hackathon 2027: 15–17 October 2027, Turku, Finland"
+    : "Since AI — where frontier AI becomes shipped products",
+};
+
+const meta: PageMeta = {
+  title,
+  description: next ? `${base} ${next}` : base,
+  canonical: "https://sinceai.ai",
+  og: {
+    title,
+    description: [
+      "A global AI ecosystem with Google for Developers, ElevenLabs, Bayer, Valmet, Antler and partners across technology, industry and capital.",
+      next,
+      prize ? `${prize}.` : "",
+    ]
+      .filter(Boolean)
+      .join(" "),
+    url: "https://sinceai.ai",
+    image,
+    type: "website",
+    locale: "en_US",
+  },
+  twitter: {
+    card: "summary_large_image",
+    site: "@sinceaihq",
+    creator: "@sinceaihq",
+    title,
+    description: next
+      ? `Hackathons with leading companies and eight weeks of production support. ${next}`
+      : "A global AI ecosystem — hackathons with leading companies and eight weeks of production support.",
+  },
+};
+
+// The two challenge themes for the spotlight (Kongsberg and Sandvik).
+const spotlightThemes = challengeThemes.slice(0, 2);
+---
+
+<BaseLayout meta={meta}>
+  <main class="flex flex-col w-full overflow-hidden">
+    <Hero event={event} tiles={tiles} asOf={asOf} />
+    <BelowHero />
+    <ProjectSpotlight themes={spotlightThemes} />
+    <LatestPosts />
+    <FinalCta />
+  </main>
+</BaseLayout>

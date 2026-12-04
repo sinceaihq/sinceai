@@ -1,0 +1,46 @@
+---
+/**
+ * The headline metrics at the ecosystem map (#143, platform #523): up to four tiles, each value the
+ * platform's own milestone display — this component never computes or hardcodes a number. A tile
+ * appears only when the projection supplies it; with no projection (outage, stale, malformed) the
+ * section is not rendered at all. Ecosystem Reach always carries its qualifier, in the same tile.
+ */
+import type { ReachTile } from "../../lib/reach";
+
+interface Props {
+  tiles: ReachTile[];
+  /** Human date of the projection ("4 December 2026"). */
+  asOf: string | null;
+}
+const { tiles, asOf } = Astro.props;
+const n = tiles.length;
+// Phones: two columns (one for a single tile); wider: one row. Static class names for Tailwind.
+const cols = n === 1 ? "grid-cols-1" : `grid-cols-2 ${["", "", "sm:grid-cols-2", "sm:grid-cols-3", "sm:grid-cols-4"][n]}`;
+---
+
+{
+  n > 0 && (
+    <section aria-label="Since AI in numbers" data-reach-tiles={n} class="w-full">
+      <dl class={`grid gap-px border border-white/10 bg-white/10 ${cols}`}>
+        {tiles.map((t, i) => (
+          <div
+            data-metric={t.metric}
+            class={`flex flex-col-reverse justify-end bg-black px-4 py-4 md:px-5 ${n % 2 === 1 && i === n - 1 && n > 1 ? "col-span-2 sm:col-span-1" : ""}`}
+          >
+            <dt class="mt-1.5 text-sm leading-snug text-neutral-300">
+              {t.label}
+              {t.qualifier && <span class="mt-0.5 block text-xs leading-snug text-neutral-400">{t.qualifier}</span>}
+            </dt>
+            <dd class="text-2xl md:text-3xl font-bold tracking-tight text-white leading-none tabular-nums">{t.display}</dd>
+          </div>
+        ))}
+      </dl>
+      <p class="mt-2 text-xs leading-snug text-neutral-400">
+        Milestones from sinceai.app{asOf && <> · as of {asOf}</>} ·{" "}
+        <a href="/impact" class="underline decoration-white/25 underline-offset-4 hover:text-white hover:decoration-white transition-colors">
+          How we count
+        </a>
+      </p>
+    </section>
+  )
+}

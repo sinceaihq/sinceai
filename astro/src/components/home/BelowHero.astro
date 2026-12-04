@@ -1,0 +1,292 @@
+---
+/**
+ * Port of components/sections/homepage/BelowHero.tsx: the programmes (build, ship, scale), the
+ * concluded Hackathon 2026, the partner ecosystem, the featured speaker and the judges.
+ */
+import FillImage from "../FillImage.astro";
+import FeaturedSpeakers from "../FeaturedSpeakers.astro";
+import Judges from "../Judges.astro";
+import SectionIntro from "./SectionIntro.astro";
+import { ANALYTICS_EVENTS } from "../../../../lib/gtag";
+import { PARTNERS, type Partner } from "../../../../lib/partners";
+import { HACKATHON_2026_PARTNERS, HACKATHON_2026_RECAP, MLH_2027 } from "../../../../lib/sinceai";
+
+const primaryButton =
+  "inline-flex min-h-12 items-center justify-center bg-white text-black rounded-none px-7 py-3 text-sm font-semibold hover:bg-neutral-100 transition-colors cursor-pointer";
+const ghostButton =
+  "inline-flex min-h-12 items-center justify-center border border-white/20 text-white rounded-none px-7 py-3 text-sm font-semibold hover:border-white transition-colors cursor-pointer";
+
+// ── Hackathon 2026 (concluded 8 Nov 2026): history ────────────────────────
+
+// Established facts only (#177 review): no attendance figure and no prize total for 2026.
+const HACKATHON_FACTS: { value: string; label: string; brand?: true }[] = [
+  { value: "6–8 Nov", label: "2026 in Turku, Finland", brand: true },
+  { value: String(HACKATHON_2026_PARTNERS.challengeTarget), label: "Real company challenges" },
+  { value: "Free", label: "To take part" },
+];
+
+// ── The ecosystem: what Since AI does ─────────────────────────────────────
+
+const STAGES: {
+  stage: string;
+  summary: string;
+  programs: { title: string; body: string; href: string; cta: string; highlight?: true }[];
+}[] = [
+  {
+    stage: "Build",
+    summary: "Real problems, real teams",
+    programs: [
+      {
+        title: "Hackathons",
+        body: "Weekend hackathons on real challenges from leading companies, with mentors, tools and data from day one. The flagship, Since AI Hackathon, takes place in Turku, Finland.",
+        href: "/hackathon",
+        cta: "Since AI Hackathon 2026 recap",
+      },
+      {
+        title: "Global builder community",
+        body: "Builders around the world — on Discord, at events and on the Since AI platform, where builders find teams, challenges and each other.",
+        href: "/for-builders",
+        cta: "For builders",
+      },
+    ],
+  },
+  {
+    stage: "Ship",
+    summary: "From demo to production",
+    programs: [
+      {
+        title: "Production support",
+        body: "The strongest teams get eight weeks with the challenge company: architecture review, production preparation and deployment to real users.",
+        href: "/production-support",
+        cta: "How production support works",
+        highlight: true,
+      },
+      {
+        title: "Playbooks and guides",
+        body: "Open, practical material on shipping AI — challenge design, evaluation, deployment and what we learn from every event.",
+        href: "/resources",
+        cta: "Resources",
+      },
+    ],
+  },
+  {
+    stage: "Scale",
+    summary: "Companies and capital",
+    programs: [
+      {
+        title: "Capital",
+        body: "Teams ready to build a company meet investors such as Antler, Inventure, Wave Ventures and Redstone VC.",
+        href: "/partners",
+        cta: "Capital partners",
+      },
+      {
+        title: "Research to market",
+        body: "A route for university research to reach the market: industry validation, builders and founders around each idea.",
+        href: "/research-to-market",
+        cta: "Research to market",
+      },
+    ],
+  },
+];
+
+// ── Ecosystem ──────────────────────────────────────────────────────────────
+
+const byName = (name: string): Partner => {
+  const p = PARTNERS.find((x) => x.name === name);
+  if (!p) throw new Error(`Ecosystem: unknown partner "${name}"`);
+  return p;
+};
+
+const ECOSYSTEM: { label: string; names: readonly string[] }[] = [
+  {
+    label: "Technology & AI",
+    names: ["Google For Developers", "ElevenLabs", "LUMI AI Factory", "Aiven", "Lovable", "n8n", "JetBrains", "Atlassian", "Red Hat", "Pruna AI"],
+  },
+  {
+    label: "Industry challenges",
+    names: ["Valmet", "Bayer", "Elisa", "Meyer Turku", "DNA", "Traficom", "Lindström", "FORCIT Group", "Sandvik", "Kongsberg"],
+  },
+  {
+    label: "Capital",
+    names: ["Antler", "Inventure", "Wave Ventures", "Redstone VC", "Tesi", "Icebreaker VC", "MAKI VC"],
+  },
+];
+
+const textLink =
+  "inline-flex min-h-11 items-center text-sm text-neutral-300 underline decoration-white/25 underline-offset-4 hover:text-white hover:decoration-white transition-colors";
+---
+
+<div class="w-full bg-black">
+  {/* ── Programs ── */}
+  <div class="fade-in-view">
+    <section aria-labelledby="home-programs-title" class="py-24 md:py-32 px-6 border-t border-white/10">
+      <div class="mx-auto max-w-6xl">
+        <SectionIntro
+          id="home-programs-title"
+          eyebrow="// the ecosystem"
+          title="From first prototype to production — and on to a company."
+          lede="Most hackathons end with a pitch. Since AI is built around what happens next: one ecosystem that takes builders from a real problem to a product in use, and the best teams on to capital."
+        />
+        <ol class="mt-14 grid grid-cols-1 gap-px border border-white/10 bg-white/10 md:grid-cols-3">
+          {
+            STAGES.map((s, i) => (
+              <li class="flex flex-col bg-black">
+                <div class="flex items-baseline justify-between gap-4 border-b border-white/10 px-7 py-6">
+                  <h3 class="text-2xl font-bold tracking-tight text-white">
+                    <span aria-hidden="true" class="mr-3 font-mono text-sm font-normal text-white/55">{String(i + 1).padStart(2, "0")}</span>{s.stage}
+                  </h3>
+                  <span class="text-right text-xs font-mono uppercase tracking-widest text-white/55">{s.summary}</span>
+                </div>
+                <ul class="flex flex-1 flex-col divide-y divide-white/10">
+                  {s.programs.map((p) => (
+                    <li class={"flex flex-1 flex-col px-7 py-7 " + (p.highlight ? "bg-(--color-brand)/[0.06] shadow-[inset_2px_0_0_var(--color-brand)]" : "")}>
+                      <h4 class="text-lg font-semibold text-white">
+                        {p.title}{p.highlight && (
+                          <span class="ml-3 inline-block translate-y-[-2px] border border-(--color-brand)/60 px-1.5 py-0.5 align-middle font-mono text-[10px] uppercase tracking-widest text-(--color-brand)">
+                            8 weeks
+                          </span>
+                        )}
+                      </h4>
+                      <p class="mt-3 flex-1 text-sm leading-relaxed text-neutral-300">{p.body}</p>
+                      <a
+                        href={p.href}
+                        class="mt-5 inline-flex min-h-11 items-center self-start text-sm text-neutral-300 underline decoration-white/25 underline-offset-4 transition-colors hover:text-white hover:decoration-white"
+                      >
+                        {p.cta} <span aria-hidden="true" class="ml-1">→</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </section>
+  </div>
+
+  {/* ── Hackathon 2026 ── */}
+  <div class="fade-in-view">
+    <section aria-labelledby="home-hackathon-title" class="py-24 md:py-32 px-6 border-t border-white/10">
+      <div class="mx-auto max-w-6xl grid grid-cols-1 gap-12 lg:grid-cols-[1.1fr_1fr] lg:items-center lg:gap-16">
+        <div>
+          <SectionIntro
+            id="home-hackathon-title"
+            eyebrow="// history · Since AI Hackathon 2026 · concluded"
+            title="Since AI Hackathon 2026: thank you."
+            lede={`On 6–8 November 2026, builders in Turku took on ${HACKATHON_2026_PARTNERS.challengeTarget} real challenges from ${HACKATHON_2026_PARTNERS.challengePartnersShort}. Participants: sign in to sinceai.app for your photos, feedback survey and next steps.`}
+          />
+          <dl class="mt-10 grid grid-cols-1 gap-px bg-white/10 border border-white/10 sm:grid-cols-3">
+            {
+              HACKATHON_FACTS.map((f) => (
+                <div class="bg-black p-5">
+                  <dt class="sr-only">{f.label}</dt>
+                  <dd>
+                    <span class="block text-3xl font-bold tracking-tight leading-none" style={f.brand ? "color:var(--color-brand)" : undefined}>
+                      <span class={f.brand ? "" : "text-white"}>{f.value}</span>
+                    </span>
+                    <span aria-hidden="true" class="mt-2 block text-sm text-neutral-400">
+                      {f.label}
+                    </span>
+                  </dd>
+                </div>
+              ))
+            }
+          </dl>
+          <p class="mt-6 text-sm text-neutral-400 leading-relaxed">
+            Keynote by {HACKATHON_2026_PARTNERS.keynote} · {MLH_2027.label}
+          </p>
+          <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+            <a
+              href={HACKATHON_2026_RECAP.participantPortalHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-analytics-event={ANALYTICS_EVENTS.PORTAL_SIGN_IN_CLICK}
+              class={primaryButton}
+            >
+              Participants: sign in <span aria-hidden="true" class="ml-2">→</span>
+              <span class="sr-only"> to sinceai.app (opens in a new tab)</span>
+            </a>
+            <a href="/hackathon#recap" class={ghostButton}>Read the recap</a>
+            <a
+              href={HACKATHON_2026_RECAP.preregistration2027Href}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-analytics-event={ANALYTICS_EVENTS.PREREGISTER_2027_CLICK}
+              class={ghostButton}
+            >
+              Pre-register for 2027
+              <span class="sr-only"> (opens in a new tab)</span>
+            </a>
+          </div>
+        </div>
+        <figure class="relative m-0 aspect-[4/3] overflow-hidden border border-white/10">
+          <FillImage
+            src="/assets/images/educity-card.webp"
+            alt="EduCity in Turku at night — home of the opening and the finals of Since AI Hackathon 2026"
+            class="object-cover"
+          />
+          <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-transparent"></div>
+          <figcaption class="absolute inset-x-0 bottom-0 p-6">
+            <span class="block text-xs font-mono uppercase tracking-widest text-white/70">Turku, Finland</span>
+            <span class="mt-1 block text-xl font-bold tracking-tight text-white">EduCity · BioCity · Joki</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+  </div>
+
+  {/* ── Ecosystem ── */}
+  <div class="fade-in-view">
+    <section aria-labelledby="home-ecosystem-title" class="py-24 md:py-32 px-6 border-t border-white/10">
+      <div class="mx-auto max-w-6xl">
+        <SectionIntro
+          id="home-ecosystem-title"
+          eyebrow="// ecosystem"
+          title="Built with leading companies, investors and communities."
+          lede="Partners and supporters across technology, industry, capital, research and the global builder community."
+        />
+        <div class="mt-14 space-y-12">
+          {
+            ECOSYSTEM.map((group) => (
+              <div>
+                <h3 class="text-xs font-mono uppercase tracking-widest text-white/55">{group.label}</h3>
+                <ul class="mt-5 grid grid-cols-2 pl-px pt-px sm:grid-cols-3 lg:grid-cols-5">
+                  {group.names.map(byName).map((p) => (
+                    <li class="-ml-px -mt-px border border-white/10">
+                      <a
+                        href={p.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="group flex h-24 items-center justify-center px-6 transition-colors hover:bg-white/[0.03] focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-white"
+                      >
+                        <img
+                          src={p.logo}
+                          alt={p.name}
+                          loading="lazy"
+                          decoding="async"
+                          width="140"
+                          height="44"
+                          class="max-h-10 w-auto max-w-[140px] object-contain opacity-80 transition-opacity group-hover:opacity-100"
+                        />
+                        <span class="sr-only"> (opens in a new tab)</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))
+          }
+        </div>
+        <p class="mt-10">
+          <a href="/partners" class={textLink}>
+            All partners and how to partner with us <span aria-hidden="true" class="ml-1">→</span>
+          </a>
+        </p>
+      </div>
+    </section>
+  </div>
+
+  <FeaturedSpeakers />
+  <Judges />
+</div>
