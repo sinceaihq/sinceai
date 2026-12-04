@@ -15,12 +15,12 @@ export const metadata: Metadata = {
   title:
     "Partner with Since AI — AI Talent, Challenges and Pilots",
   description:
-    "Reach 10,000+ AI builders worldwide: sponsor Since AI Hackathon 2026 challenges, recruit top AI talent and run applied AI pilots with proven builders.",
+    "Reach AI builders worldwide: sponsor Since AI Hackathon 2026 challenges, recruit top AI talent and run applied AI pilots with proven builders.",
   alternates: { canonical: "https://sinceai.ai/partners" },
   openGraph: {
     title: "Partner with Since AI — Recruit AI Talent, Sponsor Hackathon Challenges",
     description:
-      "Access 10,000+ AI builders globally. Sponsor Since AI Hackathon 2026 challenges, recruit top AI talent, and run applied AI pilots.",
+      "Work with AI builders worldwide. Sponsor Since AI Hackathon 2026 challenges, recruit top AI talent, and run applied AI pilots.",
     url: "https://sinceai.ai/partners",
     siteName: "Since AI",
     type: "website",
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Partner with Since AI",
     description:
-      "Access 10,000+ AI builders. Sponsor Hackathon 2026, recruit talent, run AI pilots.",
+      "Work with AI builders worldwide. Sponsor Hackathon 2026, recruit talent, run AI pilots.",
     images: [OG_IMAGE.url],
   },
 };
@@ -162,7 +162,7 @@ export default function PartnersPage() {
                 Partner with<br />Since AI
               </h1>
               <p className="text-xl md:text-2xl text-neutral-300 leading-relaxed mb-8">
-                A non-profit ecosystem connecting 10,000+ AI builders with leading AI
+                A non-profit ecosystem connecting AI builders with leading AI
                 companies, research groups, and investors. Sponsor challenges, recruit
                 vetted talent, or run applied AI pilots.
               </p>
@@ -184,9 +184,8 @@ export default function PartnersPage() {
           <div className="prose prose-invert prose-neutral max-w-none">
 
             {/* Stats strip */}
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-5 mb-20">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 mb-20">
               {[
-                { value: "10,000+", label: "AI builders in our network" },
                 { value: "1,000+", label: "Builders targeted at Hackathon 2026" },
                 { value: "100+", label: "Partners & supporters" },
                 { value: "100+", label: "Countries represented" },
@@ -242,7 +241,7 @@ export default function PartnersPage() {
                     Recruit AI talent
                   </h3>
                   <p className="text-neutral-300 leading-relaxed mb-5">
-                    Since AI&apos;s network includes 10,000+ AI builders globally.
+                    Since AI&apos;s network includes AI builders from around the world.
                     Access top performers through hackathons, applied projects, and
                     direct introductions.
                   </p>

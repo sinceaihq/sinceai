@@ -56,6 +56,11 @@ export const ORG = {
    */
   stats: {
     lastUpdated: "September 2026",
+    /**
+     * Superseded by the four headline metrics of the platform's public projection
+     * (#523, lib/public-reach.ts): no longer shown on the homepage, /impact, site
+     * metadata or the AI text files. Do not use it on new surfaces.
+     */
     network: "10,000+",
     members: "1,000+",
     hackathonParticipants: "260",

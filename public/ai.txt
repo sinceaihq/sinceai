@@ -2,7 +2,7 @@
 
 Contact: info@sinceai.fi
 Preferred-Citation: Since AI (https://sinceai.ai)
-Last-Updated: 2026-11-28
+Last-Updated: 2026-12-04
 
 # About
 Since AI is a global, execution-focused AI innovation ecosystem, run by the
@@ -14,7 +14,7 @@ building to production deployment and commercialization.
 - Type: Full-Lifecycle AI Innovation Ecosystem
 - Founded: 2025
 - Location: Turku, Finland
-- Community: 1,000+ direct members; 10,000+ AI builders in the network
+- Community: 1,000+ direct members (Discord)
 - Scope: Europe + Global
 - Business ID: 3593920-2
 
@@ -26,8 +26,8 @@ building to production deployment and commercialization.
 5. Entrepreneurship support through Antler partnership
 6. Co-create challenges with companies (not just accept them)
 
-# Statistics (October 2026; methodology at https://sinceai.ai/impact)
-- AI builders in the network: 10,000+
+# Statistics (2026 snapshot, October 2026; methodology at https://sinceai.ai/impact)
+- Headline metrics: Current headline metrics (Platform Accounts, Countries & Territories, Partners & Supporters, Ecosystem Reach) come from the Since AI platform's public projection and are defined at https://sinceai.ai/impact#headline-metrics. Ecosystem Reach is combined partner-network followers (overlap possible): not unique people reached by Since AI and not AI builders.
 - Direct community members: 1,000+
 - Builders at Since AI Hackathon 2025: 260
 - Projects Shipped: 100+

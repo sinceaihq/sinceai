@@ -5,12 +5,8 @@ import { TrackedLink } from "@/components/analytics/TrackedLink";
 import { ORG } from "@/lib/org";
 import { ANALYTICS_EVENTS } from "@/lib/gtag";
 import { EcosystemMap } from "./EcosystemMap";
-
-const FACTS = [
-  { value: ORG.stats.network, label: "AI builders" },
-  { value: ORG.stats.countries, label: "Countries" },
-  { value: ORG.stats.partners, label: "Partners" },
-] as const;
+import { ReachMetrics } from "./ReachMetrics";
+import { REACH } from "@/lib/reach";
 
 const COMMUNITY = [
   { name: "Discord", href: ORG.social.discord, Icon: FaDiscord, event: ANALYTICS_EVENTS.DISCORD_JOIN_CLICK },
@@ -19,8 +15,9 @@ const COMMUNITY = [
 
 /**
  * Homepage hero — the promise, two calls to action and the ecosystem map,
- * all in the first screen. Server-rendered, so the headline and the map paint
- * with the HTML; only the map's hover labels hydrate.
+ * all in the first screen, with the headline metrics of the platform's public
+ * projection under the map (#143). Server-rendered, so the headline, the map and
+ * the metrics paint with the HTML; only the map's hover labels hydrate.
  */
 export function Hero() {
   return (
@@ -37,8 +34,8 @@ export function Hero() {
 
           <div className="mt-8 flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between lg:gap-12">
             <p className="max-w-xl text-base md:text-lg text-neutral-300 leading-relaxed text-pretty">
-              Since AI is a global AI ecosystem: {ORG.stats.network} builders in {ORG.stats.countries} countries, shipping
-              with leading companies, investors and researchers.
+              Since AI is a global AI ecosystem: builders from around the world, shipping with leading companies,
+              investors and researchers.
             </p>
 
             <div className="grid shrink-0 grid-cols-2 gap-3 sm:flex sm:items-center">
@@ -76,15 +73,8 @@ export function Hero() {
         </div>
 
         <div className="mx-auto w-full max-w-6xl pb-10">
-          <div className="flex flex-col gap-6 border-t border-white/10 pt-6 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
-            <dl className="flex gap-8 sm:gap-12">
-              {FACTS.map((f) => (
-                <div key={f.label} className="flex flex-col-reverse">
-                  <dt className="mt-1.5 text-sm text-neutral-400">{f.label}</dt>
-                  <dd className="text-2xl md:text-3xl font-bold tracking-tight text-white leading-none tabular-nums">{f.value}</dd>
-                </div>
-              ))}
-            </dl>
+          <ReachMetrics />
+          <div className="mt-6 flex flex-col gap-6 border-t border-white/10 pt-6 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
             <div className="flex flex-wrap items-center gap-3 lg:hidden">
               <span className="w-full text-sm text-neutral-400 sm:w-auto">Join the community</span>
               {COMMUNITY.map(({ name, href, Icon, event }) => (
@@ -100,8 +90,8 @@ export function Hero() {
                 </TrackedLink>
               ))}
             </div>
-            <p className="max-w-xs text-sm leading-snug text-neutral-400 sm:text-right">
-              Every light is a city where Since AI builders study or work.
+            <p className="max-w-xs text-sm leading-snug text-neutral-400 sm:ml-auto sm:text-right">
+              Lights mark the countries of sinceai.app members and Hackathon 2026 applicants ({REACH.asOfLabel} snapshot).
               <span className="hidden md:inline"> Hover to explore.</span>
               <span className="md:hidden"> Tap to explore.</span>
             </p>

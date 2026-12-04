@@ -141,7 +141,7 @@ const whyItems = [
   {
     num: "03",
     title: "Global builder network",
-    body: "Join 10,000+ Since AI community members globally. Past participants have been hired, founded startups, and built lasting professional connections.",
+    body: "Join the global Since AI community. Past participants have been hired, founded startups, and built lasting professional connections.",
   },
   {
     num: "04",

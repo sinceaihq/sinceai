@@ -15,7 +15,7 @@ export function FinalCta() {
         </h2>
         <p className="mx-auto mt-6 max-w-2xl text-base md:text-lg text-neutral-300 leading-relaxed text-pretty">
           {NEXT_EVENT_2027.name} is on <span className="whitespace-nowrap">{NEXT_EVENT_2027.dateRange}</span> in {NEXT_EVENT_2027.place}, with {NEXT_EVENT_2027.cashPrizes}. Pre-register now, bring a
-          real challenge as a partner, or join {ORG.stats.network} builders in the community.
+          real challenge as a partner, or join the builder community.
         </p>
         <div className="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
           <TrackedLink
